@@ -1,0 +1,14 @@
+{
+  "dependencies": {
+    "axios": "^1.13.5",
+    "discord.js": "^14.25.1",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "mathjs": "^15.1.0"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "deploy": "node deploy-commands.js",
+    "stop": "pkill -f 'node index.js' || echo 'Bot non trouvé'"
+  }
+}

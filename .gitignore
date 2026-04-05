@@ -1,0 +1,25 @@
+# Dépendances
+node_modules/
+
+# Sécurité
+.env
+
+# Données locales (Ton stockage de citations/wiki)
+# On ignore data.json pour éviter d'écraser les données du serveur 
+# avec tes données de test locales lors d'un push.
+data.json
+
+# Fichiers uploadés
+# On ne versionne pas les images envoyées par les utilisateurs
+uploads/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+bot.log
+*.log
+
+# Fichiers système
+.DS_Store
+Thumbs.db
