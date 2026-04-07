@@ -31,16 +31,33 @@ const commands = [
     // INITIATIVE
     new SlashCommandBuilder()
         .setName('init')
-        .setDescription('Gère l\'initiative du combat')
-        .addSubcommand(sub => sub.setName('add').setDescription('Ajouter un combattant')
+        .setDescription('Gère l\'initiative du combat (Multi-sessions)')
+        
+        // --- GESTION DES COMBATTANTS ---
+        .addSubcommand(sub => sub.setName('add').setDescription('Ajouter un combattant au combat actif')
             .addIntegerOption(opt => opt.setName('score').setDescription('Score').setRequired(true))
-            .addStringOption(opt => opt.setName('nom').setDescription('Nom du personnage')))
-        .addSubcommand(sub => sub.setName('next').setDescription('Tour suivant'))
-        .addSubcommand(sub => sub.setName('show').setDescription('Afficher l\'ordre'))
-        .addSubcommand(sub => sub.setName('clear').setDescription('Vider la liste'))
-        .addSubcommand(sub => sub.setName('sort').setDescription('Changer le tri')
-            .addStringOption(opt => opt.setName('ordre').setDescription('Sens').setRequired(true)
-                .addChoices({ name: 'Décroissant', value: 'desc' }, { name: 'Croissant', value: 'asc' }))),
+            .addStringOption(opt => opt.setName('nom').setDescription('Nom du personnage (par défaut: ton pseudo)')))
+        
+        .addSubcommand(sub => sub.setName('next').setDescription('Passer au tour suivant'))
+        .addSubcommand(sub => sub.setName('show').setDescription('Afficher l\'ordre du combat actif'))
+        .addSubcommand(sub => sub.setName('clear').setDescription('Vider la liste du combat actif'))
+        
+        .addSubcommand(sub => sub.setName('sort').setDescription('Changer le sens du tri')
+            .addStringOption(opt => opt.setName('ordre').setDescription('Sens du tri').setRequired(true)
+                .addChoices(
+                    { name: 'Décroissant (Haut -> Bas)', value: 'desc' }, 
+                    { name: 'Croissant (Bas -> Haut)', value: 'asc' }
+                )))
+
+        // --- GESTION DES SESSIONS (MULTI-COMBAT) ---
+        .addSubcommand(sub => sub.setName('create').setDescription('Créer et activer un nouveau combat')
+            .addStringOption(opt => opt.setName('nom').setDescription('Nom du combat (ex: Boss Final)').setRequired(true)))
+
+        .addSubcommand(sub => sub.setName('switch').setDescription('Changer de combat actif')
+            .addStringOption(opt => opt.setName('nom').setDescription('Nom du combat à activer').setRequired(true).setAutocomplete(true)))
+
+        .addSubcommand(sub => sub.setName('delete-session').setDescription('Supprimer définitivement un combat')
+            .addStringOption(opt => opt.setName('nom').setDescription('Nom du combat à supprimer').setRequired(true).setAutocomplete(true))),
 
     // WIKI
     new SlashCommandBuilder()
@@ -60,7 +77,19 @@ const commands = [
             .addStringOption(o => o.setName('id').setDescription('ID').setRequired(true).setAutocomplete(true))
             .addStringOption(o => o.setName('champs').setDescription('Modifications').setRequired(true)))
         .addSubcommand(sub => sub.setName('search').setDescription('Consulter le Codex')
-            .addStringOption(o => o.setName('id').setDescription('Nom ou ID').setRequired(true).setAutocomplete(true))),
+            .addStringOption(o => o.setName('id').setDescription('Nom ou ID').setRequired(true).setAutocomplete(true)))
+        .addSubcommand(sub =>
+            sub.setName('upload')
+                .setDescription('Ajouter un fichier à une fiche')
+                .addStringOption(opt => opt.setName('id').setDescription('ID de la fiche').setRequired(true).setAutocomplete(true))
+                .addAttachmentOption(opt => opt.setName('fichier').setDescription('Le fichier (Image, Audio, PDF...)').setRequired(true))
+        )
+        .addSubcommand(sub =>
+            sub.setName('remove-file')
+                .setDescription('Supprimer un fichier d\'une fiche')
+                .addStringOption(opt => opt.setName('id').setDescription('ID de la fiche').setRequired(true).setAutocomplete(true))
+                .addStringOption(opt => opt.setName('nom_disque').setDescription('Le fichier à supprimer').setRequired(true).setAutocomplete(true))
+        ),
 
     // QUOTE
     new SlashCommandBuilder()

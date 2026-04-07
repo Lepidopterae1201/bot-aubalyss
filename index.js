@@ -1,5 +1,5 @@
 require('dotenv').config();
-const { Client, GatewayIntentBits, Events, Partials } = require("discord.js"); // Ajout de Partials
+const { Client, GatewayIntentBits, Events, Partials } = require("discord.js");
 const express = require('express');
 const path = require('path');
 const handleCommand = require("./src/commands");
@@ -17,14 +17,12 @@ app.listen(PORT_EXPRESS, () => {
 
 // --- INITIALISATION DU BOT ---
 const client = new Client({
-    // AJOUT DES INTENTS : MessageContent pour lire le texte, GuildMessages/Reactions pour les emoji
     intents: [
         GatewayIntentBits.Guilds,
         GatewayIntentBits.GuildMessages,
         GatewayIntentBits.GuildMessageReactions,
         GatewayIntentBits.MessageContent 
     ],
-    // AJOUT DES PARTIALS : Permet de détecter des réactions sur des messages anciens
     partials: [Partials.Message, Partials.Reaction, Partials.User]
 });
 
@@ -40,7 +38,6 @@ client.once(Events.ClientReady, (readyClient) => {
 
 // 1. GESTION DES RÉACTIONS (Livre d'or automatique)
 client.on(Events.MessageReactionAdd, async (reaction, user) => {
-    // 1. Sécurité : Ignorer les bots (y compris soi-même pour éviter une boucle infinie)
     if (user.bot) return;
 
     if (reaction.partial) {
@@ -60,24 +57,14 @@ client.on(Events.MessageReactionAdd, async (reaction, user) => {
     if (!guildData) return;
 
     const settings = guildData.quoteSettings || { emoji: "⭐" };
-
-    // Vérification de l'emoji
-    const emojiKey = reaction.emoji.id 
-        ? `<:${reaction.emoji.name}:${reaction.emoji.id}>` 
-        : reaction.emoji.name;
+    const emojiKey = reaction.emoji.id ? `<:${reaction.emoji.name}:${reaction.emoji.id}>` : reaction.emoji.name;
 
     if (emojiKey === settings.emoji || reaction.emoji.name === settings.emoji) {
-        
-        // 2. LIMITATION : Vérifier si le message a déjà été cité
         const quotes = guildData.quotes || {};
         const alreadyQuoted = Object.values(quotes).some(q => q.msgId === reaction.message.id);
         
-        if (alreadyQuoted) {
-            // Le message est déjà dans la base de données, on ne fait rien
-            return;
-        }
+        if (alreadyQuoted) return;
 
-        // 3. ENREGISTREMENT
         const id = Math.random().toString(36).substring(2, 9);
         const quote = {
             id,
@@ -93,15 +80,12 @@ client.on(Events.MessageReactionAdd, async (reaction, user) => {
         guildData.quotes[id] = quote;
         storage.save(db);
 
-        // 4. RÉACTION DU BOT (Feedback visuel)
-        // Le bot ajoute l'émoji configuré pour montrer que c'est validé
         try {
             await reaction.message.react(settings.emoji);
         } catch (err) {
-            console.error("Erreur lors de l'ajout de la réaction bot :", err);
+            console.error("Erreur réaction bot :", err);
         }
 
-        // 5. ANNONCE (Optionnelle selon tes réglages)
         if (settings.shouldAnnounce && settings.announceChannel) {
             const announceChan = reaction.message.guild.channels.cache.get(settings.announceChannel);
             if (announceChan) {
@@ -122,24 +106,25 @@ client.on(Events.MessageReactionAdd, async (reaction, user) => {
     }
 });
 
+// 2. GESTION DES INTERACTIONS (Commandes & Autocomplete)
 client.on(Events.InteractionCreate, async (interaction) => {
     
-    // On définit commandName ici pour qu'il soit utilisable partout dans la fonction
-    const commandName = interaction.commandName;
-
-    // 2. GESTION DES COMMANDES ( / )
+    // --- COMMANDES SLASH ---
     if (interaction.isChatInputCommand()) {
         await handleCommand(interaction, client);
     }
 
-    // 3. GESTION DE L'AUTOCOMPLÉTION
+    // --- AUTOCOMPLÉTION ---
     if (interaction.isAutocomplete()) {
-        const focusedValue = interaction.options.getFocused().toLowerCase();
+        const commandName = interaction.commandName;
+        const focusedOption = interaction.options.getFocused(true);
+        const focusedValue = focusedOption.value.toLowerCase();
+        
         const db = storage.load();
         const serverID = interaction.guildId;
-        
-        // --- Autocomplétion pour HELP ---
-        // Maintenant commandName est bien défini !
+        const serverWiki = db.guilds[serverID]?.wiki || {};
+
+        // Autocomplete pour HELP
         if (commandName === 'help') {
             const categories = [
                 { name: '🎲 Dés & Macros', value: 'dice' },
@@ -148,40 +133,54 @@ client.on(Events.InteractionCreate, async (interaction) => {
                 { name: '📖 Livre d\'Or (Citations)', value: 'quote' },
                 { name: '🛠️ Administration', value: 'admin' }
             ];
-
-            const filtered = categories.filter(choice => 
-                choice.name.toLowerCase().includes(focusedValue)
-            );
-
+            const filtered = categories.filter(c => c.name.toLowerCase().includes(focusedValue));
             return await interaction.respond(filtered);
         }
 
-        // Autocomplete pour le WIKI
-        if (commandName === 'wiki') { // Changé interaction.commandName en commandName pour la cohérence
-            const serverWiki = db.guilds?.[serverID]?.wiki || {};
-            const choices = Object.values(serverWiki)
-                .filter(entry => {
-                    const title = (entry.fields.name || entry.fields.nom || "").toLowerCase();
-                    return title.includes(focusedValue) || entry.id.toLowerCase().includes(focusedValue);
-                })
-                .slice(0, 25);
+        // Autocomplete pour INITIATIVE
+        if (commandName === 'init') {
+            const db = storage.load();
+            const serverID = interaction.guildId;
+            const initiatives = db.guilds[serverID]?.initiatives?.sessions || {};
+            const focusedOption = interaction.options.getFocused(true);
 
-            return await interaction.respond(
-                choices.map(choice => ({
-                    name: `${choice.fields.name || choice.fields.nom} [${choice.id}]`,
-                    value: choice.id
-                }))
-            );
+            if (focusedOption.name === 'nom') {
+                const choices = Object.keys(initiatives).map(name => ({ name, value: name }));
+                const filtered = choices.filter(c => c.name.toLowerCase().includes(focusedOption.value.toLowerCase())).slice(0, 25);
+                await interaction.respond(filtered);
+            }
+        }
+
+        // Autocomplete pour WIKI
+        if (commandName === 'wiki') {
+            // Suggestion des ID de fiches
+            if (focusedOption.name === 'id') {
+                const choices = Object.values(serverWiki).map(e => ({
+                    name: `${e.fields.name || e.id} (${e.id})`,
+                    value: e.id
+                }));
+                const filtered = choices.filter(c => c.name.toLowerCase().includes(focusedValue)).slice(0, 25);
+                return await interaction.respond(filtered);
+            }
+
+            // Suggestion des fichiers pour la suppression
+            if (focusedOption.name === 'nom_disque') {
+                const targetID = interaction.options.getString('id');
+                const entry = serverWiki[targetID];
+
+                if (entry && entry.files) {
+                    const fileChoices = entry.files.map(f => ({
+                        name: f.name, 
+                        value: f.path 
+                    }));
+                    const filteredFiles = fileChoices.filter(f => f.name.toLowerCase().includes(focusedValue)).slice(0, 25);
+                    return await interaction.respond(filteredFiles);
+                }
+                return await interaction.respond([]);
+            }
         }
     }
 });
 
 const TOKEN = process.env.TOKEN;
-if (!TOKEN) {
-    console.error("❌ Erreur : TOKEN manquant dans le .env");
-    process.exit(1);
-}
-
-client.login(TOKEN).catch(err => {
-    console.error("❌ Impossible de se connecter :", err.message);
-});
+client.login(TOKEN).catch(err => console.error("❌ Erreur Login :", err.message));
