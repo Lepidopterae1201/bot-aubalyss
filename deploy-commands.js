@@ -54,6 +54,20 @@ const commands = [
                     { name: 'Décroissant (Haut -> Bas)', value: 'desc' }, 
                     { name: 'Croissant (Bas -> Haut)', value: 'asc' }
                 )))
+        .addSubcommand(sub => sub.setName('edit').setDescription('Modifier un combattant existant')
+            .addStringOption(opt => opt.setName('cible').setDescription('Nom actuel du combattant').setRequired(true).setAutocomplete(true))
+            .addIntegerOption(opt => opt.setName('score').setDescription('Nouveau score d\'initiative'))
+            .addStringOption(opt => opt.setName('nouveau-nom').setDescription('Nouveau nom du personnage')))
+        .addSubcommand(sub => 
+            sub.setName('remove')
+                .setDescription('Retirer un combattant spécifique')
+                .addStringOption(opt => 
+                    opt.setName('nom')
+                    .setDescription('Nom du personnage à supprimer')
+                    .setRequired(true)
+                    .setAutocomplete(true)
+                )
+        )
 
         // Sous-commandes de gestion des sessions (pour avoir plusieurs combats en pause)
         .addSubcommand(sub => sub.setName('create').setDescription('Créer et activer un nouveau combat')
@@ -64,7 +78,6 @@ const commands = [
             .addStringOption(opt => opt.setName('nom').setDescription('Nom du combat à supprimer').setRequired(true).setAutocomplete(true))),
 
     // --- CATEGORIE : CODEX / WIKI (Gestion de lore et fichiers) ---
-    // --- CATEGORIE : WIKI (Corrigée : Pas de mélange Subcommands/Groups) ---
     new SlashCommandBuilder()
         .setName('wiki')
         .setDescription('Gère le Codex du serveur')

@@ -104,6 +104,65 @@ module.exports = async (interaction, serverID) => {
             break;
         }
 
+        case "edit": {
+            const targetName = interaction.options.getString('cible');
+            const newScore = interaction.options.getInteger('score');
+            const newName = interaction.options.getString('nouveau-nom');
+
+            // Recherche du combattant dans la session active
+            const combatant = currentSession.list.find(c => c.name.toLowerCase() === targetName.toLowerCase());
+
+            if (!combatant) {
+                return interaction.reply({ 
+                    content: `❌ Le combattant **"${targetName}"** n'existe pas dans la session **"${activeSessionName}"**.`, 
+                    ephemeral: true 
+                });
+            }
+
+            // Mise à jour des valeurs si fournies
+            if (newScore !== null) combatant.score = newScore;
+            if (newName) combatant.name = newName;
+
+            // On trie à nouveau car le score a pu changer l'ordre
+            sortAndTrack(currentSession);
+            storage.save(db);
+
+            await interaction.reply(`✅ **${targetName}** a été mis à jour dans **"${activeSessionName}"**.`);
+            break;
+        }
+
+        case "remove": {
+            const targetName = interaction.options.getString('nom');
+            const index = currentSession.list.findIndex(c => c.name.toLowerCase() === targetName.toLowerCase());
+
+            if (index === -1) {
+                return interaction.reply({ 
+                    content: `❌ **${targetName}** est introuvable dans la session active.`, 
+                    ephemeral: true 
+                });
+            }
+
+            // Suppression du combattant
+            currentSession.list.splice(index, 1);
+
+            // Ajustement du tour actuel
+            if (currentSession.list.length === 0) {
+                currentSession.currentTurn = 0;
+            } else {
+                // Si on supprime quelqu'un qui jouait avant ou pendant le tour actuel, 
+                // on recule le pointeur pour ne pas sauter le joueur suivant.
+                if (index <= currentSession.currentTurn && currentSession.currentTurn > 0) {
+                    currentSession.currentTurn--;
+                }
+                // Sécurité pour ne pas dépasser la nouvelle taille de la liste
+                currentSession.currentTurn = currentSession.currentTurn % currentSession.list.length;
+            }
+
+            storage.save(db);
+            await interaction.reply(`💀 **${targetName}** a été retiré du combat **"${activeSessionName}"**.`);
+            break;
+        }
+
         case "clear": {
             currentSession.list = []; 
             currentSession.currentTurn = 0;

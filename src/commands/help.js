@@ -67,11 +67,23 @@ module.exports = async (interaction) => {
 
     // --- 5. INITIATIVE ---
     const initDetailed = new EmbedBuilder()
-        .setColor(0xE74C3C)
-        .setTitle("⚔️ Gestion de l'Initiative")
-        .addFields(
-            { name: "🚩 Combat", value: "• **/init add** : Ajoute un combattant.\n• **/init sort** : Trie l'ordre.\n• **/init next** : Passe au suivant.\n• **/init show** : Affiche la timeline." }
-        );
+    .setColor(0xE74C3C)
+    .setTitle("⚔️ Gestion de l'Initiative")
+    .addFields(
+        { 
+            name: "🚩 Préparation & Modifs", 
+            value: "• **/init add** `[score] [nom]` : Ajoute un combattant.\n" +
+                   "• **/init edit** `[cible]` : Modifie le score ou le nom d'un combattant.\n" +
+                   "• **/init remove** `[nom]` : Supprime un combattant spécifique.\n" +
+                   "• **/init sort** : Change l'ordre (Décroissant/Croissant)." 
+        },
+        { 
+            name: "🔄 Déroulement", 
+            value: "• **/init show** : Affiche la timeline du combat actif.\n" +
+                   "• **/init next** : Passe au tour suivant.\n" +
+                   "• **/init clear** : Vide toute la liste actuelle." 
+        }
+    );
 
     // --- 6. CODEX (WIKI) ---
     const wikiDetailed = new EmbedBuilder()

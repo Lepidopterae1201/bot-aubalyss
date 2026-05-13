@@ -201,9 +201,19 @@ client.on(Events.InteractionCreate, async (interaction) => {
 
         // Autocomplete pour INITIATIVE
         if (commandName === 'init') {
-            const initiatives = db.guilds[serverID]?.initiatives?.sessions || {};
+            const initiatives = db.guilds[serverID]?.initiatives || {};
+            const activeSession = initiatives.sessions?.[initiatives.active];
+
+            // Autocomplete pour les noms de sessions
             if (focusedOption.name === 'nom') {
-                const choices = Object.keys(initiatives).map(name => ({ name, value: name }));
+                const choices = Object.keys(initiatives.sessions || {}).map(name => ({ name, value: name }));
+                const filtered = choices.filter(c => c.name.toLowerCase().includes(focusedValue)).slice(0, 25);
+                return await interaction.respond(filtered);
+            }
+
+            // Autocomplete pour les combattants (pour la commande edit)
+            if (focusedOption.name === 'cible' && activeSession) {
+                const choices = activeSession.list.map(p => ({ name: `${p.score} : ${p.name}`, value: p.name }));
                 const filtered = choices.filter(c => c.name.toLowerCase().includes(focusedValue)).slice(0, 25);
                 return await interaction.respond(filtered);
             }
