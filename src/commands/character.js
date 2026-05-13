@@ -2,6 +2,7 @@ const { ModalBuilder, TextInputBuilder, TextInputStyle, ActionRowBuilder, EmbedB
 const storage = require("../../storage");
 const path = require("path");
 const { downloadImage, generateID } = require("../utils/helpers");
+const rollDice = require("../utils/diceEngine");
 
 /**
  * MODULE CHARACTER
@@ -136,27 +137,63 @@ module.exports = async (interaction, serverID) => {
 
         // --- ROLL : Le moteur de jeu avec Bonus/Malus et Overrides ---
         case "roll": {
-            if (!canEditCharacter(char)) return interaction.reply({ content: "❌ You don't have permission to roll with this character.", ephemeral: true });
+            if (!canEditCharacter(char)) return interaction.reply({ content: "❌ Access denied.", ephemeral: true });
 
-            const statName = interaction.options.getString("stat");
-            const statVal = char.stats[statName] || 0;
+            const statInput = interaction.options.getString("stat"); // Peut être "Force" ou "AttaqueEpee"
             const bonus = interaction.options.getInteger("bonus") || 0;
             const malus = interaction.options.getInteger("malus") || 0;
             
-            const faces = interaction.options.getInteger("faces") || char.overrides?.dice || campaign.rules.dice || 20;
+            const userMacros = db.macros?.[interaction.user.id] || {};
             const system = char.overrides?.system || campaign.rules.system || "d20";
-            const die = Math.floor(Math.random() * faces) + 1;
+            const faces = interaction.options.getInteger("faces") || char.overrides?.dice || campaign.rules.dice || 20;
 
-            let msg = `🎲 **${char.name}** / **${statName}**:\n`;
-            if (system === "roll_under") {
-                const target = statVal + bonus - malus;
-                msg += `Target: \`${target}\` | Roll: \`${die}\` -> ${die <= target ? "✅ **SUCCESS**" : "❌ **FAILURE**"}`;
-            } else {
-                const total = die + statVal + bonus - malus;
-                msg += `Roll: \`${die}\` + Stat: ${statVal} ${bonus ? `+${bonus}` : ""} ${malus ? `-${malus}` : ""} = **${total}**`;
+            let formula;
+            let rollTitle = `Test de ${statInput}`;
+
+            // --- PRIORITÉ 1 : LA MACRO ---
+            if (userMacros[statInput.toLowerCase()]) {
+                formula = userMacros[statInput.toLowerCase()];
+                rollTitle = `Action : ${statInput}`;
+                
+                // On applique les bonus/malus même sur une macro
+                if (bonus !== 0) formula += ` + ${bonus}`;
+                if (malus !== 0) formula += ` - ${malus}`;
+            } 
+            // --- PRIORITÉ 2 : LA STATISTIQUE DU PERSO ---
+            else {
+                const statVal = char.stats[statInput] || 0;
+                formula = `1d${faces}`;
+
+                if (system === "roll_under") {
+                    const target = statVal + bonus - malus;
+                    formula += ` <= ${target}`;
+                } else {
+                    if (statVal !== 0) formula += ` + ${statVal}`;
+                    if (bonus !== 0) formula += ` + ${bonus}`;
+                    if (malus !== 0) formula += ` - ${malus}`;
+                }
             }
 
-            await interaction.reply(msg);
+            // --- EXÉCUTION ---
+            try {
+                const roll = rollDice(formula);
+                const embed = new EmbedBuilder()
+                    .setAuthor({ 
+                        name: `${char.name} - ${rollTitle}`, 
+                        iconURL: `${SERVER_URL}/uploads/${char.avatar}` 
+                    })
+                    .setColor(roll.check ? (roll.check.isSuccess ? 0x2ecc71 : 0xe74c3c) : 0x5865F2)
+                    .addFields({ 
+                        name: `# ${roll.value}${roll.type}`, 
+                        value: `**Détails:** \`[${roll.formula} (${roll.detail})]\`` + 
+                               (roll.check ? `\n**Résultat:** ${roll.check.label} (Cible ${roll.check.condition})` : ""),
+                        inline: false 
+                    });
+
+                await interaction.reply({ embeds: [embed] });
+            } catch (e) {
+                await interaction.reply({ content: "❌ Erreur : " + e.message, ephemeral: true });
+            }
             break;
         }
 

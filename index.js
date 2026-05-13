@@ -261,15 +261,23 @@ client.on(Events.InteractionCreate, async (interaction) => {
 
             // Suggestion des STATISTIQUES (Basé sur la fiche actuelle)
             // Utilisé pour : stat (roll, set-stat)
-            if (focusedOption.name === 'stat' || focusedOption.name === 'nom') {
+            if (focusedOption.name === 'stat') {
                 const charId = interaction.options.getString('personnage') || campaign.userActiveChar?.[interaction.user.id];
                 const character = campaign.characters[charId];
+                const userMacros = db.macros?.[interaction.user.id] || {};
                 
+                let choices = [];
+
+                // On ajoute les stats de la fiche
                 if (character && character.stats) {
-                    const choices = Object.keys(character.stats).map(s => ({ name: s, value: s }));
-                    const filtered = choices.filter(c => c.name.toLowerCase().includes(focusedValue)).slice(0, 25);
-                    return await interaction.respond(filtered);
+                    choices.push(...Object.keys(character.stats).map(s => ({ name: `📊 Stat : ${s}`, value: s })));
                 }
+
+                // On ajoute les macros de l'utilisateur
+                choices.push(...Object.keys(userMacros).map(m => ({ name: `💾 Macro : ${m}`, value: m })));
+
+                const filtered = choices.filter(c => c.name.toLowerCase().includes(focusedValue)).slice(0, 25);
+                return await interaction.respond(filtered);
             }
         }
 
