@@ -184,19 +184,16 @@ client.on(Events.InteractionCreate, async (interaction) => {
         const serverID = interaction.guildId;
 
         // Autocomplete pour HELP
-        if (commandName === 'help') {
-            const categories = [
-                { name: '🎲 Dés & Macros', value: 'dice' },
-                { name: '🗺️ Campagnes (Univers)', value: 'campaign' },
-                { name: '👤 Personnages (Fiches)', value: 'char' },
-                { name: '⚔️ Initiative (Combat)', value: 'init' },
-                { name: '📜 Codex (Wiki)', value: 'wiki' },
-                { name: '📖 Livre d\'Or (Citations)', value: 'quote' },
-                { name: '🛠️ Administration', value: 'admin' }
-            ];
-            const filtered = categories.filter(c => c.name.toLowerCase().includes(focusedValue));
-            return await interaction.respond(filtered);
-        }
+        const categories = [
+            { name: '🎲 Dés & Macros', value: 'dice' },
+            { name: '🎨 Dés Personnalisés', value: 'custom-dice' },
+            { name: '🗺️ Campagnes (Univers)', value: 'campaign' },
+            { name: '👤 Personnages (Fiches)', value: 'char' },
+            { name: '⚔️ Initiative (Combat)', value: 'init' },
+            { name: '📜 Codex (Wiki)', value: 'wiki' },
+            { name: '📖 Livre d\'Or (Citations)', value: 'quote' },
+            { name: '🛠️ Administration', value: 'admin' }
+        ];
 
         // Autocomplete pour INITIATIVE
         if (commandName === 'init') {
