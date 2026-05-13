@@ -184,9 +184,10 @@ client.on(Events.InteractionCreate, async (interaction) => {
         const serverID = interaction.guildId;
 
         // Autocomplete pour HELP
-        const categories = [
+        if (commandName === 'help') {
+            const categories = [
             { name: '🎲 Dés & Macros', value: 'dice' },
-            { name: '🎨 Dés Personnalisés', value: 'custom-dice' },
+            { name: '🎨 Dés Personnalisés', value: 'custom-dice' }, // Ajoutez cette ligne
             { name: '🗺️ Campagnes (Univers)', value: 'campaign' },
             { name: '👤 Personnages (Fiches)', value: 'char' },
             { name: '⚔️ Initiative (Combat)', value: 'init' },
@@ -194,6 +195,9 @@ client.on(Events.InteractionCreate, async (interaction) => {
             { name: '📖 Livre d\'Or (Citations)', value: 'quote' },
             { name: '🛠️ Administration', value: 'admin' }
         ];
+            const filtered = categories.filter(c => c.name.toLowerCase().includes(focusedValue));
+            return await interaction.respond(filtered);
+        }
 
         // Autocomplete pour INITIATIVE
         if (commandName === 'init') {
