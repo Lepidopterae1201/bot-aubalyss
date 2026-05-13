@@ -182,10 +182,10 @@ const commands = [
         
         // Lancer et consultation
         .addSubcommand(sub => sub.setName('roll')
-            .setDescription('Lancer le dé (doit être complet)')
-            .addStringOption(o => o.setName('nom').setDescription('Nom du dé').setRequired(true).setAutocomplete(true)))
-        .addSubcommand(sub => sub.setName('list').setDescription('Afficher tous les dés et leurs faces'))
-    
+            .setDescription('Lancer un ou plusieurs dés personnalisés')
+            .addStringOption(o => o.setName('nom').setDescription('Nom du dé').setRequired(true).setAutocomplete(true))
+            .addIntegerOption(o => o.setName('quantite').setDescription('Nombre de dés à lancer (max 10)').setMinValue(1).setMaxValue(10)))
+
         // Outils d'édition et suppression
         .addSubcommand(sub => sub.setName('delete-dice').setDescription('Supprimer un dé complet')
             .addStringOption(o => o.setName('nom').setDescription('Nom du dé').setRequired(true).setAutocomplete(true)))

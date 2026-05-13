@@ -58,32 +58,54 @@ module.exports = async (interaction, serverID) => {
         case "roll": {
             const name = interaction.options.getString("nom").toLowerCase();
             const die = dicePool[name];
+            const qty = interaction.options.getInteger("quantite") || 1; //
 
             if (!die || die.currentFaces === 0) return interaction.reply("❌ Dé vide ou inexistant.");
             
-            // Vérification de complétion (Le total doit être 1/1)
             if (die.currentFaces < die.maxFaces) {
                 return interaction.reply({ 
-                    content: `⚠️ Ce dé est incomplet (**${die.currentFaces}/${die.maxFaces}** faces remplies). Termine-le avant de lancer !`, 
+                    content: `⚠️ Ce dé est incomplet (**${die.currentFaces}/${die.maxFaces}** faces remplies).`, 
                     ephemeral: true 
                 });
             }
 
-            // Logique de tirage pondéré
+            // Préparation du pool de tirage pondéré
             const pool = [];
             die.faces.forEach(f => {
                 for(let i=0; i < f.weight; i++) pool.push(f);
             });
 
-            const result = pool[Math.floor(Math.random() * pool.length)];
+            const results = [];
+            for (let i = 0; i < qty; i++) {
+                const pick = pool[Math.floor(Math.random() * pool.length)];
+                results.push(pick);
+            } //
 
-            const embed = new EmbedBuilder()
-                .setTitle(`🎲 Lancer : ${name.toUpperCase()}`)
-                .setDescription(`Le destin a choisi : **${result.name}**`)
-                .setImage(`${SERVER_URL}/uploads/${result.path}`)
-                .setColor(0xF1C40F);
+            if (qty === 1) {
+                // Affichage classique pour un seul dé
+                const result = results[0];
+                const embed = new EmbedBuilder()
+                    .setTitle(`🎲 Lancer : ${name.toUpperCase()}`)
+                    .setDescription(`Le destin a choisi : **${result.name}**`)
+                    .setImage(`${SERVER_URL}/uploads/${result.path}`)
+                    .setColor(0xF1C40F);
+                return interaction.reply({ embeds: [embed] });
+            } else {
+                // Affichage groupé pour plusieurs dés
+                const embeds = results.map((res, index) => {
+                    return new EmbedBuilder()
+                        .setAuthor({ name: `Dé #${index + 1}: ${res.name}` })
+                        .setThumbnail(`${SERVER_URL}/uploads/${res.path}`)
+                        .setColor(0xF1C40F);
+                });
 
-            return interaction.reply({ embeds: [embed] });
+                const summary = results.map((res, i) => `**#${i+1}**: ${res.name}`).join(" | ");
+                
+                return interaction.reply({ 
+                    content: `🎲 **Lancer multiple (${qty}x ${name})**\nRésultats : ${summary}`,
+                    embeds: embeds.slice(0, 10) // Discord limite à 10 embeds par message
+                });
+            }
         }
 
         case "list": {
