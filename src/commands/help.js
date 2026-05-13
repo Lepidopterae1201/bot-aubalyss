@@ -47,12 +47,23 @@ module.exports = async (interaction) => {
 
     // --- 4. CHARACTER ---
     const charDetailed = new EmbedBuilder()
-        .setColor(0x2ECC71)
-        .setTitle("👤 Fiches de Personnages")
-        .addFields(
-            { name: "📝 Création", value: "• **/char create** : Crée ta fiche.\n• **/char edit-bio** : Modifie ton histoire et tes secrets.\n• **/char show** : Affiche une fiche." },
-            { name: "🎲 Jeu", value: "• **/char roll** `[stat]` : Jet basé sur ta fiche.\n• **/char set-stat** : Modifie tes statistiques.\n• **/char token-add / remove** : Gère tes jetons." }
-        );
+    .setColor(0x2ECC71)
+    .setTitle("👤 Fiches de Personnages")
+    .setDescription("Tes personnages sont liés à la campagne active.")
+    .addFields(
+        { 
+            name: "📝 Création & Progression", 
+            value: "• **/char create** : Crée ta fiche avec un portrait.\n• **/char show** : Affiche tes statistiques, ta bio et ton **XP**.\n• **/char edit-bio** : Modifie ton histoire (publique) et tes secrets (privés)." 
+        },
+        { 
+            name: "🎲 Jeu & Jet de dés", 
+            value: "• **/char roll** `[stat]` : Jet via tes **stats** ou tes **macros** (+ bonus/malus).\n• **/char set-stat** : Modifie manuellement une valeur statistique.\n• **/char token-add / token-remove** : Gère tes jetons de ressource." 
+        },
+        { 
+            name: "⚙️ Gestion & Visibilité", 
+            value: "• **/char switch** : Change ton personnage actif.\n• **/char visibility-edit** : Rend ta fiche Publique ou Privée.\n• **/char grant** : Donne accès à ta fiche à un autre utilisateur." 
+        }
+    );
 
     // --- 5. INITIATIVE ---
     const initDetailed = new EmbedBuilder()
