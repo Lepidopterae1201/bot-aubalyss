@@ -63,7 +63,7 @@ module.exports = async (interaction) => {
         .addFields(
             { name: "🎲 Consultation Aléatoire", value: "• **/quote random** : Affiche une pépite au hasard." },
             { name: "📚 Archives & Recherche", value: "• **/quote list** : Liste toutes les citations (ID + texte).\n• **/quote getbyid** `[ID]` : Affiche une citation précise.\n• **/quote getbyuser** `[@user]` : Toutes les perles d'un membre." },
-            { name: "✍️ Gestion", value: "• **/quote add** `[@user] [texte]` : Ajout manuel.\n• **/quote delete** `[ID]` : Supprime une citation." },
+            { name: "✍️ Gestion", value: "• **/quote add** `[@user] [texte]` : Ajout manuel.\n• **/quote edit** `[ID]` : Ouvre le formulaire de modification.\n• **/quote delete** `[ID]` : Supprime une citation." },
             { name: "⭐ Sauvegarde Rapide", value: "Réagis avec l'émoji configuré (par défaut ⭐) sur un message pour l'immortaliser !" }
         );
 
