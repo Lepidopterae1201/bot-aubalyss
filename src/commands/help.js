@@ -15,6 +15,18 @@ module.exports = async (interaction) => {
             { name: "🎨 Couleurs", value: "🟢 Succès | 🔴 Échec | 🟡 Mixte | 🔵 Simple" }
         );
 
+    // --- DÉS CUSTOMISÉS ---
+    const customDiceDetailed = new EmbedBuilder()
+        .setColor(0xF1C40F)
+        .setTitle("🎨 Dés Personnalisés (Narratifs)")
+        .setDescription("Créez vos propres dés avec des images pour des systèmes narratifs (ex: Fate, Star Wars, Genesys).")
+        .addFields(
+            { name: "🚩 Initialisation", value: "• **/custom-dice create** `[nom] [total_faces]` : Crée la structure d'un dé.\n• **/custom-dice list** : Affiche votre inventaire de dés." },
+            { name: "🎨 Configuration", value: "• **/custom-dice add-face** `[nom] [image] [quantite]` : Ajoute un symbole à une ou plusieurs faces.\n• **/custom-dice edit-face** : Modifie le nom ou le poids (quantité) d'une face existante." },
+            { name: "🎲 Utilisation", value: "• **/custom-dice roll** `[nom]` : Lance le dé (le dé doit être complet : toutes les faces remplies)." },
+            { name: "⚙️ Gestion", value: "• **/custom-dice edit-dice** : Change le nombre total de faces.\n• **/custom-dice delete-face** : Retire un symbole du dé.\n• **/custom-dice delete-dice** : Supprime définitivement un dé." }
+        );
+    
     // --- CAMPAIGN ---
     const campaignDetailed = new EmbedBuilder()
         .setColor(0x9B59B6)
