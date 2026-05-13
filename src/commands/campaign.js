@@ -95,6 +95,72 @@ module.exports = async (interaction, serverID) => {
             await interaction.reply(`✅ ${user.username} is now ${role} for ${targetName}.`);
             break;
 
+        // --- JOURNAL D'AVENTURE ---
+    case "journal-add": {
+        if (!canEdit(campaign)) return interaction.reply("❌ Seul le MJ peut écrire dans le journal.");
+        
+        const entree = interaction.options.getString("entree");
+        if (!campaign.journal) campaign.journal = [];
+
+        const date = new Date().toLocaleDateString("fr-FR", { day: 'numeric', month: 'long', year: 'numeric' });
+        campaign.journal.push({
+            date,
+            text: entree,
+            author: interaction.user.username
+        });
+
+        storage.save(db);
+        await interaction.reply(`🖋️ Nouvelle page ajoutée au journal de **${campaign.name}** !`);
+        break;
+    }
+
+    case "journal-list": {
+        if (!campaign.journal || campaign.journal.length === 0) {
+            return interaction.reply("📭 Le journal est encore vierge pour le moment.");
+        }
+
+        const embed = new EmbedBuilder()
+            .setTitle(`📖 Chroniques de : ${campaign.name}`)
+            .setColor(0xF1C40F);
+
+        // On affiche les 5 dernières entrées
+        campaign.journal.slice(-5).reverse().forEach(entry => {
+            embed.addFields({ name: `🗓️ ${entry.date}`, value: `${entry.text}\n*(Par ${entry.author})*` });
+        });
+
+        await interaction.reply({ embeds: [embed] });
+        break;
+    }
+
+    // --- GESTION DE L'EXPÉRIENCE ---
+    case "xp-grant": {
+        if (!canEdit(campaign)) return interaction.reply("❌ Seul le MJ peut distribuer de l'XP.");
+        
+        const montant = interaction.options.getInteger("montant");
+        const cible = interaction.options.getUser("joueur");
+        let logs = [];
+
+        if (cible) {
+            // Un seul joueur
+            const charId = campaign.userActiveChar?.[cible.id];
+            const character = campaign.characters[charId];
+            if (!character) return interaction.reply("❌ Ce joueur n'a pas de personnage actif.");
+            
+            character.xp = (character.xp || 0) + montant;
+            logs.push(`**${character.name}** (+${montant} XP)`);
+        } else {
+            // Tout le groupe
+            Object.values(campaign.characters).forEach(c => {
+                c.xp = (c.xp || 0) + montant;
+                logs.push(`**${c.name}** (+${montant} XP)`);
+            });
+        }
+
+        storage.save(db);
+        await interaction.reply(`✨ **Progression !**\n${logs.join("\n")}`);
+        break;
+    }
+        
         // --- DELETE : Supprime une campagne et ses fiches ---
         case "delete": {
             const targetDelete = interaction.options.getString("name");

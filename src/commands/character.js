@@ -125,6 +125,10 @@ module.exports = async (interaction, serverID) => {
 
             for (const [n, v] of Object.entries(displayChar.stats)) embed.addFields({ name: n, value: `**${v}**`, inline: true });
 
+            if (displayChar.xp) {
+                embed.addFields({ name: "✨ Expérience", value: `\`${displayChar.xp}\` XP`, inline: true });
+            }
+
             embed.addFields({ name: "📖 Biography", value: displayChar.bioPublic, inline: false });
 
             // On affiche les secrets uniquement aux éditeurs/proprio

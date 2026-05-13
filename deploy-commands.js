@@ -137,7 +137,13 @@ const commands = [
                 .addChoices({name: 'Editor', value: 'editor'}, {name: 'Visitor', value: 'visitor'})))
         .addSubcommand(sub => sub.setName('delete').setDescription('Delete a campaign')
             .addStringOption(o => o.setName('name').setDescription('Campaign to delete').setRequired(true).setAutocomplete(true))
-            .addStringOption(o => o.setName('confirm').setDescription('Type DELETE to confirm').setRequired(true))),
+            .addStringOption(o => o.setName('confirm').setDescription('Type DELETE to confirm').setRequired(true)))
+        .addSubcommand(sub => sub.setName('journal-add').setDescription('Ajouter une note au journal d\'aventure')
+            .addStringOption(o => o.setName('entree').setDescription('Le récit de vos exploits').setRequired(true)))
+        .addSubcommand(sub => sub.setName('journal-list').setDescription('Consulter les dernières notes du journal'))
+        .addSubcommand(sub => sub.setName('xp-grant').setDescription('Distribuer de l\'expérience')
+            .addIntegerOption(o => o.setName('montant').setDescription('Quantité d\'XP').setRequired(true))
+            .addUserOption(o => o.setName('joueur').setDescription('Cible (laisser vide pour tout le groupe)'))),
 
     // --- CATEGORIE : CHARACTER (RPG Sheets) ---
     new SlashCommandBuilder()

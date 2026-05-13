@@ -27,12 +27,23 @@ module.exports = async (interaction) => {
 
     // --- 3. CAMPAIGN ---
     const campaignDetailed = new EmbedBuilder()
-        .setColor(0x9B59B6)
-        .setTitle("🗺️ Gestion des Campagnes")
-        .addFields(
-            { name: "🚩 Administration", value: "• **/campaign create** : Crée une campagne.\n• **/campaign settings** : Change le système ou la visibilité.\n• **/campaign switch** : Change l'univers actif." },
-            { name: "🤝 Accès", value: "• **/campaign list** : Liste les campagnes.\n• **/campaign grant** : Partage les droits d'accès." }
-        );
+    .setColor(0x9B59B6)
+    .setTitle("🗺️ Gestion des Campagnes")
+    .setDescription("Gère plusieurs univers de jeu et assure le suivi de tes sessions.")
+    .addFields(
+        { 
+            name: "🚩 Administration", 
+            value: "• **/campaign create** : Crée une campagne.\n• **/campaign settings** : Change le système (D20/Roll Under) ou la visibilité.\n• **/campaign switch** : Change l'univers actif." 
+        },
+        { 
+            name: "🤝 Accès & Visibilité", 
+            value: "• **/campaign list** : Liste toutes les campagnes.\n• **/campaign grant** : Partage les droits d'édition ou de lecture." 
+        },
+        { 
+            name: "📖 Journal & Progression", 
+            value: "• **/campaign journal-add** : Note un événement marquant dans les chroniques.\n• **/campaign journal-list** : Relis les dernières entrées du journal.\n• **/campaign xp-grant** : Distribue de l'expérience à un joueur ou à tout le groupe." 
+        }
+    );
 
     // --- 4. CHARACTER ---
     const charDetailed = new EmbedBuilder()
