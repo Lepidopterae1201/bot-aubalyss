@@ -106,12 +106,35 @@ client.on(Events.MessageReactionAdd, async (reaction, user) => {
     }
 });
 
-// 2. GESTION DES INTERACTIONS (Commandes & Autocomplete)
+// 2. GESTION DES INTERACTIONS (Commandes, Autocomplete, Formulaires)
 client.on(Events.InteractionCreate, async (interaction) => {
     
     // --- COMMANDES SLASH ---
     if (interaction.isChatInputCommand()) {
         await handleCommand(interaction, client);
+    }
+
+    // --- FORMULAIRES (MODALS) ---
+    if (interaction.isModalSubmit()) {
+        if (interaction.customId.startsWith('quote_edit_')) {
+            const quoteId = interaction.customId.split('_')[2];
+            const newText = interaction.fields.getTextInputValue('quote_new_text');
+            
+            const db = storage.load();
+            const serverID = interaction.guildId;
+            
+            if (db.guilds[serverID]?.quotes[quoteId]) {
+                db.guilds[serverID].quotes[quoteId].text = newText;
+                storage.save(db);
+
+                await interaction.reply({ 
+                    content: `✅ La citation \`${quoteId}\` a été modifiée avec succès !`, 
+                    ephemeral: true 
+                });
+            } else {
+                await interaction.reply({ content: "❌ Erreur : Citation introuvable.", ephemeral: true });
+            }
+        }
     }
 
     // --- AUTOCOMPLÉTION ---
@@ -122,7 +145,6 @@ client.on(Events.InteractionCreate, async (interaction) => {
         
         const db = storage.load();
         const serverID = interaction.guildId;
-        const serverWiki = db.guilds[serverID]?.wiki || {};
 
         // Autocomplete pour HELP
         if (commandName === 'help') {
@@ -139,21 +161,17 @@ client.on(Events.InteractionCreate, async (interaction) => {
 
         // Autocomplete pour INITIATIVE
         if (commandName === 'init') {
-            const db = storage.load();
-            const serverID = interaction.guildId;
             const initiatives = db.guilds[serverID]?.initiatives?.sessions || {};
-            const focusedOption = interaction.options.getFocused(true);
-
             if (focusedOption.name === 'nom') {
                 const choices = Object.keys(initiatives).map(name => ({ name, value: name }));
-                const filtered = choices.filter(c => c.name.toLowerCase().includes(focusedOption.value.toLowerCase())).slice(0, 25);
-                await interaction.respond(filtered);
+                const filtered = choices.filter(c => c.name.toLowerCase().includes(focusedValue)).slice(0, 25);
+                return await interaction.respond(filtered);
             }
         }
 
         // Autocomplete pour WIKI
         if (commandName === 'wiki') {
-            // Suggestion des ID de fiches
+            const serverWiki = db.guilds[serverID]?.wiki || {};
             if (focusedOption.name === 'id') {
                 const choices = Object.values(serverWiki).map(e => ({
                     name: `${e.fields.name || e.id} (${e.id})`,
@@ -163,20 +181,28 @@ client.on(Events.InteractionCreate, async (interaction) => {
                 return await interaction.respond(filtered);
             }
 
-            // Suggestion des fichiers pour la suppression
             if (focusedOption.name === 'nom_disque') {
                 const targetID = interaction.options.getString('id');
                 const entry = serverWiki[targetID];
-
-                if (entry && entry.files) {
-                    const fileChoices = entry.files.map(f => ({
-                        name: f.name, 
-                        value: f.path 
-                    }));
+                if (entry?.files) {
+                    const fileChoices = entry.files.map(f => ({ name: f.name, value: f.path }));
                     const filteredFiles = fileChoices.filter(f => f.name.toLowerCase().includes(focusedValue)).slice(0, 25);
                     return await interaction.respond(filteredFiles);
                 }
                 return await interaction.respond([]);
+            }
+        }
+
+        // Autocomplete pour QUOTE (Livre d'or)
+        if (commandName === 'quote') {
+            const quotes = db.guilds[serverID]?.quotes || {};
+            if (focusedOption.name === 'id') {
+                const choices = Object.values(quotes).map(q => ({
+                    name: `[${q.id}] ${q.userName}: ${q.text.substring(0, 50)}...`,
+                    value: q.id
+                }));
+                const filtered = choices.filter(c => c.name.toLowerCase().includes(focusedValue)).slice(0, 25);
+                return await interaction.respond(filtered);
             }
         }
     }
