@@ -175,11 +175,11 @@ module.exports = async (interaction, serverID) => {
         }
 
         // --- TOKENS ---
-        case "tokenAdd":
-        case "tokenRemove": {
+        case "token-add":
+        case "token-remove": {
             if (!canEditCharacter(char)) return interaction.reply("❌ Access denied.");
             
-            if (sub === "tokenAdd") char.tokens++;
+            if (sub === "token-add") char.tokens++;
             else if (char.tokens > 0) char.tokens--;
 
             storage.save(db);
@@ -187,34 +187,28 @@ module.exports = async (interaction, serverID) => {
             break;
         }
 
-        case "visibilityEdit": {
+        case "visibility-edit": {
             if (char.ownerId !== interaction.user.id) return interaction.reply("❌ Only the owner can change settings.");
-
             const visibility = interaction.options.getString("visibility");
             if (visibility) char.visibility = visibility;
-
             storage.save(db);
             await interaction.reply({ content: `⚙️ Settings updated for **${char.name}**.`, ephemeral: true });
             break;
         }
 
-        // --- GRANT : Désigner des visiteurs ou éditeurs ---
-        case "visibilitygrant": {
+        case "visibility-grant": {
             if (char.ownerId !== interaction.user.id) return interaction.reply("❌ Only the owner can share access.");
-            
             const user = interaction.options.getUser("user");
             const role = interaction.options.getString("role");
-
             if (role === "editor") char.permissions.editors.push(user.id);
             else char.permissions.visitors.push(user.id);
-
             storage.save(db);
             await interaction.reply(`🤝 Access granted to **${user.username}** as **${role}**.`);
             break;
         }
 
         // --- SETTINGS OVERRIDE : Exceptions aux règles ---
-        case "settingsOverride": {
+        case "settings-override": {
             const check = validateOwnership();
             if (!check.valid) return interaction.reply(check.msg);
 

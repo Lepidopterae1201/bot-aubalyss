@@ -64,43 +64,20 @@ const commands = [
             .addStringOption(opt => opt.setName('nom').setDescription('Nom du combat à supprimer').setRequired(true).setAutocomplete(true))),
 
     // --- CATEGORIE : CODEX / WIKI (Gestion de lore et fichiers) ---
+    // --- CATEGORIE : WIKI (Corrigée : Pas de mélange Subcommands/Groups) ---
     new SlashCommandBuilder()
         .setName('wiki')
         .setDescription('Gère le Codex du serveur')
-        // Groupe Admin : gestion des permissions de modification
-        .addSubcommandGroup(group => group.setName('admin').setDescription('Modérateurs')
-            .addSubcommand(sub => sub.setName('add').setDescription('Ajouter').addUserOption(o => o.setName('utilisateur').setDescription('Cible').setRequired(true)))
-            .addSubcommand(sub => sub.setName('remove').setDescription('Retirer').addUserOption(o => o.setName('utilisateur').setDescription('Cible').setRequired(true))))
-        
-        // Configuration et consultation
-        .addSubcommand(sub => sub.setName('setchannel').setDescription('Salon des annonces').addChannelOption(o => o.setName('salon').setDescription('Cible').setRequired(true)))
         .addSubcommand(sub => sub.setName('list').setDescription('Index du savoir'))
-        .addSubcommand(sub => sub.setName('remove').setDescription('Supprimer une entrée').addStringOption(opt => opt.setName('id').setDescription('Nom ou ID de la fiche').setRequired(true).setAutocomplete(true)))
-        
-        // Création et Edition (utilisent l'ID pour identifier la fiche)
-        .addSubcommand(sub => sub.setName('add').setDescription('Créer une fiche')
-            .addStringOption(o => o.setName('titre').setDescription('Nom').setRequired(true))
-            .addStringOption(o => o.setName('champs').setDescription('Format: clé:"valeur"').setRequired(true))
-            .addAttachmentOption(o => o.setName('image').setDescription('Image (optionnel)')))
-        .addSubcommand(sub => sub.setName('edit').setDescription('Modifier une fiche')
-            .addStringOption(o => o.setName('id').setDescription('ID').setRequired(true).setAutocomplete(true))
-            .addStringOption(o => o.setName('champs').setDescription('Modifications').setRequired(true)))
-        .addSubcommand(sub => sub.setName('search').setDescription('Consulter le Codex')
-            .addStringOption(o => o.setName('id').setDescription('Nom ou ID').setRequired(true).setAutocomplete(true)))
-        
-        // Gestion des fichiers média liés aux fiches
-        .addSubcommand(sub =>
-            sub.setName('upload')
-                .setDescription('Ajouter un fichier à une fiche')
-                .addStringOption(opt => opt.setName('id').setDescription('ID de la fiche').setRequired(true).setAutocomplete(true))
-                .addAttachmentOption(opt => opt.setName('fichier').setDescription('Le fichier (Image, Audio, PDF...)').setRequired(true))
-        )
-        .addSubcommand(sub =>
-            sub.setName('remove-file')
-                .setDescription('Supprimer un fichier d\'une fiche')
-                .addStringOption(opt => opt.setName('id').setDescription('ID de la fiche').setRequired(true).setAutocomplete(true))
-                .addStringOption(opt => opt.setName('nom_disque').setDescription('Le fichier à supprimer').setRequired(true).setAutocomplete(true))
-        ),
+        .addSubcommand(sub => sub.setName('search').setDescription('Consulter le Codex').addStringOption(o => o.setName('id').setDescription('ID fiche').setRequired(true).setAutocomplete(true)))
+        .addSubcommand(sub => sub.setName('add').setDescription('Créer une fiche').addStringOption(o => o.setName('titre').setDescription('Nom').setRequired(true)).addStringOption(o => o.setName('champs').setDescription('clé:"valeur"').setRequired(true)).addAttachmentOption(o => o.setName('image').setDescription('Image')))
+        .addSubcommand(sub => sub.setName('edit').setDescription('Modifier une fiche').addStringOption(o => o.setName('id').setDescription('ID').setRequired(true).setAutocomplete(true)).addStringOption(o => o.setName('champs').setDescription('Modifications').setRequired(true)))
+        .addSubcommand(sub => sub.setName('remove').setDescription('Supprimer une entrée').addStringOption(opt => opt.setName('id').setDescription('ID fiche').setRequired(true).setAutocomplete(true)))
+        .addSubcommand(sub => sub.setName('upload').setDescription('Ajouter un fichier').addStringOption(opt => opt.setName('id').setDescription('ID fiche').setRequired(true).setAutocomplete(true)).addAttachmentOption(opt => opt.setName('fichier').setDescription('Fichier').setRequired(true)))
+        .addSubcommand(sub => sub.setName('remove-file').setDescription('Supprimer un fichier').addStringOption(opt => opt.setName('id').setDescription('ID fiche').setRequired(true).setAutocomplete(true)).addStringOption(opt => opt.setName('nom_disque').setDescription('Nom fichier').setRequired(true).setAutocomplete(true)))
+        .addSubcommand(sub => sub.setName('admin-add').setDescription('Ajouter un modérateur wiki').addUserOption(o => o.setName('utilisateur').setDescription('Cible').setRequired(true)))
+        .addSubcommand(sub => sub.setName('admin-remove').setDescription('Retirer un modérateur wiki').addUserOption(o => o.setName('utilisateur').setDescription('Cible').setRequired(true)))
+        .addSubcommand(sub => sub.setName('setchannel').setDescription('Salon des annonces').addChannelOption(o => o.setName('salon').setDescription('Cible').setRequired(true))),
 
     // --- CATEGORIE : QUOTE (Livre d'or) ---
     new SlashCommandBuilder()
@@ -166,50 +143,28 @@ const commands = [
     new SlashCommandBuilder()
         .setName('char')
         .setDescription('Gère les fiches de personnages')
-        .addSubcommand(sub => sub.setName('create').setDescription('Create a new character')
-            .addStringOption(o => o.setName('nom').setDescription('Character name').setRequired(true))
-            .addAttachmentOption(o => o.setName('portrait').setDescription('Character image')))
-        .addSubcommand(sub => sub.setName('show').setDescription('Display a character sheet')
-            .addStringOption(o => o.setName('personnage').setDescription('Specific character').setAutocomplete(true))
-            .addUserOption(o => o.setName('joueur').setDescription('Target player')))
-        .addSubcommand(sub => sub.setName('roll').setDescription('Roll a stat check')
-            .addStringOption(o => o.setName('stat').setDescription('Stat to use').setRequired(true).setAutocomplete(true))
-            .addIntegerOption(o => o.setName('bonus').setDescription('Bonus value'))
-            .addIntegerOption(o => o.setName('malus').setDescription('Penalty value'))
-            .addIntegerOption(o => o.setName('faces').setDescription('Dice faces override'))
-            .addStringOption(o => o.setName('personnage').setDescription('Specific character').setAutocomplete(true)))
-        .addSubcommand(sub => sub.setName('set-stat').setDescription('Set a stat value')
-            .addStringOption(o => o.setName('nom').setDescription('Stat name').setRequired(true))
-            .addIntegerOption(o => o.setName('valeur').setDescription('Value').setRequired(true))
-            .addStringOption(o => o.setName('personnage').setDescription('Specific character').setAutocomplete(true)))
-        .addSubcommand(sub => sub.setName('tokenadd').setDescription('Gain a token').addStringOption(o => o.setName('personnage').setAutocomplete(true)))
-        .addSubcommand(sub => sub.setName('tokenremove').setDescription('Spend a token').addStringOption(o => o.setName('personnage').setAutocomplete(true)))
-        .addSubcommand(sub => sub.setName('settings-override').setDescription('Override rules for this character')
-            .addStringOption(o => o.setName('personnage').setAutocomplete(true))
-            .addStringOption(o => o.setName('systeme').addChoices({name: 'Inherit', value: 'inherit'}, {name: 'D20', value: 'd20'}, {name: 'Roll Under', value: 'roll_under'}))
-            .addIntegerOption(o => o.setName('faces').setDescription('Default dice override'))
-            .addIntegerOption(o => o.setName('crit_succes').setDescription('Crit Success threshold'))
-            .addIntegerOption(o => o.setName('crit_echec').setDescription('Crit Failure threshold'))
-            .addBooleanOption(o => o.setName('reset').setDescription('Reset to campaign rules')))
-        .addSubcommand(sub => sub.setName('settings').setDescription('Character visibility')
-            .addStringOption(o => o.setName('personnage').setAutocomplete(true))
-            .addStringOption(o => o.setName('visibility').setRequired(true).addChoices({name: 'Public', value: 'public'}, {name: 'Private', value: 'private'})))
-        .addSubcommand(sub => sub.setName('grant').setDescription('Share character access')
-            .addStringOption(o => o.setName('personnage').setAutocomplete(true).setRequired(true))
-            .addUserOption(o => o.setName('user').setRequired(true))
-            .addStringOption(o => o.setName('role').setRequired(true).addChoices({name: 'Editor', value: 'editor'}, {name: 'Visitor', value: 'visitor'})))
-        .addSubcommand(sub => sub.setName('edit-bio').setDescription('Edit biography (Modal)')
-            .addStringOption(o => o.setName('personnage').setAutocomplete(true)))
-        .addSubcommand(sub => sub.setName('switch').setDescription('Change active character')
-            .addStringOption(o => o.setName('id').setDescription('Character to activate').setRequired(true).setAutocomplete(true)))
+        .addSubcommand(sub => sub.setName('create').setDescription('New character').addStringOption(o => o.setName('nom').setDescription('Name').setRequired(true)).addAttachmentOption(o => o.setName('portrait').setDescription('Portrait')))
+        .addSubcommand(sub => sub.setName('show').setDescription('Show sheet').addStringOption(o => o.setName('personnage').setDescription('Character ID').setAutocomplete(true)).addUserOption(o => o.setName('joueur').setDescription('Player')))
+        .addSubcommand(sub => sub.setName('roll').setDescription('Stat roll').addStringOption(o => o.setName('stat').setDescription('Stat').setRequired(true).setAutocomplete(true)).addIntegerOption(o => o.setName('bonus').setDescription('Bonus')).addIntegerOption(o => o.setName('malus').setDescription('Malus')).addIntegerOption(o => o.setName('faces').setDescription('Faces')).addStringOption(o => o.setName('personnage').setDescription('Character ID').setAutocomplete(true)))
+        .addSubcommand(sub => sub.setName('set-stat').setDescription('Set stat').addStringOption(o => o.setName('nom').setDescription('Stat name').setRequired(true)).addIntegerOption(o => o.setName('valeur').setDescription('Value').setRequired(true)).addStringOption(o => o.setName('personnage').setDescription('Character ID').setAutocomplete(true)))
+        .addSubcommand(sub => sub.setName('token-add').setDescription('Gain a token').addStringOption(o => o.setName('personnage').setDescription('Character ID').setAutocomplete(true)))
+        .addSubcommand(sub => sub.setName('token-remove').setDescription('Spend a token').addStringOption(o => o.setName('personnage').setDescription('Character ID').setAutocomplete(true)))
+        .addSubcommand(sub => sub.setName('settings-override').setDescription('Override rules').addStringOption(o => o.setName('personnage').setDescription('Character ID').setAutocomplete(true)).addStringOption(o => o.setName('systeme').setDescription('System').addChoices({name: 'Inherit', value: 'inherit'}, {name: 'D20', value: 'd20'}, {name: 'Roll Under', value: 'roll_under'})).addIntegerOption(o => o.setName('faces').setDescription('Dice override')).addIntegerOption(o => o.setName('crit_succes').setDescription('Crit success')).addIntegerOption(o => o.setName('crit_echec').setDescription('Crit fail')).addBooleanOption(o => o.setName('reset').setDescription('Reset rules')))
+        
+        // --- CORRECTION ICI : Visibility (Required) doit être avant Personnage (Optional) ---
+        .addSubcommand(sub => sub.setName('visibility-edit').setDescription('Character visibility')
+            .addStringOption(o => o.setName('visibility').setDescription('Mode').setRequired(true).addChoices({name: 'Public', value: 'public'}, {name: 'Private', value: 'private'}))
+            .addStringOption(o => o.setName('personnage').setDescription('Character ID').setAutocomplete(true)))
+        
+        .addSubcommand(sub => sub.setName('visibility-grant').setDescription('Share access').addStringOption(o => o.setName('personnage').setDescription('Character ID').setAutocomplete(true).setRequired(true)).addUserOption(o => o.setName('user').setDescription('User').setRequired(true)).addStringOption(o => o.setName('role').setDescription('Role').setRequired(true).addChoices({name: 'Editor', value: 'editor'}, {name: 'Visitor', value: 'visitor'})))
+        .addSubcommand(sub => sub.setName('edit-bio').setDescription('Edit biography').addStringOption(o => o.setName('personnage').setDescription('Character ID').setAutocomplete(true)))
+        .addSubcommand(sub => sub.setName('switch').setDescription('Change active character').addStringOption(o => o.setName('id').setDescription('ID').setRequired(true).setAutocomplete(true)))
         .addSubcommand(sub => sub.setName('list').setDescription('List your characters'))
-        .addSubcommand(sub => sub.setName('delete').setDescription('Delete a character')
-            .addStringOption(o => o.setName('personnage').setAutocomplete(true).setRequired(true))
-            .addStringOption(o => o.setName('confirmation').setDescription('Type character name').setRequired(true))),
-    
+        .addSubcommand(sub => sub.setName('delete').setDescription('Delete character').addStringOption(o => o.setName('personnage').setDescription('Character ID').setAutocomplete(true).setRequired(true)).addStringOption(o => o.setName('confirmation').setDescription('Type name').setRequired(true))),
+
     // --- CATEGORIE : CUSTOM DICE (Dés narratifs / Images) ---
     new SlashCommandBuilder()
-        .setName('customDice')
+        .setName('custom-dice')
         .setDescription('Gérer les dés narratifs')
         // Création du contenant (ex: un d6, d10...)
         .addSubcommand(sub => sub.setName('create')
@@ -218,7 +173,7 @@ const commands = [
             .addIntegerOption(o => o.setName('total_faces').setDescription('Nombre de faces totales (ex: 6)').setRequired(true)))
         
         // Ajout de faces dessinées (avec poids/quantité pour les probabilités)
-        .addSubcommand(sub => sub.setName('addFace')
+        .addSubcommand(sub => sub.setName('add-face')
             .setDescription('Ajouter un dessin à une ou plusieurs faces')
             .addStringOption(o => o.setName('nom').setDescription('Nom du dé').setRequired(true).setAutocomplete(true))
             .addAttachmentOption(o => o.setName('image').setDescription('Le dessin').setRequired(true))
@@ -232,15 +187,15 @@ const commands = [
         .addSubcommand(sub => sub.setName('list').setDescription('Afficher tous les dés et leurs faces'))
     
         // Outils d'édition et suppression
-        .addSubcommand(sub => sub.setName('deleteDice').setDescription('Supprimer un dé complet')
+        .addSubcommand(sub => sub.setName('delete-dice').setDescription('Supprimer un dé complet')
             .addStringOption(o => o.setName('nom').setDescription('Nom du dé').setRequired(true).setAutocomplete(true)))
-        .addSubcommand(sub => sub.setName('editDice').setDescription('Modifier le nombre total de faces d\'un dé')
+        .addSubcommand(sub => sub.setName('edit-dice').setDescription('Modifier le nombre total de faces d\'un dé')
             .addStringOption(o => o.setName('nom').setDescription('Nom du dé').setRequired(true).setAutocomplete(true))
             .addIntegerOption(o => o.setName('total').setDescription('Nouveau nombre total de faces').setRequired(true)))
-        .addSubcommand(sub => sub.setName('deleteFace').setDescription('Supprimer une face spécifique')
+        .addSubcommand(sub => sub.setName('delete-face').setDescription('Supprimer une face spécifique')
             .addStringOption(o => o.setName('nom').setDescription('Nom du dé').setRequired(true).setAutocomplete(true))
             .addStringOption(o => o.setName('face_id').setDescription('La face à retirer').setRequired(true).setAutocomplete(true)))
-        .addSubcommand(sub => sub.setName('editFace').setDescription('Modifier le nom ou le poids d\'une face')
+        .addSubcommand(sub => sub.setName('edit-face').setDescription('Modifier le nom ou le poids d\'une face')
             .addStringOption(o => o.setName('nom').setDescription('Nom du dé').setRequired(true).setAutocomplete(true))
             .addStringOption(o => o.setName('face_id').setDescription('La face à modifier').setRequired(true).setAutocomplete(true))
             .addStringOption(o => o.setName('nouveau_nom').setDescription('Nouveau nom du symbole'))
