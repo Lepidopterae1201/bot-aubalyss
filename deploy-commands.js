@@ -101,6 +101,11 @@ const commands = [
             .addStringOption(o => o.setName('date').setDescription('Date optionnelle (JJ/MM/AAAA)')))
         .addSubcommand(sub => sub.setName('delete').setDescription('Supprimer une citation')
             .addStringOption(o => o.setName('id').setDescription('ID unique de la citation').setRequired(true)))
+        .addSubcommand(sub => 
+            sub.setName('edit')
+                .setDescription('Ouvrir le formulaire de modification')
+                .addStringOption(opt => opt.setName('id').setDescription('L\'ID de la citation').setRequired(true).setAutocomplete(true))
+        )
         .addSubcommand(sub => sub.setName('random').setDescription('Afficher une citation aléatoire'))
         .addSubcommand(sub => sub.setName('list').setDescription('Afficher la liste des citations'))
         .addSubcommand(sub => sub.setName('getbyid').setDescription('Afficher une citation via son ID')
