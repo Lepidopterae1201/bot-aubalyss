@@ -74,7 +74,7 @@ module.exports = async (interaction) => {
             name: "🚩 Préparation & Modifs", 
             value: "• **/init add** `[score] [nom]` : Ajoute un combattant.\n" +
                    "• **/init edit** `[cible]` : Modifie le score ou le nom d'un combattant.\n" +
-                   "• **/init remove** `[nom]` : Supprime un combattant spécifique.\n" +
+                   "• **/init remove** `[cible]` : Supprime un combattant spécifique.\n" +
                    "• **/init sort** : Change l'ordre (Décroissant/Croissant)." 
         },
         { 

@@ -62,7 +62,7 @@ const commands = [
             sub.setName('remove')
                 .setDescription('Retirer un combattant spécifique')
                 .addStringOption(opt => 
-                    opt.setName('nom')
+                    opt.setName('cible')
                     .setDescription('Nom du personnage à supprimer')
                     .setRequired(true)
                     .setAutocomplete(true)

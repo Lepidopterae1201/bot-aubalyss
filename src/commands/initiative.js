@@ -132,7 +132,7 @@ module.exports = async (interaction, serverID) => {
         }
 
         case "remove": {
-            const targetName = interaction.options.getString('nom');
+            const targetName = interaction.options.getString('cible');
             const index = currentSession.list.findIndex(c => c.name.toLowerCase() === targetName.toLowerCase());
 
             if (index === -1) {
