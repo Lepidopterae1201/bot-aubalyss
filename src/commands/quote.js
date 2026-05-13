@@ -1,4 +1,4 @@
-const { EmbedBuilder } = require("discord.js");
+const { ModalBuilder, TextInputBuilder, TextInputStyle, ActionRowBuilder, EmbedBuilder } = require("discord.js");
 const storage = require("../../storage");
 
 module.exports = async (interaction, serverID) => {
@@ -81,6 +81,34 @@ module.exports = async (interaction, serverID) => {
             delete guildData.quotes[delId];
             storage.save(db);
             await interaction.reply(`🗑️ Citation \`${delId}\` supprimée.`);
+            break;
+
+        case "edit":
+            const editId = interaction.options.getString("id");
+            const quoteToEdit = guildData.quotes[editId];
+
+            if (!quoteToEdit) {
+                return interaction.reply({ content: "❌ ID introuvable.", ephemeral: true });
+            }
+
+            // Création du Modal
+            const modal = new ModalBuilder()
+                .setCustomId(`quote_edit_${editId}`) // On stocke l'ID dans l'ID du modal
+                .setTitle('Modifier une citation');
+
+            // Champ de texte
+            const textInput = new TextInputBuilder()
+                .setCustomId('quote_new_text')
+                .setLabel("Texte de la pépite")
+                .setStyle(TextInputStyle.Paragraph)
+                .setValue(quoteToEdit.text) // <--- C'est ici qu'on pré-remplit
+                .setRequired(true);
+
+            const firstActionRow = new ActionRowBuilder().addComponents(textInput);
+            modal.addComponents(firstActionRow);
+
+            // On affiche le formulaire
+            await interaction.showModal(modal);
             break;
 
         case "list":

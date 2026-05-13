@@ -116,6 +116,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
 
     // --- FORMULAIRES (MODALS) ---
     if (interaction.isModalSubmit()) {
+        // GESTION DES CITATIONS
         if (interaction.customId.startsWith('quote_edit_')) {
             const quoteId = interaction.customId.split('_')[2];
             const newText = interaction.fields.getTextInputValue('quote_new_text');
@@ -135,6 +136,42 @@ client.on(Events.InteractionCreate, async (interaction) => {
                 await interaction.reply({ content: "❌ Erreur : Citation introuvable.", ephemeral: true });
             }
         }
+
+        // --- GESTION DES FICHES DE PERSO ---
+        if (interaction.customId.startsWith('char_stats_')) {
+            const charId = interaction.customId.split('_')[2];
+            const db = storage.load();
+            const serverID = interaction.guildId;
+            const campaign = db.guilds[serverID].campaignManager.sessions[db.guilds[serverID].campaignManager.active];
+            const char = campaign.characters[charId];
+
+            if (char) {
+                char.vitals["PV"] = interaction.fields.getTextInputValue('hp');
+                char.vitals["Énergie"] = interaction.fields.getTextInputValue('energy');
+                char.stats["Force"] = parseInt(interaction.fields.getTextInputValue('str')) || 0;
+                char.stats["Agilité"] = parseInt(interaction.fields.getTextInputValue('agi')) || 0;
+                char.stats["Intelligence"] = parseInt(interaction.fields.getTextInputValue('int')) || 0;
+
+                storage.save(db);
+                await interaction.reply({ content: `✅ Statistiques de **${char.name}** mises à jour !`, ephemeral: true });
+            }
+        }
+
+        if (interaction.customId.startsWith('char_bio_')) {
+            const charId = interaction.customId.split('_')[2];
+            const db = storage.load();
+            const serverID = interaction.guildId;
+            const campaign = db.guilds[serverID].campaignManager.sessions[db.guilds[serverID].campaignManager.active];
+            const char = campaign.characters[charId];
+
+            if (char) {
+                char.bioPublic = interaction.fields.getTextInputValue('public');
+                char.bioPrivate = interaction.fields.getTextInputValue('private');
+
+                storage.save(db);
+                await interaction.reply({ content: `📜 Biographie de **${char.name}** mise à jour !`, ephemeral: true });
+            }
+        }
     }
 
     // --- AUTOCOMPLÉTION ---
@@ -150,6 +187,8 @@ client.on(Events.InteractionCreate, async (interaction) => {
         if (commandName === 'help') {
             const categories = [
                 { name: '🎲 Dés & Macros', value: 'dice' },
+                { name: '🗺️ Campagnes (Univers)', value: 'campaign' },
+                { name: '👤 Personnages (Fiches)', value: 'char' },
                 { name: '⚔️ Initiative (Combat)', value: 'init' },
                 { name: '📜 Codex (Wiki)', value: 'wiki' },
                 { name: '📖 Livre d\'Or (Citations)', value: 'quote' },
@@ -188,6 +227,71 @@ client.on(Events.InteractionCreate, async (interaction) => {
                     const fileChoices = entry.files.map(f => ({ name: f.name, value: f.path }));
                     const filteredFiles = fileChoices.filter(f => f.name.toLowerCase().includes(focusedValue)).slice(0, 25);
                     return await interaction.respond(filteredFiles);
+                }
+                return await interaction.respond([]);
+            }
+        }
+
+        // Autocomplete pour CAMPAIGN (Switch, Settings, Delete)
+        if (commandName === 'campaign') {
+            const sessions = manager?.sessions || {};
+            if (focusedOption.name === 'name' || focusedOption.name === 'nom') {
+                const choices = Object.keys(sessions).map(name => ({ name, value: name }));
+                const filtered = choices.filter(c => c.name.toLowerCase().includes(focusedValue)).slice(0, 25);
+                return await interaction.respond(filtered);
+            }
+        }
+
+        // Autocomplete pour CHARACTER
+        if (commandName === 'char') {
+            const campaign = manager?.sessions[manager.active];
+            if (!campaign) return await interaction.respond([]);
+
+            // Suggestion des PERSONNAGES (Filtré par Propriétaire)
+            // Utilisé pour : personnage (roll, show, stats-regler) ou id (switch)
+            if (focusedOption.name === 'personnage' || focusedOption.name === 'id') {
+                const choices = Object.values(campaign.characters)
+                    .filter(c => c.ownerId === interaction.user.id) // Uniquement ses propres persos
+                    .map(c => ({ name: c.name, value: c.id }));
+                
+                const filtered = choices.filter(c => c.name.toLowerCase().includes(focusedValue)).slice(0, 25);
+                return await interaction.respond(filtered);
+            }
+
+            // Suggestion des STATISTIQUES (Basé sur la fiche actuelle)
+            // Utilisé pour : stat (roll, set-stat)
+            if (focusedOption.name === 'stat' || focusedOption.name === 'nom') {
+                const charId = interaction.options.getString('personnage') || campaign.userActiveChar?.[interaction.user.id];
+                const character = campaign.characters[charId];
+                
+                if (character && character.stats) {
+                    const choices = Object.keys(character.stats).map(s => ({ name: s, value: s }));
+                    const filtered = choices.filter(c => c.name.toLowerCase().includes(focusedValue)).slice(0, 25);
+                    return await interaction.respond(filtered);
+                }
+            }
+        }
+
+        // Autocomplete pour customDice
+        if (commandName === 'customDice') {
+            const dicePool = db.guilds[serverID]?.customDice || {};
+            const focusedOption = interaction.options.getFocused(true);
+
+            // Suggestion des noms de dés
+            if (focusedOption.name === 'nom') {
+                const choices = Object.keys(dicePool).map(n => ({ name: n, value: n }));
+                const filtered = choices.filter(c => c.name.includes(focusedOption.value.toLowerCase())).slice(0, 25);
+                return await interaction.respond(filtered);
+            }
+
+            // Suggestion des faces d'un dé précis
+            if (focusedOption.name === 'face_id') {
+                const dieName = interaction.options.getString('nom');
+                const die = dicePool[dieName];
+                if (die && die.faces) {
+                    const choices = die.faces.map(f => ({ name: `${f.name} (x${f.weight})`, value: f.path }));
+                    const filtered = choices.filter(c => c.name.toLowerCase().includes(focusedOption.value.toLowerCase())).slice(0, 25);
+                    return await interaction.respond(filtered);
                 }
                 return await interaction.respond([]);
             }

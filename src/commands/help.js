@@ -3,7 +3,7 @@ const { EmbedBuilder, MessageFlags } = require("discord.js");
 module.exports = async (interaction) => {
     const category = interaction.options.getString('categorie');
 
-    // --- 1. DÉS & MACROS ---
+    // --- DÉS & MACROS ---
     const diceDetailed = new EmbedBuilder()
         .setColor(0x5865F2)
         .setTitle("🎲 Système de Dés & Macros")
@@ -15,7 +15,28 @@ module.exports = async (interaction) => {
             { name: "🎨 Couleurs", value: "🟢 Succès | 🔴 Échec | 🟡 Mixte | 🔵 Simple" }
         );
 
-    // --- 2. INITIATIVE ---
+    // --- CAMPAIGN ---
+    const campaignDetailed = new EmbedBuilder()
+        .setColor(0x9B59B6)
+        .setTitle("🗺️ Gestion des Campagnes")
+        .setDescription("Permet de gérer plusieurs univers de jeu sur le même serveur.")
+        .addFields(
+            { name: "🚩 Administration", value: "• **/campaign create** : Crée une nouvelle campagne et ses règles.\n• **/campaign settings** : Change le système (D20/Roll Under) ou la visibilité.\n• **/campaign switch** : Change l'univers actif du serveur." },
+            { name: "🤝 Accès & Visibilité", value: "• **/campaign list** : Liste toutes les campagnes du serveur.\n• **/campaign grant** : Donne des droits d'édition ou de lecture à un autre joueur.\n• **/campaign delete** : Supprime une campagne et toutes ses fiches." }
+        );
+
+    // --- 3. CHARACTER (Fiches de perso) ---
+    const charDetailed = new EmbedBuilder()
+        .setColor(0x2ECC71)
+        .setTitle("👤 Fiches de Personnages")
+        .setDescription("Ton personnage est lié à la campagne active.")
+        .addFields(
+            { name: "📝 Création & Bio", value: "• **/char create** : Crée ta fiche avec un portrait.\n• **/char edit-bio** : Ouvre un formulaire pour ton histoire (publique) et tes secrets (privés).\n• **/char show** : Affiche ta fiche ou celle d'un autre joueur." },
+            { name: "🎲 Jeu & Stats", value: "• **/char roll** `[stat] [bonus/malus]` : Lance un dé basé sur ta fiche avec modificateurs.\n• **/char set-stat** : Définit une valeur (ex: `Force: 15`).\n• **/char tokenadd/tokenremove** : Gère tes jetons de destin/inspiration." },
+            { name: "⚙️ Gestion", value: "• **/char switch** : Change ton personnage actif.\n• **/char settings** : Définit ta fiche comme 'Public' ou 'Private'.\n• **/char grant** : Partage ta fiche avec un éditeur ou un visiteur." }
+        );
+
+    // --- INITIATIVE ---
     const initDetailed = new EmbedBuilder()
         .setColor(0xE74C3C)
         .setTitle("⚔️ Gestion de l'Initiative")
@@ -25,7 +46,7 @@ module.exports = async (interaction) => {
             { name: "⏹️ Fin de combat", value: "• **/init clear** : Réinitialise et vide la liste d'initiative." }
         );
 
-    // --- 3. CODEX (WIKI) ---
+    // --- CODEX (WIKI) ---
     const wikiDetailed = new EmbedBuilder()
         .setColor(0x3498DB)
         .setTitle("📜 Le Codex (Wiki)")
@@ -35,7 +56,7 @@ module.exports = async (interaction) => {
         )
         .setFooter({ text: "Format des champs : clé:\"valeur\" (ex: race:\"Elfe\")" });
 
-    // --- 4. LIVRE D'OR (QUOTES) ---
+    // --- LIVRE D'OR (QUOTES) ---
     const quoteDetailed = new EmbedBuilder()
         .setColor(0xF1C40F)
         .setTitle("📖 Livre d'Or")
@@ -46,7 +67,7 @@ module.exports = async (interaction) => {
             { name: "⭐ Sauvegarde Rapide", value: "Réagis avec l'émoji configuré (par défaut ⭐) sur un message pour l'immortaliser !" }
         );
 
-    // --- 5. ADMINISTRATION ---
+    // --- ADMINISTRATION ---
     const adminDetailed = new EmbedBuilder()
         .setColor(0x95A5A6)
         .setTitle("🛠️ Configuration & Administration")
@@ -55,8 +76,10 @@ module.exports = async (interaction) => {
             { name: "📖 Admin Livre d'Or", value: "• **/quote channel** : Salon des annonces + activation.\n• **/quote reaction** : Change l'émoji de sauvegarde automatique." }
         );
 
-    const helpEmbeds = {
+   const helpEmbeds = {
         dice: diceDetailed,
+        campaign: campaignDetailed,
+        char: charDetailed,
         init: initDetailed,
         wiki: wikiDetailed,
         quote: quoteDetailed,
@@ -69,11 +92,12 @@ module.exports = async (interaction) => {
         .setAuthor({ name: "Aubalyss - Aide Globale", iconURL: interaction.client.user.displayAvatarURL() })
         .setDescription("Utilise `/help [categorie]` pour obtenir les détails d'un module.")
         .addFields(
-            { name: "🎲 Dés", value: "Jets complexes & macros.", inline: true },
-            { name: "⚔️ Initiative", value: "Gestion de combat.", inline: true },
-            { name: "📜 Codex", value: "Encyclopédie lore.", inline: true },
-            { name: "📖 Livre d'Or", value: "Mémoire du serveur.", inline: true },
-            { name: "🛠️ Admin", value: "Réglages serveur.", inline: true }
+            { name: "🎲 Dés", value: "Jets & macros.", inline: true },
+            { name: "🗺️ Campagnes", value: "Univers & Règles.", inline: true },
+            { name: "👤 Persos", value: "Fiches & Stats.", inline: true },
+            { name: "⚔️ Initiative", value: "Combat.", inline: true },
+            { name: "📜 Codex", value: "Wiki Lore.", inline: true },
+            { name: "📖 Livre d'Or", value: "Mémoire.", inline: true }
         )
         .setFooter({ text: "Aubalyss Bot • Système de JdR privé" });
 
