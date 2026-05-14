@@ -178,8 +178,14 @@ module.exports = async (interaction, serverID) => {
             embed.addFields({ name: "📖 Biographie", value: displayChar.bioPublic || "Aucune.", inline: false });
 
             // On affiche le secret UNIQUEMENT si l'utilisateur est éditeur ou propriétaire
-            if (canEditCharacter(displayChar)) {
-                embed.addFields({ name: "🕵️ Notes Privées (Secret)", value: displayChar.bioPrivate || "Aucun secret enregistré." });
+            if (canEditCharacter(displayChar) && isHidden) {
+                embed.addFields({ 
+                    name: "🕵️ Notes Privées", 
+                    value: displayChar.bioPrivate || "Aucun secret enregistré." 
+                });
+            } else if (canEditCharacter(displayChar) && !isHidden && displayChar.bioPrivate) {
+                // Petit indicateur optionnel pour le propriétaire s'il publie sa fiche
+                embed.setFooter({ text: "🔒 Tes notes privées ont été masquées pour cet affichage public." });
             }
 
             await interaction.reply({ 
