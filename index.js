@@ -185,31 +185,16 @@ client.on(Events.InteractionCreate, async (interaction) => {
         }
 
         // --- GESTION DES FICHES DE PERSO ---
-        if (interaction.customId.startsWith('char_stats_')) {
-            const charId = interaction.customId.split('_')[2];
-            const db = storage.load();
-            const serverID = interaction.guildId;
-            const campaign = db.guilds[serverID].campaignManager.sessions[db.guilds[serverID].campaignManager.active];
-            const char = campaign.characters[charId];
-
-            if (char) {
-                char.vitals["PV"] = interaction.fields.getTextInputValue('hp');
-                char.vitals["Énergie"] = interaction.fields.getTextInputValue('energy');
-                char.stats["Force"] = parseInt(interaction.fields.getTextInputValue('str')) || 0;
-                char.stats["Agilité"] = parseInt(interaction.fields.getTextInputValue('agi')) || 0;
-                char.stats["Intelligence"] = parseInt(interaction.fields.getTextInputValue('int')) || 0;
-
-                storage.save(db);
-                await interaction.reply({ content: `✅ Statistiques de **${char.name}** mises à jour !`, ephemeral: true });
-            }
-        }
 
         if (interaction.customId.startsWith('char_bio_')) {
             const charId = interaction.customId.split('_')[2];
             const db = storage.load();
             const serverID = interaction.guildId;
-            const campaign = db.guilds[serverID].campaignManager.sessions[db.guilds[serverID].campaignManager.active];
-            const char = campaign.characters[charId];
+            
+            // Vérification de l'existence de la session active
+            const activeSession = db.guilds[serverID]?.campaignManager?.active;
+            const campaign = db.guilds[serverID]?.campaignManager?.sessions[activeSession];
+            const char = campaign?.characters[charId];
 
             if (char) {
                 char.bioPublic = interaction.fields.getTextInputValue('public');
@@ -217,6 +202,9 @@ client.on(Events.InteractionCreate, async (interaction) => {
 
                 storage.save(db);
                 await interaction.reply({ content: `📜 Biographie de **${char.name}** mise à jour !`, ephemeral: true });
+            } else {
+                // Obligatoire pour éviter le message d'erreur sur l'image_a2f290.png
+                await interaction.reply({ content: "❌ Erreur : Personnage introuvable dans la session active.", ephemeral: true });
             }
         }
     }

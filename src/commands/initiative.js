@@ -1,7 +1,6 @@
 const { EmbedBuilder, MessageFlags } = require("discord.js");
 
 module.exports = async (interaction) => {
-    // Harmonisation : 'categorie' est devenu 'category'
     const category = interaction.options.getString('category');
     const isPublic = interaction.options.getBoolean('public') || false;
     const responseFlags = isPublic ? [] : [MessageFlags.Ephemeral];
