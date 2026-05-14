@@ -188,7 +188,6 @@ client.on(Events.InteractionCreate, async (interaction) => {
         // --- GESTION DES FICHES DE PERSO ---
         if (interaction.customId.startsWith('char_bio_')) {
             await interaction.deferReply({ ephemeral: true }); 
-            
             try {
                 const db = storage.load();
                 const charId = interaction.customId.split('_').slice(2).join('_');

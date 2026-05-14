@@ -351,10 +351,12 @@ module.exports = async (interaction, serverID) => {
 
         // --- SWITCH ---
         case "switch": {
-            const targetId = interaction.options.getString("id");
+            const targetId = interaction.options.getString("character"); // Utilise 'character'
             
-            // On utilise targetCampaign (déterminé par la recherche globale au début du module)
-            if (!targetCampaign.characters[targetId] || targetCampaign.characters[targetId].ownerId !== interaction.user.id) {
+            // targetCampaign est déjà défini par la recherche globale au début du module
+            const targetChar = targetCampaign.characters[targetId];
+
+            if (!targetChar || targetChar.ownerId !== interaction.user.id) {
                 return interaction.reply({ 
                     content: "❌ Sélection de personnage invalide ou vous n'en êtes pas le propriétaire.", 
                     flags: [MessageFlags.Ephemeral] 
@@ -367,7 +369,7 @@ module.exports = async (interaction, serverID) => {
             storage.save(db);
             
             await interaction.reply({
-                content: `🔄 **${targetCampaign.characters[targetId].name}** est désormais votre personnage actif pour la campagne **${targetCampaign.name}**.`
+                content: `🔄 **${targetChar.name}** est désormais votre personnage actif pour la campagne **${targetCampaign.name}**.`
             });
             break;
         }
