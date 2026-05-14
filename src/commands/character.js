@@ -112,6 +112,26 @@ const rollDice = require("../utils/diceEngine")
             break;
         }
 
+        // --- LIST ---
+        case "list": {
+            const charEntries = Object.values(campaign.characters);
+            if (charEntries.length === 0) return interaction.reply("📭 Aucun personnage dans cette campagne.");
+
+            const embed = new EmbedBuilder()
+                .setTitle(`👤 Personnages : ${manager.active}`)
+                .setColor(0x5865F2);
+
+            const description = charEntries.map(c => {
+                const isOwner = c.ownerId === interaction.user.id;
+                const isActive = campaign.userActiveChar?.[interaction.user.id] === c.id;
+                return `${isActive ? '🔹' : '🔸'} **${c.name}** (${isOwner ? 'Propriétaire' : 'PNJ/Autre'})${isActive ? ' *(Actif)*' : ''}`;
+            }).join("\n");
+
+            embed.setDescription(description);
+            await interaction.reply({ embeds: [embed] });
+            break;
+        }
+
         // --- SHOW ---
         case "show": {
             // "joueur" -> "player"
