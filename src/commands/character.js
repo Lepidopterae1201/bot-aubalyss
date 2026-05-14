@@ -142,15 +142,16 @@ module.exports = async (interaction, serverID) => {
 
         // --- SHOW ---
         case "show": {
-            const targetUser = interaction.options.getUser("player");
-            let displayChar = char;
+        const targetUser = interaction.options.getUser("player");
+        let displayChar = char; // 'char' est déjà défini par la recherche globale au début du module
 
-            if (targetUser) {
-                const otherId = targetCampaign.userActiveChar?.[targetUser.id];
-                displayChar = targetCampaign.characters[otherId];
-            }
+        if (targetUser) {
+            // Si on cherche un autre joueur, on regarde dans la campagne actuellement traitée
+            const otherId = targetCampaign.userActiveChar?.[targetUser.id];
+            displayChar = targetCampaign.characters?.[otherId];
+        }
 
-            if (!displayChar) return interaction.reply({ content: "❌ Personnage introuvable.", flags: [MessageFlags.Ephemeral] });
+        if (!displayChar) return interaction.reply({ content: "❌ Aucun personnage trouvé.", flags: [MessageFlags.Ephemeral] });
             if (!canViewCharacter(displayChar)) return interaction.reply({ content: "🔒 Cette fiche est privée.", flags: [MessageFlags.Ephemeral] });
 
             const embed = new EmbedBuilder()
@@ -351,25 +352,28 @@ module.exports = async (interaction, serverID) => {
 
         // --- SWITCH ---
         case "switch": {
-            const targetId = interaction.options.getString("character"); // Utilise 'character'
-            
-            // targetCampaign est déjà défini par la recherche globale au début du module
+            const targetId = interaction.options.getString("character");
             const targetChar = targetCampaign.characters[targetId];
 
             if (!targetChar || targetChar.ownerId !== interaction.user.id) {
                 return interaction.reply({ 
-                    content: "❌ Sélection de personnage invalide ou vous n'en êtes pas le propriétaire.", 
+                    content: "❌ Sélection invalide.", 
                     flags: [MessageFlags.Ephemeral] 
                 });
             }
 
+            // 1. On définit le perso comme actif dans SA propre campagne
             if (!targetCampaign.userActiveChar) targetCampaign.userActiveChar = {};
             targetCampaign.userActiveChar[interaction.user.id] = targetId;
+
+            // 2. OPTIONNEL : On définit cette campagne comme la campagne active du serveur
+            // Cela évite la confusion visible sur l'image image_a0381f.png
+            manager.active = targetCampaign.name; 
             
             storage.save(db);
             
             await interaction.reply({
-                content: `🔄 **${targetChar.name}** est désormais votre personnage actif pour la campagne **${targetCampaign.name}**.`
+                content: `🔄 **${targetChar.name}** est désormais votre personnage actif et la campagne **${targetCampaign.name}** devient votre contexte principal.`
             });
             break;
         }
