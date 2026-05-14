@@ -185,9 +185,8 @@ client.on(Events.InteractionCreate, async (interaction) => {
         }
 
         // --- GESTION DES FICHES DE PERSO ---
-
         if (interaction.customId.startsWith('char_bio_')) {
-            const charId = interaction.customId.split('_')[2];
+            const charId = interaction.customId.split('_').slice(2).join('_');
             const db = storage.load();
             const serverID = interaction.guildId;
             
@@ -195,6 +194,8 @@ client.on(Events.InteractionCreate, async (interaction) => {
             const activeSession = db.guilds[serverID]?.campaignManager?.active;
             const campaign = db.guilds[serverID]?.campaignManager?.sessions[activeSession];
             const char = campaign?.characters[charId];
+
+            console.log("ID recherché :", charId)
 
             if (char) {
                 char.bioPublic = interaction.fields.getTextInputValue('public');
