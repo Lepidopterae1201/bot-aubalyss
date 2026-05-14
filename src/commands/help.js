@@ -49,11 +49,29 @@ module.exports = async (interaction) => {
 
     // --- 5. INITIATIVE ---
     const initDetailed = new EmbedBuilder()
-        .setColor(0xE74C3C)
-        .setTitle("⚔️ Gestion de l'Initiative")
-        .addFields(
-            { name: "🚩 Combat", value: "• **/init add** : Ajoute un combattant.\n• **/init next** : Passe au tour suivant.\n• **/init show** : Affiche la timeline." }
-        );
+    .setColor(0xE74C3C)
+    .setTitle("⚔️ Gestion de l'Initiative")
+    .setDescription("Aubalyss gère plusieurs sessions de combat en parallèle. Idéal pour préparer vos rencontres à l'avance !")
+    .addFields(
+        {
+            name: "📂 Gestion des Sessions", 
+            value: "• **/init create** `[nom]` : Crée et active un nouveau combat.\n" +
+                   "• **/init switch** `[nom]` : Change de combat actif.\n" +
+                   "• **/init delete-session** `[nom]` : Supprime une session de la mémoire." 
+        },
+        { 
+            name: "🚩 Préparation du Combat", 
+            value: "• **/init add** `[score] [nom]` : Ajoute un combattant à la liste.\n" +
+                   "• **/init edit** `[cible]` : Modifie le score ou le nom d'un participant.\n" +
+                   "• **/init remove** `[cible]` : Retire définitivement un combattant.\n" +
+                   "• **/init clear** : Vide la liste du combat actuel." 
+        },
+        { 
+            name: "🔄 Déroulement", 
+            value: "• **/init show** : Affiche l'ordre de passage et le tour actuel.\n" +
+                   "• **/init next** : Passe la main au combattant suivant (boucle automatique)." 
+        }
+    );
 
     // --- 6. CODEX (WIKI) ---
     const wikiDetailed = new EmbedBuilder()
