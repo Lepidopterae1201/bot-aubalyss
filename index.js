@@ -293,7 +293,6 @@ client.on(Events.InteractionCreate, async (interaction) => {
         }
 
         // Autocomplete pour CAMPAIGN (Switch, Settings, Delete)
-        const manager = db.guilds[serverID]?.campaignManager;
         const sessions = manager?.sessions || {};
         const campaign = sessions[manager?.active];
     
