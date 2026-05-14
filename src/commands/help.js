@@ -77,27 +77,67 @@ module.exports = async (interaction) => {
     const wikiDetailed = new EmbedBuilder()
         .setColor(0x3498DB)
         .setTitle("📜 Le Codex (Wiki)")
+        .setDescription("Le savoir partagé de votre univers. Gérez des fiches détaillées avec textes et médias.")
         .addFields(
-            { name: "🔍 Consultation", value: "• **/wiki search** : Affiche une fiche.\n• **/wiki list** : Index du savoir." },
-            { name: "✍️ Edition", value: "• **/wiki add / edit** : Gère le contenu." }
-        );
+            { 
+                name: "🔍 Consultation", 
+                value: "• **/wiki search** `[id]` : Affiche une fiche complète avec ses médias.\n" +
+                    "• **/wiki list** : Affiche l'index de toutes les entrées du Codex." 
+            },
+            { 
+                name: "✍️ Rédaction & Médias", 
+                value: "• **/wiki add** `[titre] [champs]` : Crée une fiche (format `clé: \"valeur\"`).\n" +
+                    "• **/wiki upload** `[id] [fichier]` : Ajoute une image, un son ou un document.\n" +
+                    "• **/wiki remove-file** `[id] [nom]` : Supprime un fichier spécifique d'une fiche." 
+            },
+            { 
+                name: "🛠️ Administration", 
+                value: "• **/wiki setchannel** : Configure le salon des annonces de nouveautés.\n" +
+                    "• **/wiki admin add/remove** : Gère les membres autorisés à éditer le Codex.\n" +
+                    "• **/wiki remove** `[id]` : Supprime définitivement une fiche et tous ses fichiers." 
+            }
+        )
 
     // --- 7. LIVRE D'OR (QUOTES) ---
     const quoteDetailed = new EmbedBuilder()
-        .setColor(0xF1C40F)
-        .setTitle("📖 Livre d'Or")
-        .addFields(
-            { name: "🎲 Consultation", value: "• **/quote random** : Une pépite au hasard." },
-            { name: "✍️ Gestion", value: "• **/quote add / edit** : Gère les citations." }
-        );
+    .setColor(0xF1C40F)
+    .setTitle("📖 Livre d'Or")
+    .addFields(
+        { 
+            name: "🎲 Consultation", 
+            value: "• **/quote random** : Une pépite au hasard.\n" +
+                   "• **/quote list** : Liste toutes les citations.\n" +
+                   "• **/quote getbyid** `[id]` : Cherche une pépite précise.\n" +
+                   "• **/quote getbyuser** `[user]` : Toutes les pépites d'un membre." 
+        },
+        { 
+            name: "✍️ Gestion & Admin", 
+            value: "• **/quote add** : Ajoute manuellement une citation.\n" +
+                   "• **/quote edit/delete** : Modifie ou retire une archive.\n" +
+                   "• **/quote reaction** : Change l'emoji de sauvegarde automatique.\n" +
+                   "• **/quote channel** : Configure le salon des annonces." 
+        }
+    );
 
     // --- 8. BIRTHDAYS ---
     const bdayDetailed = new EmbedBuilder()
-        .setColor(0xFF69B4)
-        .setTitle("🎂 Module Anniversaires")
-        .addFields(
-            { name: "🎁 Membres", value: "• **/birthday set** : Enregistre ta date.\n• **/birthday list** : Prochains anniversaires." }
-        );
+    .setColor(0xFF69B4)
+    .setTitle("🎂 Module Anniversaires")
+    .addFields(
+        { 
+            name: "🎁 Pour les membres", 
+            value: "• **/birthday set** : Enregistre ta date (JJ MM AAAA).\n" +
+                   "• **/birthday edit** : Modifie tes informations.\n" +
+                   "• **/birthday remove** : Supprime ton anniversaire." 
+        },
+        { 
+            name: "📅 Calendrier & Setup", 
+            value: "• **/birthday list** : Affiche les prochains anniversaires (Âge futur inclus).\n" +
+                   "• **/birthday setup-time** : Règle l'heure de l'annonce.\n" +
+                   "• **/birthday setup-channel** : Salon des vœux.\n" +
+                   "• **/birthday setup-role** : Rôle honorifique du jour." 
+        }
+    );
 
     // --- 9. ADMINISTRATION ---
     const adminDetailed = new EmbedBuilder()
