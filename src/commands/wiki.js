@@ -1,9 +1,13 @@
-const { PermissionFlagsBits, EmbedBuilder } = require("discord.js");
+const { PermissionFlagsBits, EmbedBuilder, MessageFlags } = require("discord.js");
 const storage = require("../../storage");
 const { canModify, generateID, downloadImage } = require("../utils/helpers");
 const path = require("path");
 const fs = require("fs");
 
+/**
+ * MODULE WIKI / CODEX
+ * Gère le savoir partagé, les fiches de lore et les archives multimédias.
+ */
 module.exports = async (interaction, serverID, client) => {
     const db = storage.load();
     const subcommand = interaction.options.getSubcommand();
@@ -12,7 +16,7 @@ module.exports = async (interaction, serverID, client) => {
     // URL de ton serveur (Hetzner + Cloudflare Tunnel)
     const SERVER_URL = "https://aubalyss.fr"; 
 
-    // Initialisation structure
+    // Initialisation structurelle
     if (!db.guilds[serverID]) db.guilds[serverID] = {};
     if (!db.guilds[serverID].wiki) db.guilds[serverID].wiki = {};
     if (!db.guilds[serverID].wikiSettings) {
@@ -27,10 +31,11 @@ module.exports = async (interaction, serverID, client) => {
     if (group === "admin") {
         const isOwner = interaction.guild.ownerId === interaction.user.id;
         if (!isOwner && !interaction.member.permissions.has(PermissionFlagsBits.ManageRoles)) {
-            return interaction.reply({ content: "🚫 Accès refusé.", ephemeral: true });
+            return interaction.reply({ content: "🚫 Accès refusé.", flags: [MessageFlags.Ephemeral] });
         }
 
-        const targetUser = interaction.options.getUser('utilisateur');
+        // "utilisateur" -> "user"
+        const targetUser = interaction.options.getUser('user');
         if (subcommand === "add") {
             if (!settings.admins.users.includes(targetUser.id)) settings.admins.users.push(targetUser.id);
             await interaction.reply({ content: `✅ Privilèges ajoutés pour **${targetUser.username}**.` });
@@ -45,9 +50,10 @@ module.exports = async (interaction, serverID, client) => {
     // --- SETCHANNEL (/wiki setchannel) ---
     if (subcommand === "setchannel") {
         if (!interaction.member.permissions.has(PermissionFlagsBits.ManageChannels)) {
-            return interaction.reply({ content: "🚫 Permission insuffisante.", ephemeral: true });
+            return interaction.reply({ content: "🚫 Permission insuffisante.", flags: [MessageFlags.Ephemeral] });
         }
-        settings.channel = interaction.options.getChannel('salon').id;
+        // "salon" -> "channel"
+        settings.channel = interaction.options.getChannel('channel').id;
         storage.save(db);
         return interaction.reply(`📢 Le Codex est configuré sur <#${settings.channel}>.`);
     }
@@ -55,7 +61,7 @@ module.exports = async (interaction, serverID, client) => {
     // --- LIST (/wiki list) ---
     if (subcommand === "list") {
         const entries = Object.values(serverWiki);
-        if (entries.length === 0) return interaction.reply({ content: "Le Codex est vide. 🦦", ephemeral: true });
+        if (entries.length === 0) return interaction.reply({ content: "Le Codex est vide. 🦦", flags: [MessageFlags.Ephemeral] });
         const list = entries.map(e => `• [\`${e.id}\`] **${e.fields.name || e.id}**`).join("\n");
         const embed = new EmbedBuilder().setTitle("📜 INDEX DU CODEX").setDescription(list).setColor(0x00AE86);
         return interaction.reply({ embeds: [embed] });
@@ -63,18 +69,18 @@ module.exports = async (interaction, serverID, client) => {
 
     // --- ADD (/wiki add) ---
     if (subcommand === "add") {
-        const title = interaction.options.getString('titre');
-        const rawContent = interaction.options.getString('champs') || "";
+        // "titre" -> "title" | "champs" -> "fields"
+        const title = interaction.options.getString('title');
+        const rawContent = interaction.options.getString('fields') || "";
         const entryID = generateID();
 
         const entryData = { 
             id: entryID, 
             authorId: interaction.user.id, 
             fields: { name: title }, 
-            files: [] // On utilise un tableau pour gérer plusieurs fichiers
+            files: [] 
         };
 
-        // Parsing des champs (Regex)
         const regex = /(?:["“])?(\w+)(?:["”])?\s*:\s*["“]([^"”]+)["”]/g;
         let match;
         while ((match = regex.exec(rawContent)) !== null) {
@@ -96,11 +102,12 @@ module.exports = async (interaction, serverID, client) => {
     // --- UPLOAD (/wiki upload) ---
     if (subcommand === "upload") {
         const targetID = interaction.options.getString('id').toLowerCase();
-        const attachment = interaction.options.getAttachment('fichier');
+        // "fichier" -> "file"
+        const attachment = interaction.options.getAttachment('file');
         const entry = serverWiki[targetID];
 
-        if (!entry) return interaction.reply({ content: "❌ ID inconnu.", ephemeral: true });
-        if (!(await canModify(interaction, entry, settings))) return interaction.reply({ content: "🚫 Non autorisé.", ephemeral: true });
+        if (!entry) return interaction.reply({ content: "❌ ID inconnu.", flags: [MessageFlags.Ephemeral] });
+        if (!(await canModify(interaction, entry, settings))) return interaction.reply({ content: "🚫 Non autorisé.", flags: [MessageFlags.Ephemeral] });
 
         const ext = path.extname(attachment.name).toLowerCase();
         const diskName = `${Date.now()}_${generateID()}${ext}`;
@@ -115,28 +122,27 @@ module.exports = async (interaction, serverID, client) => {
         });
 
         storage.save(db);
-        return interaction.reply({ content: `✅ Fichier **${attachment.name}** ajouté à la fiche !`, ephemeral: true });
+        return interaction.reply({ content: `✅ Fichier **${attachment.name}** ajouté à la fiche !`, flags: [MessageFlags.Ephemeral] });
     }
 
     // --- REMOVE-FILE (/wiki remove-file) ---
     if (subcommand === "remove-file") {
         const targetID = interaction.options.getString('id').toLowerCase();
-        const fileDiskName = interaction.options.getString('nom_disque');
+        // "nom_disque" -> "disk_name"
+        const fileDiskName = interaction.options.getString('disk_name');
         const entry = serverWiki[targetID];
 
-        if (!entry || !entry.files) return interaction.reply({ content: "❌ Fiche ou fichiers introuvables.", ephemeral: true });
-        if (!(await canModify(interaction, entry, settings))) return interaction.reply({ content: "🚫 Non autorisé.", ephemeral: true });
+        if (!entry || !entry.files) return interaction.reply({ content: "❌ Fiche ou fichiers introuvables.", flags: [MessageFlags.Ephemeral] });
+        if (!(await canModify(interaction, entry, settings))) return interaction.reply({ content: "🚫 Non autorisé.", flags: [MessageFlags.Ephemeral] });
 
         const fileIndex = entry.files.findIndex(f => f.path === fileDiskName);
-        if (fileIndex === -1) return interaction.reply({ content: "❌ Fichier introuvable.", ephemeral: true });
+        if (fileIndex === -1) return interaction.reply({ content: "❌ Fichier introuvable.", flags: [MessageFlags.Ephemeral] });
 
         const fileToDelete = entry.files[fileIndex];
         const fullPath = path.join(uploadsPath, fileToDelete.path);
 
-        // Suppression physique
         if (fs.existsSync(fullPath)) fs.unlinkSync(fullPath);
 
-        // Suppression DB
         entry.files.splice(fileIndex, 1);
         storage.save(db);
 
@@ -148,22 +154,16 @@ module.exports = async (interaction, serverID, client) => {
         const targetID = interaction.options.getString('id').toLowerCase();
         const entry = serverWiki[targetID];
 
-        if (!entry) return interaction.reply({ content: "❌ ID inconnu.", ephemeral: true });
-        if (!(await canModify(interaction, entry, settings))) return interaction.reply({ content: "🚫 Non autorisé.", ephemeral: true });
+        if (!entry) return interaction.reply({ content: "❌ ID inconnu.", flags: [MessageFlags.Ephemeral] });
+        if (!(await canModify(interaction, entry, settings))) return interaction.reply({ content: "🚫 Non autorisé.", flags: [MessageFlags.Ephemeral] });
 
-        // Nettoyage physique de TOUS les fichiers associés
         if (entry.files) {
             entry.files.forEach(f => {
                 const p = path.join(uploadsPath, f.path);
                 if (fs.existsSync(p)) fs.unlinkSync(p);
             });
         }
-        // Compatibilité avec l'ancien format (image unique)
-        if (entry.image) {
-            const p = path.join(uploadsPath, entry.image);
-            if (fs.existsSync(p)) fs.unlinkSync(p);
-        }
-
+        
         const title = entry.fields.name || targetID;
         delete serverWiki[targetID];
         storage.save(db);
@@ -176,19 +176,17 @@ module.exports = async (interaction, serverID, client) => {
         const targetID = interaction.options.getString('id'); 
         const entry = serverWiki[targetID];
 
-        if (!entry) return interaction.reply({ content: "❌ Fiche introuvable.", ephemeral: true });
+        if (!entry) return interaction.reply({ content: "❌ Fiche introuvable.", flags: [MessageFlags.Ephemeral] });
 
         const title = entry.fields.name || entry.id;
         const embed = new EmbedBuilder().setTitle(`📜 ${title}`).setColor(0x00AE86).setFooter({ text: `ID: ${entry.id}` });
 
         let desc = "";
-        // Champs textes
         for (const [key, value] of Object.entries(entry.fields)) {
             if (["name", "nom", "title", "titre"].includes(key)) continue;
             desc += `**${key.charAt(0).toUpperCase() + key.slice(1)}** : ${value}\n`;
         }
 
-        // Section Fichiers (Images, Audios, Artworks)
         if (entry.files && entry.files.length > 0) {
             desc += "\n### 📁 Archives & Médias\n";
             entry.files.forEach(f => {
@@ -200,12 +198,8 @@ module.exports = async (interaction, serverID, client) => {
                 desc += `${emoji} [${f.name}](${SERVER_URL}/uploads/${f.path})\n`;
             });
 
-            // On affiche la PREMIÈRE image du tableau en grand
             const firstImage = entry.files.find(f => f.type?.includes("image"));
             if (firstImage) embed.setImage(`${SERVER_URL}/uploads/${firstImage.path}`);
-        } else if (entry.image) {
-            // Compatibilité ancien format
-            embed.setImage(`${SERVER_URL}/uploads/${entry.image}`);
         }
         
         embed.setDescription(desc || "Aucune information supplémentaire.");

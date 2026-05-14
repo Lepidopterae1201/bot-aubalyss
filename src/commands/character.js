@@ -1,4 +1,4 @@
-const { ModalBuilder, TextInputBuilder, TextInputStyle, ActionRowBuilder, EmbedBuilder } = require("discord.js");
+const { ModalBuilder, TextInputBuilder, TextInputStyle, ActionRowBuilder, EmbedBuilder, MessageFlags } = require("discord.js");
 const storage = require("../../storage");
 const path = require("path");
 const { downloadImage, generateID } = require("../utils/helpers");
@@ -15,22 +15,21 @@ module.exports = async (interaction, serverID) => {
 
     // --- 1. SÉCURITÉ CAMPAGNE ---
     if (!manager || !manager.active) {
-        return interaction.reply({ content: "⚠️ No active campaign found.", ephemeral: true });
+        return interaction.reply({ content: "⚠️ No active campaign found.", flags: [MessageFlags.Ephemeral] });
     }
 
     const campaign = manager.sessions[manager.active];
     const SERVER_URL = "https://aubalyss.fr";
 
     // --- 2. LOGIQUE DE SÉLECTION DU PERSONNAGE ---
-    // On utilise le paramètre "personnage" (ID) s'il existe, sinon le personnage actif du joueur.
-    const charIdParam = interaction.options.getString("personnage");
+    // "personnage" -> "character"
+    const charIdParam = interaction.options.getString("character");
     const activeId = campaign.userActiveChar?.[interaction.user.id];
     const targetCharId = charIdParam || activeId;
     const char = campaign.characters[targetCharId];
 
     // --- 3. GESTION DES ACCÈS ET PERMISSIONS ---
     
-    // Vérifier si l'utilisateur peut voir la campagne (si privée)
     const canAccessCampaign = 
         campaign.visibility !== "private" || 
         campaign.ownerId === interaction.user.id || 
@@ -39,12 +38,9 @@ module.exports = async (interaction, serverID) => {
         interaction.member.permissions.has("Administrator");
 
     if (!canAccessCampaign) {
-        return interaction.reply({ content: "🔒 This campaign is private and you don't have access.", ephemeral: true });
+        return interaction.reply({ content: "🔒 This campaign is private and you don't have access.", flags: [MessageFlags.Ephemeral] });
     }
 
-    /**
-     * Helper : Vérifie si l'utilisateur peut MODIFIER le personnage (Owner ou Editor)
-     */
     const canEditCharacter = (targetChar) => {
         if (!targetChar) return false;
         return targetChar.ownerId === interaction.user.id || 
@@ -52,9 +48,6 @@ module.exports = async (interaction, serverID) => {
                interaction.member.permissions.has("Administrator");
     };
 
-    /**
-     * Helper : Vérifie si l'utilisateur peut VOIR le personnage
-     */
     const canViewCharacter = (targetChar) => {
         if (!targetChar) return false;
         if (targetChar.visibility !== "private") return true;
@@ -65,9 +58,10 @@ module.exports = async (interaction, serverID) => {
     };
 
     switch (sub) {
-        // --- CREATE : Initialisation d'une nouvelle fiche ---
-        case "create":
-            const charName = interaction.options.getString("nom");
+        // --- CREATE ---
+        case "create": {
+            // "nom" -> "name"
+            const charName = interaction.options.getString("name");
             const avatar = interaction.options.getAttachment("portrait");
             const newId = "char_" + generateID();
 
@@ -82,7 +76,7 @@ module.exports = async (interaction, serverID) => {
                 ownerId: interaction.user.id,
                 name: charName,
                 avatar: fileName,
-                visibility: "public", // Par défaut public au sein de la campagne
+                visibility: "public",
                 stats: { "Force": 10, "Agility": 10, "Intelligence": 10 },
                 vitals: { "HP": "20/20", "Energy": "10/10" },
                 tokens: 0,
@@ -98,10 +92,12 @@ module.exports = async (interaction, serverID) => {
             storage.save(db);
             await interaction.reply(`👤 **${charName}** created successfully!`);
             break;
+        }
 
-        // --- SHOW : Affichage de la fiche (Public ou Privé) ---
-        case "show":
-            const targetUser = interaction.options.getUser("joueur");
+        // --- SHOW ---
+        case "show": {
+            // "joueur" -> "player"
+            const targetUser = interaction.options.getUser("player");
             let displayChar = char;
 
             if (targetUser) {
@@ -110,7 +106,7 @@ module.exports = async (interaction, serverID) => {
             }
 
             if (!displayChar) return interaction.reply("❌ Character not found.");
-            if (!canViewCharacter(displayChar)) return interaction.reply({ content: "🔒 This character sheet is private.", ephemeral: true });
+            if (!canViewCharacter(displayChar)) return interaction.reply({ content: "🔒 This character sheet is private.", flags: [MessageFlags.Ephemeral] });
 
             const embed = new EmbedBuilder()
                 .setTitle(displayChar.name)
@@ -131,19 +127,19 @@ module.exports = async (interaction, serverID) => {
 
             embed.addFields({ name: "📖 Biography", value: displayChar.bioPublic, inline: false });
 
-            // On affiche les secrets uniquement aux éditeurs/proprio
             if (canEditCharacter(displayChar)) {
                 embed.addFields({ name: "🕵️ Private Notes", value: displayChar.bioPrivate });
             }
 
             await interaction.reply({ embeds: [embed] });
             break;
+        }
 
-        // --- ROLL : Le moteur de jeu avec Bonus/Malus et Overrides ---
+        // --- ROLL ---
         case "roll": {
-            if (!canEditCharacter(char)) return interaction.reply({ content: "❌ Access denied.", ephemeral: true });
+            if (!canEditCharacter(char)) return interaction.reply({ content: "❌ Access denied.", flags: [MessageFlags.Ephemeral] });
 
-            const statInput = interaction.options.getString("stat"); // Peut être "Force" ou "AttaqueEpee"
+            const statInput = interaction.options.getString("stat"); 
             const bonus = interaction.options.getInteger("bonus") || 0;
             const malus = interaction.options.getInteger("malus") || 0;
             
@@ -154,16 +150,12 @@ module.exports = async (interaction, serverID) => {
             let formula;
             let rollTitle = `Test de ${statInput}`;
 
-            // --- PRIORITÉ 1 : LA MACRO ---
             if (userMacros[statInput.toLowerCase()]) {
                 formula = userMacros[statInput.toLowerCase()];
                 rollTitle = `Action : ${statInput}`;
-                
-                // On applique les bonus/malus même sur une macro
                 if (bonus !== 0) formula += ` + ${bonus}`;
                 if (malus !== 0) formula += ` - ${malus}`;
             } 
-            // --- PRIORITÉ 2 : LA STATISTIQUE DU PERSO ---
             else {
                 const statVal = char.stats[statInput] || 0;
                 formula = `1d${faces}`;
@@ -178,7 +170,6 @@ module.exports = async (interaction, serverID) => {
                 }
             }
 
-            // --- EXÉCUTION ---
             try {
                 const roll = rollDice(formula);
                 const embed = new EmbedBuilder()
@@ -196,18 +187,18 @@ module.exports = async (interaction, serverID) => {
 
                 await interaction.reply({ embeds: [embed] });
             } catch (e) {
-                await interaction.reply({ content: "❌ Erreur : " + e.message, ephemeral: true });
+                await interaction.reply({ content: "❌ Erreur : " + e.message, flags: [MessageFlags.Ephemeral] });
             }
             break;
         }
 
-        // --- SET-STAT : Modification manuelle d'une valeur ---
+        // --- SET-STAT ---
         case "set-stat": {
-            const check = validateOwnership();
-            if (!check.valid) return interaction.reply(check.msg);
+            if (!canEditCharacter(char)) return interaction.reply({ content: "❌ Access denied.", flags: [MessageFlags.Ephemeral] });
 
-            const sName = interaction.options.getString("nom");
-            const sVal = interaction.options.getInteger("valeur");
+            // "nom" -> "name" | "valeur" -> "value"
+            const sName = interaction.options.getString("name");
+            const sVal = interaction.options.getInteger("value");
             char.stats[sName] = sVal;
 
             storage.save(db);
@@ -218,7 +209,7 @@ module.exports = async (interaction, serverID) => {
         // --- TOKENS ---
         case "token-add":
         case "token-remove": {
-            if (!canEditCharacter(char)) return interaction.reply("❌ Access denied.");
+            if (!canEditCharacter(char)) return interaction.reply({ content: "❌ Access denied.", flags: [MessageFlags.Ephemeral] });
             
             if (sub === "token-add") char.tokens++;
             else if (char.tokens > 0) char.tokens--;
@@ -229,16 +220,16 @@ module.exports = async (interaction, serverID) => {
         }
 
         case "visibility-edit": {
-            if (char.ownerId !== interaction.user.id) return interaction.reply("❌ Only the owner can change settings.");
+            if (char.ownerId !== interaction.user.id) return interaction.reply({ content: "❌ Only the owner can change settings.", flags: [MessageFlags.Ephemeral] });
             const visibility = interaction.options.getString("visibility");
             if (visibility) char.visibility = visibility;
             storage.save(db);
-            await interaction.reply({ content: `⚙️ Settings updated for **${char.name}**.`, ephemeral: true });
+            await interaction.reply({ content: `⚙️ Settings updated for **${char.name}**.`, flags: [MessageFlags.Ephemeral] });
             break;
         }
 
         case "visibility-grant": {
-            if (char.ownerId !== interaction.user.id) return interaction.reply("❌ Only the owner can share access.");
+            if (char.ownerId !== interaction.user.id) return interaction.reply({ content: "❌ Only the owner can share access.", flags: [MessageFlags.Ephemeral] });
             const user = interaction.options.getUser("user");
             const role = interaction.options.getString("role");
             if (role === "editor") char.permissions.editors.push(user.id);
@@ -248,27 +239,27 @@ module.exports = async (interaction, serverID) => {
             break;
         }
 
-        // --- SETTINGS OVERRIDE : Exceptions aux règles ---
+        // --- SETTINGS OVERRIDE ---
         case "settings-override": {
-            const check = validateOwnership();
-            if (!check.valid) return interaction.reply(check.msg);
+            if (!canEditCharacter(char)) return interaction.reply({ content: "❌ Access denied.", flags: [MessageFlags.Ephemeral] });
 
             if (!char.overrides) char.overrides = {};
             
-            const nSys = interaction.options.getString("systeme");
+            // "systeme" -> "system"
+            const nSys = interaction.options.getString("system");
             const nDice = interaction.options.getInteger("faces");
 
             if (nSys) char.overrides.system = (nSys === "inherit") ? undefined : nSys;
             if (nDice) char.overrides.dice = nDice;
 
             storage.save(db);
-            await interaction.reply({ content: `⚙️ Rules updated for **${char.name}**.`, ephemeral: true });
+            await interaction.reply({ content: `⚙️ Rules updated for **${char.name}**.`, flags: [MessageFlags.Ephemeral] });
             break;
         }
 
-        // --- BIO (MODAL) ---
+        // --- BIO ---
         case "edit-bio": {
-            if (!canEditCharacter(char)) return interaction.reply("❌ Access denied.");
+            if (!canEditCharacter(char)) return interaction.reply({ content: "❌ Access denied.", flags: [MessageFlags.Ephemeral] });
 
             const modal = new ModalBuilder().setCustomId(`char_bio_${char.id}`).setTitle(`Bio: ${char.name}`);
             const pub = new TextInputBuilder().setCustomId('public').setLabel("Public Bio").setStyle(TextInputStyle.Paragraph).setValue(char.bioPublic);
@@ -280,24 +271,28 @@ module.exports = async (interaction, serverID) => {
         }
 
         // --- SWITCH ---
-        case "switch":
+        case "switch": {
             const targetId = interaction.options.getString("id");
             if (!campaign.characters[targetId] || campaign.characters[targetId].ownerId !== interaction.user.id) {
-                return interaction.reply("❌ Invalid character selection.");
+                return interaction.reply({ content: "❌ Invalid character selection.", flags: [MessageFlags.Ephemeral] });
             }
             campaign.userActiveChar[interaction.user.id] = targetId;
             storage.save(db);
             await interaction.reply(`🔄 **${campaign.characters[targetId].name}** is now your active character.`);
             break;
+        }
 
         // --- DELETE ---
-        case "delete":
-            if (char.ownerId !== interaction.user.id) return interaction.reply("❌ Ownership required.");
-            if (interaction.options.getString("confirmation") !== char.name) return interaction.reply("❌ Confirmation failed.");
+        case "delete": {
+            if (char.ownerId !== interaction.user.id) return interaction.reply({ content: "❌ Ownership required.", flags: [MessageFlags.Ephemeral] });
+            
+            // "confirmation" -> "confirm"
+            if (interaction.options.getString("confirm") !== char.name) return interaction.reply({ content: "❌ Confirmation failed.", flags: [MessageFlags.Ephemeral] });
 
             delete campaign.characters[char.id];
             storage.save(db);
             await interaction.reply(`🗑️ **${char.name}** deleted.`);
             break;
+        }
     }
 };

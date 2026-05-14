@@ -1,20 +1,27 @@
-const { EmbedBuilder } = require("discord.js");
+const { EmbedBuilder, MessageFlags } = require("discord.js");
 const rollDice = require("../utils/diceEngine");
 const storage = require("../../storage");
 
+/**
+ * MODULE ROLL
+ * Gère les lancers de dés classiques, multiples et les macros.
+ */
 module.exports = async (interaction) => {
-    let rawInput = interaction.options.getString('formule').toLowerCase();
+    // "formule" -> "formula"
+    let rawInput = interaction.options.getString('formula').toLowerCase();
     const db = storage.load();
-    const userMacros = db.macros?.[interaction.user.id] || {};
+    const userId = interaction.user.id;
+    const userMacros = db.macros?.[userId] || {};
     
-    if (userMacros[rawInput.replace(/\s+/g, '')]) {
-        rawInput = userMacros[rawInput.replace(/\s+/g, '')];
+    // Nettoyage de l'input pour vérifier les macros (sans espaces)
+    const cleanedInput = rawInput.replace(/\s+/g, '');
+    if (userMacros[cleanedInput]) {
+        rawInput = userMacros[cleanedInput];
     }
 
     const formulas = rawInput.split(';');
     const results = [];
     
-    // Flags pour déterminer la couleur globale
     let hasSuccess = false;
     let hasFailure = false;
 
@@ -26,30 +33,26 @@ module.exports = async (interaction) => {
             const roll = rollDice(cleanPart);
             results.push(roll);
 
-            // On vérifie si c'est une réussite ou un échec
             if (roll.check) {
                 if (roll.check.isSuccess) hasSuccess = true;
                 else hasFailure = true;
             }
         }
 
-        // Détermination de la couleur globale
-        let finalColor = 0x5865F2; // Bleu par défaut
-        if (hasSuccess && hasFailure) {
-            finalColor = 0xf1c40f; // JAUNE (Mélange)
-        } else if (hasSuccess) {
-            finalColor = 0x2ecc71; // VERT
-        } else if (hasFailure) {
-            finalColor = 0xe74c3c; // ROUGE
-        }
+        // Logique de couleur dynamique
+        let finalColor = 0x5865F2; // Bleu (Neutre)
+        if (hasSuccess && hasFailure) finalColor = 0xf1c40f; // Jaune (Mixte)
+        else if (hasSuccess) finalColor = 0x2ecc71; // Vert (Réussite)
+        else if (hasFailure) finalColor = 0xe74c3c; // Rouge (Échec)
 
-        // Construction de l'Embed unique
         const embed = new EmbedBuilder()
-            .setAuthor({ name: interaction.user.username, iconURL: interaction.user.displayAvatarURL() })
+            .setAuthor({ 
+                name: interaction.user.username, 
+                iconURL: interaction.user.displayAvatarURL() 
+            })
             .setColor(finalColor);
 
-        // On ajoute chaque jet comme un "Field" dans l'embed
-        results.forEach((roll, index) => {
+        results.forEach((roll) => {
             const title = `# ${roll.value}${roll.type}`;
             let description = `**Détails:** \`[${roll.formula} (${roll.detail})]\``;
             
@@ -57,14 +60,16 @@ module.exports = async (interaction) => {
                 description += `\n**Résultat:** ${roll.check.label} (Seuil ${roll.check.condition})`;
             }
 
-            // "inline: false" pour que chaque jet soit l'un en dessous de l'autre
             embed.addFields({ name: title, value: description, inline: false });
         });
 
         await interaction.reply({ embeds: [embed] });
 
     } catch (e) { 
-        console.error(e);
-        await interaction.reply({ content: "❌ Erreur : " + e.message, ephemeral: true });
+        console.error("Erreur Roll:", e);
+        await interaction.reply({ 
+            content: "❌ Erreur dans la formule : " + e.message, 
+            flags: [MessageFlags.Ephemeral] 
+        });
     }
 };

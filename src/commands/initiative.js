@@ -1,11 +1,16 @@
 const storage = require("../../storage");
 const { sortAndTrack } = require("../utils/helpers");
+const { MessageFlags } = require("discord.js");
 
+/**
+ * MODULE INITIATIVE
+ * Gère les combats multi-sessions.
+ */
 module.exports = async (interaction, serverID) => {
     const subcommand = interaction.options.getSubcommand();
     const db = storage.load();
 
-    // Initialisation de la nouvelle structure multi-sessions
+    // Initialisation structurelle
     if (!db.guilds[serverID]) db.guilds[serverID] = {};
     if (!db.guilds[serverID].initiatives) {
         db.guilds[serverID].initiatives = { 
@@ -18,7 +23,7 @@ module.exports = async (interaction, serverID) => {
     const activeSessionName = initConfig.active;
     let currentSession = initConfig.sessions[activeSessionName];
 
-    // Sécurité : Si la session active a été supprimée manuellement
+    // Sécurité de session active
     if (!currentSession) {
         initConfig.active = Object.keys(initConfig.sessions)[0];
         currentSession = initConfig.sessions[initConfig.active];
@@ -28,19 +33,31 @@ module.exports = async (interaction, serverID) => {
         // --- GESTION DES SESSIONS ---
 
         case "create": {
-            const name = interaction.options.getString('nom');
-            if (initConfig.sessions[name]) return interaction.reply({ content: "❌ Ce nom de combat existe déjà.", ephemeral: true });
+            // "nom" -> "name"
+            const name = interaction.options.getString('name');
+            if (initConfig.sessions[name]) {
+                return interaction.reply({ 
+                    content: "❌ Ce nom de combat existe déjà.", 
+                    flags: [MessageFlags.Ephemeral] 
+                });
+            }
 
             initConfig.sessions[name] = { list: [], currentTurn: 0, sortDescending: true };
-            initConfig.active = name; // On bascule automatiquement sur le nouveau
+            initConfig.active = name; 
             storage.save(db);
             await interaction.reply(`⚔️ Nouvelle session **"${name}"** créée et activée !`);
             break;
         }
 
         case "switch": {
-            const name = interaction.options.getString('nom');
-            if (!initConfig.sessions[name]) return interaction.reply({ content: "❌ Session introuvable.", ephemeral: true });
+            // "nom" -> "name"
+            const name = interaction.options.getString('name');
+            if (!initConfig.sessions[name]) {
+                return interaction.reply({ 
+                    content: "❌ Session introuvable.", 
+                    flags: [MessageFlags.Ephemeral] 
+                });
+            }
 
             initConfig.active = name;
             storage.save(db);
@@ -49,16 +66,23 @@ module.exports = async (interaction, serverID) => {
         }
 
         case "delete-session": {
-            const name = interaction.options.getString('nom');
-            if (!initConfig.sessions[name]) return interaction.reply({ content: "❌ Introuvable.", ephemeral: true });
+            // "nom" -> "name"
+            const name = interaction.options.getString('name');
+            if (!initConfig.sessions[name]) {
+                return interaction.reply({ 
+                    content: "❌ Introuvable.", 
+                    flags: [MessageFlags.Ephemeral] 
+                });
+            }
             
-            // On empêche de supprimer s'il n'en reste qu'une
             if (Object.keys(initConfig.sessions).length <= 1) {
-                return interaction.reply({ content: "🚫 Impossible de supprimer la dernière session restante.", ephemeral: true });
+                return interaction.reply({ 
+                    content: "🚫 Impossible de supprimer la dernière session restante.", 
+                    flags: [MessageFlags.Ephemeral] 
+                });
             }
 
             delete initConfig.sessions[name];
-            // Si on supprime la session active, on bascule sur une autre
             if (initConfig.active === name) {
                 initConfig.active = Object.keys(initConfig.sessions)[0];
             }
@@ -68,11 +92,12 @@ module.exports = async (interaction, serverID) => {
             break;
         }
 
-        // --- COMMANDES DE COMBAT (sur la session active) ---
+        // --- COMMANDES DE COMBAT ---
 
         case "add": {
+            // "nom" -> "name"
             const score = interaction.options.getInteger('score');
-            const name = interaction.options.getString('nom') || interaction.user.username;
+            const name = interaction.options.getString('name') || interaction.user.username;
 
             currentSession.list.push({ score, name });
             sortAndTrack(currentSession);
@@ -82,7 +107,12 @@ module.exports = async (interaction, serverID) => {
         }
 
         case "next": {
-            if (currentSession.list.length === 0) return interaction.reply({ content: "La liste est vide ! 🦦", ephemeral: true });
+            if (currentSession.list.length === 0) {
+                return interaction.reply({ 
+                    content: "La liste est vide ! 🦦", 
+                    flags: [MessageFlags.Ephemeral] 
+                });
+            }
             
             currentSession.currentTurn = (currentSession.currentTurn + 1) % currentSession.list.length;
             storage.save(db);
@@ -94,7 +124,10 @@ module.exports = async (interaction, serverID) => {
 
         case "show": {
             if (currentSession.list.length === 0) {
-                return interaction.reply({ content: `🛡️ L'initiative **"${activeSessionName}"** est vide.`, ephemeral: true });
+                return interaction.reply({ 
+                    content: `🛡️ L'initiative **"${activeSessionName}"** est vide.`, 
+                    flags: [MessageFlags.Ephemeral] 
+                });
             }
             const list = currentSession.list.map((p, i) => 
                 `${i === currentSession.currentTurn ? "➡️" : "🔹"} **${p.score}** : ${p.name}`
@@ -104,62 +137,68 @@ module.exports = async (interaction, serverID) => {
             break;
         }
 
-        case "edit": {
-            const targetName = interaction.options.getString('cible');
-            const newScore = interaction.options.getInteger('score');
-            const newName = interaction.options.getString('nouveau-nom');
+        case "sort": {
+            // "ordre" -> "order"
+            const order = interaction.options.getString('order');
+            currentSession.sortDescending = (order === 'desc');
+            
+            sortAndTrack(currentSession);
+            storage.save(db);
+            
+            await interaction.reply(`⚖️ Tri passé en mode **${currentSession.sortDescending ? "Décroissant" : "Croissant"}** pour **${activeSessionName}**.`);
+            break;
+        }
 
-            // Recherche du combattant dans la session active
+        case "edit": {
+            // "cible" -> "target" | "nouveau-nom" -> "new_name"
+            const targetName = interaction.options.getString('target');
+            const newScore = interaction.options.getInteger('score');
+            const newName = interaction.options.getString('new_name');
+
             const combatant = currentSession.list.find(c => c.name.toLowerCase() === targetName.toLowerCase());
 
             if (!combatant) {
                 return interaction.reply({ 
-                    content: `❌ Le combattant **"${targetName}"** n'existe pas dans la session **"${activeSessionName}"**.`, 
-                    ephemeral: true 
+                    content: `❌ Le combattant **"${targetName}"** n'existe pas dans **"${activeSessionName}"**.`, 
+                    flags: [MessageFlags.Ephemeral] 
                 });
             }
 
-            // Mise à jour des valeurs si fournies
             if (newScore !== null) combatant.score = newScore;
             if (newName) combatant.name = newName;
 
-            // On trie à nouveau car le score a pu changer l'ordre
             sortAndTrack(currentSession);
             storage.save(db);
 
-            await interaction.reply(`✅ **${targetName}** a été mis à jour dans **"${activeSessionName}"**.`);
+            await interaction.reply(`✅ **${targetName}** mis à jour dans **"${activeSessionName}"**.`);
             break;
         }
 
         case "remove": {
-            const targetName = interaction.options.getString('cible');
+            // "cible" -> "target"
+            const targetName = interaction.options.getString('target');
             const index = currentSession.list.findIndex(c => c.name.toLowerCase() === targetName.toLowerCase());
 
             if (index === -1) {
                 return interaction.reply({ 
-                    content: `❌ **${targetName}** est introuvable dans la session active.`, 
-                    ephemeral: true 
+                    content: `❌ **${targetName}** est introuvable.`, 
+                    flags: [MessageFlags.Ephemeral] 
                 });
             }
 
-            // Suppression du combattant
             currentSession.list.splice(index, 1);
 
-            // Ajustement du tour actuel
             if (currentSession.list.length === 0) {
                 currentSession.currentTurn = 0;
             } else {
-                // Si on supprime quelqu'un qui jouait avant ou pendant le tour actuel, 
-                // on recule le pointeur pour ne pas sauter le joueur suivant.
                 if (index <= currentSession.currentTurn && currentSession.currentTurn > 0) {
                     currentSession.currentTurn--;
                 }
-                // Sécurité pour ne pas dépasser la nouvelle taille de la liste
                 currentSession.currentTurn = currentSession.currentTurn % currentSession.list.length;
             }
 
             storage.save(db);
-            await interaction.reply(`💀 **${targetName}** a été retiré du combat **"${activeSessionName}"**.`);
+            await interaction.reply(`💀 **${targetName}** retiré de **"${activeSessionName}"**.`);
             break;
         }
 

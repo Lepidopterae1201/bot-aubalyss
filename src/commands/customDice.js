@@ -1,8 +1,12 @@
-const { EmbedBuilder } = require("discord.js");
+const { EmbedBuilder, MessageFlags } = require("discord.js");
 const storage = require("../../storage");
 const { downloadImage, generateID } = require("../utils/helpers");
 const path = require("path");
 
+/**
+ * MODULE CUSTOM DICE
+ * Gère les dés narratifs personnalisés avec images et pondération.
+ */
 module.exports = async (interaction, serverID) => {
     const sub = interaction.options.getSubcommand();
     const db = storage.load();
@@ -12,8 +16,10 @@ module.exports = async (interaction, serverID) => {
     const dicePool = db.guilds[serverID].customDice;
 
     switch (sub) {
+        // --- CREATE ---
         case "create": {
-            const name = interaction.options.getString("nom").toLowerCase();
+            // "nom" -> "die_name"
+            const name = interaction.options.getString("die_name").toLowerCase();
             const totalFaces = interaction.options.getInteger("total_faces");
 
             dicePool[name] = {
@@ -26,22 +32,25 @@ module.exports = async (interaction, serverID) => {
             return interaction.reply(`🎲 Dé **${name}** créé avec un total de **${totalFaces}** faces à remplir.`);
         }
 
+        // --- ADD-FACE ---
         case "add-face": {
-            const name = interaction.options.getString("nom").toLowerCase();
+            const name = interaction.options.getString("die_name").toLowerCase();
             const die = dicePool[name];
 
-            if (!die) return interaction.reply({ content: "❌ Ce dé n'existe pas. Crée-le avec `/customDice create`.", ephemeral: true });
+            if (!die) return interaction.reply({ content: "❌ Ce dé n'existe pas. Crée-le avec `/custom-dice create`.", flags: [MessageFlags.Ephemeral] });
 
-            const count = interaction.options.getInteger("quantite");
+            // "quantite" -> "weight"
+            const count = interaction.options.getInteger("weight");
             if (die.currentFaces + count > die.maxFaces) {
                 return interaction.reply({ 
                     content: `🚫 Trop de faces ! Il ne reste que **${die.maxFaces - die.currentFaces}** places libres sur ce dé.`, 
-                    ephemeral: true 
+                    flags: [MessageFlags.Ephemeral]
                 });
             }
 
             const attachment = interaction.options.getAttachment("image");
-            const faceName = interaction.options.getString("face_nom") || "Symbole";
+            // "face_nom" -> "face_name"
+            const faceName = interaction.options.getString("face_name") || "Symbole";
             const fileName = `dice_${generateID()}${path.extname(attachment.name)}`;
             
             await downloadImage(attachment.url, fileName);
@@ -55,21 +64,22 @@ module.exports = async (interaction, serverID) => {
             return interaction.reply(`🎨 Ajout de **${count}x ${faceName}** au dé **${name}**.\n${status}`);
         }
 
+        // --- ROLL ---
         case "roll": {
-            const name = interaction.options.getString("nom").toLowerCase();
+            const name = interaction.options.getString("die_name").toLowerCase();
             const die = dicePool[name];
-            const qty = interaction.options.getInteger("quantite") || 1; //
+            // "quantite" -> "quantity"
+            const qty = interaction.options.getInteger("quantity") || 1;
 
-            if (!die || die.currentFaces === 0) return interaction.reply("❌ Dé vide ou inexistant.");
+            if (!die || die.currentFaces === 0) return interaction.reply({ content: "❌ Dé vide ou inexistant.", flags: [MessageFlags.Ephemeral] });
             
             if (die.currentFaces < die.maxFaces) {
                 return interaction.reply({ 
                     content: `⚠️ Ce dé est incomplet (**${die.currentFaces}/${die.maxFaces}** faces remplies).`, 
-                    ephemeral: true 
+                    flags: [MessageFlags.Ephemeral] 
                 });
             }
 
-            // Préparation du pool de tirage pondéré
             const pool = [];
             die.faces.forEach(f => {
                 for(let i=0; i < f.weight; i++) pool.push(f);
@@ -79,10 +89,9 @@ module.exports = async (interaction, serverID) => {
             for (let i = 0; i < qty; i++) {
                 const pick = pool[Math.floor(Math.random() * pool.length)];
                 results.push(pick);
-            } //
+            }
 
             if (qty === 1) {
-                // Affichage classique pour un seul dé
                 const result = results[0];
                 const embed = new EmbedBuilder()
                     .setTitle(`🎲 Lancer : ${name.toUpperCase()}`)
@@ -91,7 +100,6 @@ module.exports = async (interaction, serverID) => {
                     .setColor(0xF1C40F);
                 return interaction.reply({ embeds: [embed] });
             } else {
-                // Affichage groupé pour plusieurs dés
                 const embeds = results.map((res, index) => {
                     return new EmbedBuilder()
                         .setAuthor({ name: `Dé #${index + 1}: ${res.name}` })
@@ -103,14 +111,15 @@ module.exports = async (interaction, serverID) => {
                 
                 return interaction.reply({ 
                     content: `🎲 **Lancer multiple (${qty}x ${name})**\nRésultats : ${summary}`,
-                    embeds: embeds.slice(0, 10) // Discord limite à 10 embeds par message
+                    embeds: embeds.slice(0, 10)
                 });
             }
         }
 
+        // --- LIST ---
         case "list": {
             const sets = Object.keys(dicePool);
-            if (sets.length === 0) return interaction.reply("📭 Aucun dé dans la besace.");
+            if (sets.length === 0) return interaction.reply({ content: "📭 Aucun dé dans la besace.", flags: [MessageFlags.Ephemeral] });
 
             const embed = new EmbedBuilder()
                 .setTitle("🎲 Inventaire des Dés Custom")
@@ -125,38 +134,43 @@ module.exports = async (interaction, serverID) => {
             return interaction.reply({ embeds: [embed] });
         }
 
+        // --- DELETE DICE ---
         case "delete-dice": {
-            const name = interaction.options.getString("nom").toLowerCase();
-            if (!dicePool[name]) return interaction.reply("❌ Dé introuvable.");
+            const name = interaction.options.getString("die_name").toLowerCase();
+            if (!dicePool[name]) return interaction.reply({ content: "❌ Dé introuvable.", flags: [MessageFlags.Ephemeral] });
             
             delete dicePool[name];
             storage.save(db);
             return interaction.reply(`🗑️ Le dé **${name}** a été rayé de la carte.`);
         }
 
+        // --- DELETE FACE ---
         case "delete-face": {
-            const name = interaction.options.getString("nom").toLowerCase();
+            const name = interaction.options.getString("die_name").toLowerCase();
             const faceId = interaction.options.getString("face_id");
             const die = dicePool[name];
 
             const faceIndex = die.faces.findIndex(f => f.path === faceId);
-            if (faceIndex === -1) return interaction.reply("❌ Face introuvable.");
+            if (faceIndex === -1) return interaction.reply({ content: "❌ Face introuvable.", flags: [MessageFlags.Ephemeral] });
 
-            // On libère les places sur le dé
             die.currentFaces -= die.faces[faceIndex].weight;
             die.faces.splice(faceIndex, 1);
             
             storage.save(db);
-            return interaction.reply(`🗑️ Face supprimée. Le dé **${name}** est maintenant à **${die.currentFaces}/${die.maxFaces}**.`);
+            return interaction.reply(`🗑️ Face supprimée du dé **${name}**.`);
         }
 
+        // --- EDIT DICE ---
         case "edit-dice": {
-            const name = interaction.options.getString("nom").toLowerCase();
+            const name = interaction.options.getString("die_name").toLowerCase();
             const newTotal = interaction.options.getInteger("total");
             const die = dicePool[name];
 
             if (newTotal < die.currentFaces) {
-                return interaction.reply(`🚫 Impossible : tu as déjà ${die.currentFaces} faces occupées. Supprime des faces avant de réduire la taille du dé.`);
+                return interaction.reply({ 
+                    content: `🚫 Impossible : tu as déjà ${die.currentFaces} faces occupées.`, 
+                    flags: [MessageFlags.Ephemeral] 
+                });
             }
 
             die.maxFaces = newTotal;
@@ -164,20 +178,22 @@ module.exports = async (interaction, serverID) => {
             return interaction.reply(`📏 Le dé **${name}** peut maintenant contenir **${newTotal}** faces.`);
         }
 
+        // --- EDIT FACE ---
         case "edit-face": {
-            const name = interaction.options.getString("nom").toLowerCase();
+            const name = interaction.options.getString("die_name").toLowerCase();
             const faceId = interaction.options.getString("face_id");
-            const newName = interaction.options.getString("nouveau_nom");
-            const newWeight = interaction.options.getInteger("poids");
+            // "nouveau_nom" -> "new_name" | "poids" -> "weight"
+            const newName = interaction.options.getString("new_name");
+            const newWeight = interaction.options.getInteger("weight");
             const die = dicePool[name];
 
             const face = die.faces.find(f => f.path === faceId);
-            if (!face) return interaction.reply("❌ Face introuvable.");
+            if (!face) return interaction.reply({ content: "❌ Face introuvable.", flags: [MessageFlags.Ephemeral] });
 
             if (newWeight) {
                 const diff = newWeight - face.weight;
                 if (die.currentFaces + diff > die.maxFaces) {
-                    return interaction.reply("🚫 Pas assez de place sur le dé pour cette nouvelle quantité !");
+                    return interaction.reply({ content: "🚫 Pas assez de place sur le dé !", flags: [MessageFlags.Ephemeral] });
                 }
                 die.currentFaces += diff;
                 face.weight = newWeight;

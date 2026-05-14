@@ -1,5 +1,5 @@
+const { ActionRowBuilder, ButtonBuilder, ButtonStyle, ComponentType, EmbedBuilder, MessageFlags } = require("discord.js");
 const storage = require("../../storage");
-const { ActionRowBuilder, ButtonBuilder, ButtonStyle, ComponentType, EmbedBuilder } = require("discord.js");
 
 module.exports = async (interaction, serverID) => {
     const sub = interaction.options.getSubcommand();
@@ -11,11 +11,11 @@ module.exports = async (interaction, serverID) => {
 
     switch (sub) {
         case "set": {
-            const jour = interaction.options.getInteger('jour').toString().padStart(2, '0');
-            const mois = interaction.options.getInteger('mois').toString().padStart(2, '0');
-            const annee = interaction.options.getInteger('annee'); // Peut être null
+            // Récupération : jour -> day | mois -> month | annee -> year
+            const jour = interaction.options.getInteger('day').toString().padStart(2, '0');
+            const mois = interaction.options.getInteger('month').toString().padStart(2, '0');
+            const annee = interaction.options.getInteger('year'); 
 
-            // On stocke un objet pour garder le jour-mois et l'année séparément
             bdayData.users[interaction.user.id] = {
                 date: `${jour}-${mois}`,
                 year: annee
@@ -29,9 +29,9 @@ module.exports = async (interaction, serverID) => {
         }
 
         case "edit": {
-            const jour = interaction.options.getInteger('jour').toString().padStart(2, '0');
-            const mois = interaction.options.getInteger('mois').toString().padStart(2, '0');
-            const annee = interaction.options.getInteger('annee');
+            const jour = interaction.options.getInteger('day').toString().padStart(2, '0');
+            const mois = interaction.options.getInteger('month').toString().padStart(2, '0');
+            const annee = interaction.options.getInteger('year');
 
             if (!bdayData.users[interaction.user.id]) {
                 return interaction.reply({ content: "❌ Tu n'as pas encore enregistré d'anniversaire. Utilise `/birthday set`.", ephemeral: true });
@@ -54,11 +54,15 @@ module.exports = async (interaction, serverID) => {
         }
 
         case "list": {
+            // Gestion de la visibilité via l'option 'public'
+            const isPublic = interaction.options.getBoolean('public') || false;
+            const responseFlags = isPublic ? [] : [MessageFlags.Ephemeral];
+
             const entries = Object.entries(bdayData.users);
-            if (entries.length === 0) return interaction.reply("📭 Aucun anniversaire enregistré.");
+            if (entries.length === 0) return interaction.reply({ content: "📭 Aucun anniversaire enregistré.", flags: [MessageFlags.Ephemeral] });
 
             const now = new Date();
-            now.setHours(0, 0, 0, 0); // On stabilise l'heure pour un calcul propre
+            now.setHours(0, 0, 0, 0); 
             const currentYear = now.getFullYear();
 
             const sortedBirthdays = entries.map(([userId, data]) => {
@@ -71,15 +75,12 @@ module.exports = async (interaction, serverID) => {
                 let nextYear = currentYear;
                 let nextBday = new Date(nextYear, m - 1, d);
                 
-                // Si la date est passée, on vise l'année prochaine
                 if (nextBday < now) {
                     nextYear++;
                     nextBday.setFullYear(nextYear);
                 }
 
                 const diffDays = Math.ceil((nextBday - now) / (1000 * 60 * 60 * 24));
-                
-                // On calcule l'âge qu'aura la personne à cette date précise
                 const targetAge = birthYear ? nextYear - birthYear : null;
 
                 return { userId, date: dateString, targetAge, diffDays };
@@ -103,10 +104,7 @@ module.exports = async (interaction, serverID) => {
                 const description = currentItems.map(item => {
                     const [j, m] = item.date.split('-');
                     const daysInfo = item.diffDays === 0 ? "**Aujourd'hui !**" : `dans ${item.diffDays}j`;
-                    
-                    // Formatage : @User - 12/01 — 26 ans dans 243j
                     const ageInfo = item.targetAge ? `**${item.targetAge} ans** ` : "";
-                    
                     return `• <@${item.userId}> - **${j}/${m}** — ${ageInfo}${daysInfo}`;
                 }).join("\n");
 
@@ -121,10 +119,10 @@ module.exports = async (interaction, serverID) => {
 
             const response = await interaction.reply({ 
                 embeds: [generateEmbed(0)], 
-                components: [row] 
+                components: [row],
+                flags: responseFlags
             });
 
-            //  Collecteur de boutons
             const collector = response.createMessageComponentCollector({ componentType: ComponentType.Button, time: 60000 });
 
             collector.on('collect', async i => {
@@ -146,7 +144,9 @@ module.exports = async (interaction, serverID) => {
 
         case "setup-time": {
             if (!interaction.member.permissions.has("Administrator")) return interaction.reply("❌ Permission requise.");
-            const h = interaction.options.getInteger('heure').toString().padStart(2, '0');
+            
+            // heure -> hour | minute -> minute
+            const h = interaction.options.getInteger('hour').toString().padStart(2, '0');
             const m = interaction.options.getInteger('minute').toString().padStart(2, '0');
 
             bdayData.settings.time = `${h}:${m}`;
@@ -157,7 +157,9 @@ module.exports = async (interaction, serverID) => {
 
         case "setup-channel": {
             if (!interaction.member.permissions.has("Administrator")) return interaction.reply("❌ Permission requise.");
-            const channel = interaction.options.getChannel('salon');
+            
+            // salon -> channel
+            const channel = interaction.options.getChannel('channel');
             
             bdayData.settings.channelId = channel.id;
             storage.save(db);
@@ -167,6 +169,8 @@ module.exports = async (interaction, serverID) => {
 
         case "setup-role": {
             if (!interaction.member.permissions.has("Administrator")) return interaction.reply("❌ Permission requise.");
+            
+            // role -> role (inchangé)
             const role = interaction.options.getRole('role');
             
             bdayData.settings.roleId = role.id;

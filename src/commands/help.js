@@ -20,11 +20,25 @@ module.exports = async (interaction) => {
     const customDiceDetailed = new EmbedBuilder()
         .setColor(0xF1C40F)
         .setTitle("🎨 Dés Personnalisés (Narratifs)")
-        .setDescription("Créez vos propres dés avec des images pour des systèmes narratifs.")
+        .setDescription("Créez vos propres dés avec des images pour des systèmes narratifs (ex: Fate, Star Wars, Genesys).")
         .addFields(
-            { name: "🚩 Initialisation", value: "• **/custom-dice create** `[nom] [total_faces]` : Crée la structure d'un dé.\n• **/custom-dice list** : Affiche votre inventaire de dés." },
-            { name: "🎨 Configuration", value: "• **/custom-dice add-face** `[nom] [image] [quantite]` : Ajoute un symbole." },
-            { name: "🎲 Utilisation", value: "• **/custom-dice roll** `[nom]` : Lance le dé." }
+            { 
+                name: "🚩 Structure & Inventaire", 
+                value: "• **/custom-dice create** `[nom] [faces]` : Définit la capacité totale du dé.\n" +
+                    "• **/custom-dice list** : Affiche tous vos dés et le détail de leurs faces.\n" +
+                    "• **/custom-dice edit-dice** `[nom] [total]` : Modifie le nombre de faces max." 
+            },
+            { 
+                name: "🎨 Configuration des Faces", 
+                value: "• **/custom-dice add-face** `[nom] [image] [quantite]` : Ajoute un symbole sur X faces.\n" +
+                    "• **/custom-dice edit-face** : Modifie le nom ou la pondération (xN) d'une face.\n" +
+                    "• **/custom-dice delete-face** : Retire un symbole spécifique du dé." 
+            },
+            { 
+                name: "🎲 Lancement & Nettoyage", 
+                value: "• **/custom-dice roll** `[nom] [quantite]` : Lance un ou plusieurs dés (max 10).\n" +
+                    "• **/custom-dice delete-dice** : Supprime définitivement un dé de la besace." 
+            }
         );
 
     // --- 3. CAMPAIGN ---
