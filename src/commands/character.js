@@ -244,8 +244,9 @@ const rollDice = require("../utils/diceEngine")
             break;
         }
 
+        // REMOVE-STAT
         case "remove-stat": {
-            if (!char) return interaction.reply({ content: "❌ Aucun personnage actif.", flags: [MessageFlags.Ephemeral] });
+            if (!char) return interaction.reply({ content: "❌ Aucun personnage trouvé.", flags: [MessageFlags.Ephemeral] });
             if (!canEditCharacter(char)) return interaction.reply({ content: "❌ Accès refusé.", flags: [MessageFlags.Ephemeral] });
 
             const sName = interaction.options.getString("name");
@@ -253,9 +254,15 @@ const rollDice = require("../utils/diceEngine")
             if (char.stats && char.stats[sName] !== undefined) {
                 delete char.stats[sName];
                 storage.save(db);
-                await interaction.reply({ content: `🗑️ La statistique **${sName}** a été supprimée pour **${char.name}**.`, flags: [MessageFlags.Ephemeral] });
+                await interaction.reply({ 
+                    content: `🗑️ Statistique **${sName}** supprimée pour **${char.name}**.`, 
+                    flags: [MessageFlags.Ephemeral] 
+                });
             } else {
-                await interaction.reply({ content: `⚠️ La statistique **${sName}** n'existe pas pour ce personnage.`, flags: [MessageFlags.Ephemeral] });
+                await interaction.reply({ 
+                    content: `⚠️ La statistique **${sName}** n'existe pas pour ce personnage.`, 
+                    flags: [MessageFlags.Ephemeral] 
+                });
             }
             break;
         }

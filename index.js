@@ -324,15 +324,22 @@ client.on(Events.InteractionCreate, async (interaction) => {
                 return await interaction.respond(filtered);
             }
 
-            if (focusedOption.name === 'stat') {
-                const charId = interaction.options.getString('character') || campaign.userActiveChar?.[interaction.user.id];
-                const character = campaign.characters[charId];
+            if (focusedOption.name === 'stat' || focusedOption.name === 'name') {
+                // On récupère l'ID du personnage déjà sélectionné dans la commande
+                const selectedCharId = interaction.options.getString('character') || campaign.userActiveChar?.[interaction.user.id];
+                const character = campaign.characters?.[selectedCharId];
+                
                 const userMacros = db.macros?.[interaction.user.id] || {};
                 let choices = [];
+                
                 if (character && character.stats) {
+                    // On ne propose que les stats qui existent réellement sur ce perso
                     choices.push(...Object.keys(character.stats).map(s => ({ name: `📊 Stat : ${s}`, value: s })));
                 }
+                
+                // On peut aussi laisser les macros si tu le souhaites
                 choices.push(...Object.keys(userMacros).map(m => ({ name: `💾 Macro : ${m}`, value: m })));
+                
                 const filtered = choices.filter(c => c.name.toLowerCase().includes(focusedValue)).slice(0, 25);
                 return await interaction.respond(filtered);
             }

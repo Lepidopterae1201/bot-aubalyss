@@ -131,8 +131,8 @@ const commands = [
         .addSubcommand(sub => 
             sub.setName('remove-stat')
                 .setDescription('Supprimer une statistique')
+                .addStringOption(o => o.setName('character').setDescription('Perso concerné').setAutocomplete(true).setRequired(true))
                 .addStringOption(o => o.setName('name').setDescription('Nom de la stat à retirer').setRequired(true).setAutocomplete(true))
-                .addStringOption(o => o.setName('character').setDescription('Perso concerné').setAutocomplete(true))
         )
         .addSubcommand(sub => sub.setName('token-add').setDescription('Gagner jeton').addStringOption(o => o.setName('character').setDescription('Perso').setAutocomplete(true)))
         .addSubcommand(sub => sub.setName('token-remove').setDescription('Dépenser jeton').addStringOption(o => o.setName('character').setDescription('Perso').setAutocomplete(true)))
