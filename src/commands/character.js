@@ -26,11 +26,30 @@ module.exports = async (interaction, serverID) => {
     const SERVER_URL = "https://aubalyss.fr";
 
     // --- 2. LOGIQUE DE SÉLECTION DU PERSONNAGE ---
-    // "personnage" -> "character"
     const charIdParam = interaction.options.getString("character");
-    const activeId = campaign.userActiveChar?.[interaction.user.id];
-    const targetCharId = charIdParam || activeId;
-    const char = campaign.characters[targetCharId];
+    let char = null;
+    let targetCampaign = campaign; // Par défaut, la campagne active
+
+    if (charIdParam) {
+        // 1. On cherche d'abord dans la campagne active (performance)
+        char = campaign.characters?.[charIdParam];
+
+        // 2. Si pas trouvé, on scanne TOUTES les sessions du manager
+        if (!char) {
+            for (const sessionName in manager.sessions) {
+                const found = manager.sessions[sessionName].characters?.[charIdParam];
+                if (found) {
+                    char = found;
+                    targetCampaign = manager.sessions[sessionName]; // On change le contexte pour cette commande
+                    break;
+                }
+            }
+        }
+    } else {
+        // Comportement par défaut : personnage actif de la campagne active
+        const activeId = campaign.userActiveChar?.[interaction.user.id];
+        char = campaign.characters?.[activeId];
+    }
 
     // --- 3. GESTION DES ACCÈS ET PERMISSIONS ---
     
@@ -147,7 +166,6 @@ const rollDice = require("../utils/diceEngine")
 
         // --- LIST ---
         case "list": {
-            // On cherche d'abord l'option manuelle, sinon on prend l'active
             const selectedCampaignName = interaction.options.getString("campaign") || manager.active;
             const targetCampaign = manager.sessions[selectedCampaignName];
 
