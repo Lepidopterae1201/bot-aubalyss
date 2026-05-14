@@ -136,7 +136,12 @@ const commands = [
             .addStringOption(o => o.setName('campaign').setDescription('Campagne cible').setAutocomplete(true))
             .addAttachmentOption(o => o.setName('portrait').setDescription('Portrait (image)'))
         )
-        .addSubcommand(sub => sub.setName('show').setDescription('Afficher fiche').addStringOption(o => o.setName('character').setDescription('Perso').setAutocomplete(true)).addUserOption(o => o.setName('player').setDescription('Joueur')))
+        .addSubcommand(sub => sub.setName('show')
+            .setDescription('Afficher une fiche de personnage')
+            .addStringOption(o => o.setName('character').setDescription('Le personnage à afficher').setAutocomplete(true))
+            .addUserOption(o => o.setName('player').setDescription('Afficher le personnage actif d\'un joueur'))
+            .addBooleanOption(o => o.setName('hidden').setDescription('Afficher la fiche uniquement pour vous ? (Défaut: True)'))
+        )
         .addSubcommand(sub => sub.setName('roll').setDescription('Jet de stat').addStringOption(o => o.setName('stat').setDescription('Statistique').setRequired(true).setAutocomplete(true)).addIntegerOption(o => o.setName('bonus').setDescription('Bonus')).addIntegerOption(o => o.setName('malus').setDescription('Malus')).addIntegerOption(o => o.setName('faces').setDescription('Faces').setMinValue(1)))
         .addSubcommand(sub => sub.setName('set-stat').setDescription('Régler stat').addStringOption(o => o.setName('name').setDescription('Statistique').setRequired(true)).addIntegerOption(o => o.setName('value').setDescription('Valeur').setRequired(true)).addStringOption(o => o.setName('character').setDescription('Perso').setAutocomplete(true)))
         .addSubcommand(sub => 

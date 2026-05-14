@@ -333,19 +333,33 @@ client.on(Events.InteractionCreate, async (interaction) => {
 
             // 2. Autocomplétion globale pour 'character' ou 'id' (Scanne TOUTES les campagnes)
             if (focusedOption.name === 'character' || focusedOption.name === 'id') {
-                let allMyChars = [];
+                let accessibleChars = [];
+                const userId = interaction.user.id;
+                const isAdmin = interaction.member.permissions.has("Administrator");
                 
                 for (const sessionName in sessions) {
-                    const charsInSession = Object.values(sessions[sessionName].characters || {})
-                        .filter(c => c.ownerId === interaction.user.id)
-                        .map(c => ({ 
-                            name: `${c.name} (${sessionName})`, // Affiche la campagne pour différencier
-                            value: c.id 
-                        }));
-                    allMyChars.push(...charsInSession);
+                    const campaignChars = Object.values(sessions[sessionName].characters || {});
+                    
+                    const filtered = campaignChars.filter(c => {
+                        const isOwner = c.ownerId === userId;
+                        const isPublic = c.visibility === "public";
+                        const isEditor = c.permissions?.editors?.includes(userId);
+                        const isVisitor = c.permissions?.visitors?.includes(userId);
+                        
+                        // On affiche si : Propriétaire OR Admin OR Public OR Permission spécifique
+                        return isOwner || isAdmin || isPublic || isEditor || isVisitor;
+                    }).map(c => ({ 
+                        name: `${c.name} (${sessionName})${c.ownerId === userId ? ' 👤' : ''}`, 
+                        value: c.id 
+                    }));
+
+                    accessibleChars.push(...filtered);
                 }
 
-                const filtered = allMyChars.filter(c => c.name.toLowerCase().includes(focusedValue)).slice(0, 25);
+                const filtered = accessibleChars
+                    .filter(c => c.name.toLowerCase().includes(focusedValue))
+                    .slice(0, 25);
+                    
                 return await interaction.respond(filtered);
             }
 

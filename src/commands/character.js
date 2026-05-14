@@ -142,17 +142,23 @@ module.exports = async (interaction, serverID) => {
 
         // --- SHOW ---
         case "show": {
-        const targetUser = interaction.options.getUser("player");
-        let displayChar = char; // 'char' est déjà défini par la recherche globale au début du module
+            const targetUser = interaction.options.getUser("player");
+            const isHidden = interaction.options.getBoolean("hidden") ?? true; // Défaut à true
+            let displayChar = char;
 
-        if (targetUser) {
-            // Si on cherche un autre joueur, on regarde dans la campagne actuellement traitée
-            const otherId = targetCampaign.userActiveChar?.[targetUser.id];
-            displayChar = targetCampaign.characters?.[otherId];
-        }
+            if (targetUser) {
+                const otherId = targetCampaign.userActiveChar?.[targetUser.id];
+                displayChar = targetCampaign.characters?.[otherId];
+            }
 
-        if (!displayChar) return interaction.reply({ content: "❌ Aucun personnage trouvé.", flags: [MessageFlags.Ephemeral] });
-            if (!canViewCharacter(displayChar)) return interaction.reply({ content: "🔒 Cette fiche est privée.", flags: [MessageFlags.Ephemeral] });
+            if (!displayChar) {
+                return interaction.reply({ content: "❌ Aucun personnage trouvé.", flags: [MessageFlags.Ephemeral] });
+            }
+
+            // Vérification du droit de vue (Public ou membre autorisé)
+            if (!canViewCharacter(displayChar)) {
+                return interaction.reply({ content: "🔒 Cette fiche est privée.", flags: [MessageFlags.Ephemeral] });
+            }
 
             const embed = new EmbedBuilder()
                 .setTitle(displayChar.name)
@@ -170,9 +176,16 @@ module.exports = async (interaction, serverID) => {
             if (displayChar.xp) embed.addFields({ name: "✨ Expérience", value: `\`${displayChar.xp}\` XP`, inline: true });
 
             embed.addFields({ name: "📖 Biographie", value: displayChar.bioPublic || "Aucune.", inline: false });
-            if (canEditCharacter(displayChar)) embed.addFields({ name: "🕵️ Notes Privées", value: displayChar.bioPrivate || "Aucune." });
 
-            await interaction.reply({ embeds: [embed], flags: [MessageFlags.Ephemeral] });
+            // On affiche le secret UNIQUEMENT si l'utilisateur est éditeur ou propriétaire
+            if (canEditCharacter(displayChar)) {
+                embed.addFields({ name: "🕵️ Notes Privées (Secret)", value: displayChar.bioPrivate || "Aucun secret enregistré." });
+            }
+
+            await interaction.reply({ 
+                embeds: [embed], 
+                flags: isHidden ? [MessageFlags.Ephemeral] : [] 
+            });
             break;
         }
 
