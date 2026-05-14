@@ -7,7 +7,7 @@ const storage = require("./storage");
 
 // --- INITIALISATION DU SERVEUR D'IMAGES ---
 const app = express();
-const PORT_EXPRESS = 3000;
+const PORT_EXPRESS = 80;
 
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
