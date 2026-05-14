@@ -91,7 +91,7 @@ module.exports = async (interaction) => {
             { 
                 name: "🎲 Jeu & Lore", 
                 value: "• **/char roll** `[stat] [bonus] [malus]` : Effectue un jet basé sur ton système de règles.\n" +
-                    "• **/char show** `[character] [player]` : Affiche la fiche complète (Bio, Vitals, Stats).\n" +
+                    "• **/char show** `[character] [player] [hidden]` : Affiche la fiche complète (Bio, Vitals, Stats).\n" +
                     "• **/char edit-bio** `[character]` : Ouvre un formulaire pour modifier tes récits et notes privées.\n" +
                     "• **/char token-add/remove** : Ajoute ou dépense tes jetons de jeu." 
             },
