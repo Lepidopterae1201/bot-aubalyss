@@ -102,6 +102,11 @@ const commands = [
             .addIntegerOption(o => o.setName('dice').setDescription('Faces du dé')))
         .addSubcommand(sub => sub.setName('switch').setDescription('Activer campagne').addStringOption(o => o.setName('name').setDescription('Nom').setRequired(true).setAutocomplete(true)))
         .addSubcommand(sub => sub.setName('list').setDescription('Lister campagnes'))
+        .addSubcommand(sub => 
+            sub.setName('show')
+                .setDescription('Afficher les détails d\'une campagne')
+                .addStringOption(o => o.setName('name').setDescription('Nom de la campagne (laisse vide pour l\'active)').setAutocomplete(true))
+        )
         .addSubcommand(sub => sub.setName('settings').setDescription('Modifier règles')
             .addStringOption(o => o.setName('name').setDescription('Nom').setAutocomplete(true))
             .addStringOption(o => o.setName('system').setDescription('Système').addChoices({name: 'D20', value: 'd20'}, {name: 'Roll Under', value: 'roll_under'}))

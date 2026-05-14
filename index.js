@@ -297,11 +297,11 @@ client.on(Events.InteractionCreate, async (interaction) => {
         const campaign = sessions[manager?.active];
     
         if (commandName === 'campaign' && (focusedOption.name === 'name')) {
-            const sessions = manager?.sessions || {};
-            const choices = Object.keys(sessions).map(name => ({ name, value: name }));
-            const filtered = choices.filter(c => c.name.toLowerCase().includes(focusedValue)).slice(0, 25);
-            return await interaction.respond(filtered);
-        }
+                const sessions = manager?.sessions || {};
+                const choices = Object.keys(sessions).map(name => ({ name, value: name }));
+                const filtered = choices.filter(c => c.name.toLowerCase().includes(focusedValue)).slice(0, 25);
+                return await interaction.respond(filtered);
+            }
 
         // Autocomplete pour CHARACTER
         if (focusedOption.name === 'campaign') {
@@ -310,7 +310,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
                 return await interaction.respond(filtered);
             }
 
-            if (!campaign) return await interaction.respond([]);
+        if (!campaign) return await interaction.respond([]);
 
         if (commandName === 'char') {
             if (!campaign) return await interaction.respond([]);

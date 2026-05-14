@@ -75,6 +75,34 @@ module.exports = async (interaction, serverID) => {
             break;
         }
 
+        case "show": {
+            if (!campaign) return interaction.reply("❌ Campagne introuvable.");
+
+            const embed = new EmbedBuilder()
+                .setTitle(`🗺️ Campagne : ${campaign.name}`)
+                .setColor(0x3498DB)
+                .setDescription(`**MJ / Propriétaire :** <@${campaign.ownerId}>`)
+                .addFields(
+                    { name: "⚙️ Système", value: `\`${campaign.rules.system || "Standard"}\` (D${campaign.rules.dice || 20})`, inline: true },
+                    { name: "👁️ Visibilité", value: `\`${campaign.visibility}\``, inline: true },
+                    { name: "📚 Journal", value: `\`${campaign.journal?.length || 0}\` entrées`, inline: true }
+                );
+
+            // Gestion de la liste des personnages
+            const characters = Object.values(campaign.characters || {});
+            if (characters.length > 0) {
+                const charList = characters.map(c => 
+                    `• **${c.name}** (<@${c.ownerId}>) ${c.xp ? `— *${c.xp} XP*` : ''}`
+                ).join("\n");
+                embed.addFields({ name: "👤 Personnages & Joueurs", value: charList });
+            } else {
+                embed.addFields({ name: "👤 Personnages", value: "*Aucun personnage enregistré.*" });
+            }
+
+            await interaction.reply({ embeds: [embed] });
+            break;
+        }
+
         // --- SETTINGS ---
         case "settings": {
             if (!campaign) return interaction.reply("❌ Campaign not found.");
