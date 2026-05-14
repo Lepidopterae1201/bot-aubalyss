@@ -292,7 +292,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
             }
         }
 
-        // Autocomplete pour CAMPAIGN (Switch, Settings, Delete)
+        // Autocomplete pour CAMPAIGN
         const sessions = manager?.sessions || {};
         const campaign = sessions[manager?.active];
     
@@ -339,6 +339,19 @@ client.on(Events.InteractionCreate, async (interaction) => {
                 
                 // On peut aussi laisser les macros si tu le souhaites
                 choices.push(...Object.keys(userMacros).map(m => ({ name: `💾 Macro : ${m}`, value: m })));
+                
+                const filtered = choices.filter(c => c.name.toLowerCase().includes(focusedValue)).slice(0, 25);
+                return await interaction.respond(filtered);
+            }
+
+            if (focusedOption.name === 'name' && interaction.options.getSubcommand() === 'remove-vital') {
+                const selectedCharId = interaction.options.getString('character') || campaign.userActiveChar?.[interaction.user.id];
+                const character = campaign.characters?.[selectedCharId];
+                
+                let choices = [];
+                if (character && character.vitals) {
+                    choices = Object.keys(character.vitals).map(v => ({ name: v, value: v }));
+                }
                 
                 const filtered = choices.filter(c => c.name.toLowerCase().includes(focusedValue)).slice(0, 25);
                 return await interaction.respond(filtered);

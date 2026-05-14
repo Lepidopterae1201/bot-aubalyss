@@ -94,8 +94,8 @@ const rollDice = require("../utils/diceEngine")
                 name: charName,
                 avatar: fileName,
                 visibility: "public",
-                stats: { "Force": 10, "Agility": 10, "Intelligence": 10 },
-                vitals: { "HP": "20/20", "Energy": "10/10" },
+                stats: { },
+                vitals: { "HP": "20/20"},
                 tokens: 0,
                 bioPublic: "A new hero rises.",
                 bioPrivate: "No secrets yet.",
@@ -109,6 +109,39 @@ const rollDice = require("../utils/diceEngine")
 
             storage.save(db);
             await interaction.reply(`👤 **${charName}** créé avec succès dans la campagne **${campaignId}** !`);
+            break;
+        }
+
+        // --- SET-VITAL ---
+        case "set-vital": {
+            if (!char) return interaction.reply({ content: "❌ Aucun personnage trouvé.", flags: [MessageFlags.Ephemeral] });
+            if (!canEditCharacter(char)) return interaction.reply({ content: "❌ Accès refusé.", flags: [MessageFlags.Ephemeral] });
+
+            const vName = interaction.options.getString("name");
+            const vVal = interaction.options.getString("value");
+
+            if (!char.vitals) char.vitals = {};
+            char.vitals[vName] = vVal;
+
+            storage.save(db);
+            await interaction.reply({ content: `📊 Ressource **${vName}** réglée sur **${vVal}** pour **${char.name}**.`, flags: [MessageFlags.Ephemeral] });
+            break;
+        }
+
+        // --- REMOVE-VITAL ---
+        case "remove-vital": {
+            if (!char) return interaction.reply({ content: "❌ Aucun personnage trouvé.", flags: [MessageFlags.Ephemeral] });
+            if (!canEditCharacter(char)) return interaction.reply({ content: "❌ Accès refusé.", flags: [MessageFlags.Ephemeral] });
+
+            const vName = interaction.options.getString("name");
+
+            if (char.vitals && char.vitals[vName] !== undefined) {
+                delete char.vitals[vName];
+                storage.save(db);
+                await interaction.reply({ content: `🗑️ Ressource **${vName}** supprimée pour **${char.name}**.`, flags: [MessageFlags.Ephemeral] });
+            } else {
+                await interaction.reply({ content: "⚠️ Ressource introuvable.", flags: [MessageFlags.Ephemeral] });
+            }
             break;
         }
 
