@@ -58,25 +58,37 @@ module.exports = async (interaction, serverID) => {
             if (entries.length === 0) return interaction.reply("📭 Aucun anniversaire enregistré.");
 
             const now = new Date();
+            now.setHours(0, 0, 0, 0); // On stabilise l'heure pour un calcul propre
             const currentYear = now.getFullYear();
 
-            // Calculer la proximité pour chaque utilisateur
             const sortedBirthdays = entries.map(([userId, data]) => {
-            const [d, m] = data.date.split('-').map(Number);
-            let nextBday = new Date(currentYear, m - 1, d);
-            
-            // Si la date est déjà passée cette année, on regarde l'année prochaine
-            if (nextBday < now && nextBday.toLocaleDateString() !== now.toLocaleDateString()) {
-                nextBday.setFullYear(currentYear + 1);
-            }
+                const dateString = typeof data === 'string' ? data : data.date;
+                const birthYear = typeof data === 'object' ? data.year : null;
 
-            const diffDays = Math.ceil((nextBday - now) / (1000 * 60 * 60 * 24));
-                return { userId, date: data.date, year: data.year, diffDays };
-            }).sort((a, b) => a.diffDays - b.diffDays);
+                if (!dateString) return null;
 
-            // Pagination (10 par page)
+                const [d, m] = dateString.split('-').map(Number);
+                let nextYear = currentYear;
+                let nextBday = new Date(nextYear, m - 1, d);
+                
+                // Si la date est passée, on vise l'année prochaine
+                if (nextBday < now) {
+                    nextYear++;
+                    nextBday.setFullYear(nextYear);
+                }
+
+                const diffDays = Math.ceil((nextBday - now) / (1000 * 60 * 60 * 24));
+                
+                // On calcule l'âge qu'aura la personne à cette date précise
+                const targetAge = birthYear ? nextYear - birthYear : null;
+
+                return { userId, date: dateString, targetAge, diffDays };
+            })
+            .filter(item => item !== null)
+            .sort((a, b) => a.diffDays - b.diffDays);
+
             const itemsPerPage = 10;
-                const pages = Math.ceil(sortedBirthdays.length / itemsPerPage);
+            const pages = Math.ceil(sortedBirthdays.length / itemsPerPage);
             let currentPage = 0;
 
             const generateEmbed = (page) => {
@@ -90,9 +102,12 @@ module.exports = async (interaction, serverID) => {
 
                 const description = currentItems.map(item => {
                     const [j, m] = item.date.split('-');
-                    const ageInfo = item.year ? ` (${currentYear - item.year} ans)` : "";
                     const daysInfo = item.diffDays === 0 ? "**Aujourd'hui !**" : `dans ${item.diffDays}j`;
-                    return `• <@${item.userId}> - **${j}/${m}** ${ageInfo} — *${daysInfo}*`;
+                    
+                    // Formatage : @User - 12/01 — 26 ans dans 243j
+                    const ageInfo = item.targetAge ? `**${item.targetAge} ans** ` : "";
+                    
+                    return `• <@${item.userId}> - **${j}/${m}** — ${ageInfo}${daysInfo}`;
                 }).join("\n");
 
                 embed.setDescription(description);
