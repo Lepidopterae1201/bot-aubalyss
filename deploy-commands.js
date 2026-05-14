@@ -218,7 +218,29 @@ const commands = [
             .addStringOption(o => o.setName('nom').setDescription('Nom du dé').setRequired(true).setAutocomplete(true))
             .addStringOption(o => o.setName('face_id').setDescription('La face à modifier').setRequired(true).setAutocomplete(true))
             .addStringOption(o => o.setName('nouveau_nom').setDescription('Nouveau nom du symbole'))
-            .addIntegerOption(o => o.setName('poids').setDescription('Nouvelle quantité de faces pour ce dessin')))
+            .addIntegerOption(o => o.setName('poids').setDescription('Nouvelle quantité de faces pour ce dessin'))),
+        
+        // --- CATEGORIE : BIRTHDAY ---
+        new SlashCommandBuilder()
+            .setName('birthday')
+            .setDescription('Gère les anniversaires du serveur')
+            .addSubcommand(sub => sub.setName('set').setDescription('Enregistre ton anniversaire')
+                .addIntegerOption(o => o.setName('jour').setDescription('Jour (1-31)').setRequired(true).setMinValue(1).setMaxValue(31))
+                .addIntegerOption(o => o.setName('mois').setDescription('Mois (1-12)').setRequired(true).setMinValue(1).setMaxValue(12))
+                .addIntegerOption(o => o.setName('annee').setDescription('Optionnel : Ton année de naissance (ex: 1995)').setRequired(false).setMinValue(1900).setMaxValue(new Date().getFullYear())))
+            .addSubcommand(sub => sub.setName('setup-channel').setDescription('Admin : Salon des annonces')
+                .addChannelOption(o => o.setName('salon').setDescription('Le salon où Aubalyss chantera').setRequired(true)))
+            .addSubcommand(sub => sub.setName('setup-role').setDescription('Admin : Rôle temporaire à donner')
+                .addRoleOption(o => o.setName('role').setDescription('Le rôle à offrir pour la journée').setRequired(true)))
+            .addSubcommand(sub => sub.setName('edit').setDescription('Modifier ton anniversaire')
+                .addIntegerOption(o => o.setName('jour').setDescription('Jour (1-31)').setRequired(true))
+                .addIntegerOption(o => o.setName('mois').setDescription('Mois (1-12)').setRequired(true))
+                .addIntegerOption(o => o.setName('annee').setDescription('Année (optionnel)')))
+            .addSubcommand(sub => sub.setName('remove').setDescription('Supprimer ton anniversaire de la base'))
+            .addSubcommand(sub => sub.setName('setup-time').setDescription('Admin : Choisir l\'heure de l\'annonce')
+                .addIntegerOption(o => o.setName('heure').setDescription('Heure (0-23)').setRequired(true).setMinValue(0).setMaxValue(23))
+                .addIntegerOption(o => o.setName('minute').setDescription('Minute (0-59)').setRequired(true).setMinValue(0).setMaxValue(59)))
+            .addSubcommand(sub => sub.setName('list').setDescription('Afficher la liste des prochains anniversaires'))
 
 ].map(command => command.toJSON()); // Convertit les commandes au format JSON requis par l'API Discord
 

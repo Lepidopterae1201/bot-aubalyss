@@ -103,7 +103,27 @@ module.exports = async (interaction) => {
             { name: "✍️ Gestion", value: "• **/quote add / edit / delete** : Gère les citations." }
         );
 
-    // --- 8. ADMINISTRATION ---
+    // --- 8. BIRTHDAYS ---
+    const bdayDetailed = new EmbedBuilder()
+    .setColor(0xFF69B4)
+    .setTitle("🎂 Module Anniversaires")
+    .setDescription("Ne ratez plus jamais l'occasion de fêter vos héros !")
+    .addFields(
+        { 
+            name: "🎁 Pour les membres", 
+            value: "• **/birthday set/edit** : Enregistre ou modifie ta date (JJ MM AAAA).\n" +
+                   "• **/birthday list** : Affiche les prochains anniversaires à fêter.\n" +
+                   "• **/birthday remove** : Retire tes données de la mémoire du bot." 
+        },
+        { 
+            name: "🛠️ Pour les admins", 
+            value: "• **/birthday setup-channel** : Définit le salon des annonces.\n" +
+                   "• **/birthday setup-time** : Règle l'heure de l'annonce (ex: `10:00`).\n" +
+                   "• **/birthday setup-role** : Définit le rôle temporaire offert pour la journée." 
+        }
+    );
+
+    // --- 9. ADMINISTRATION ---
     const adminDetailed = new EmbedBuilder()
         .setColor(0x95A5A6)
         .setTitle("🛠️ Administration")
@@ -113,12 +133,13 @@ module.exports = async (interaction) => {
 
     const helpEmbeds = {
         dice: diceDetailed,
-        'custom-dice': customDiceDetailed, // Nouvelle catégorie
+        'custom-dice': customDiceDetailed,
         campaign: campaignDetailed,
         char: charDetailed,
         init: initDetailed,
         wiki: wikiDetailed,
         quote: quoteDetailed,
+        birthday: bdayDetailed,
         admin: adminDetailed
     };
 
@@ -136,12 +157,13 @@ module.exports = async (interaction) => {
         .setDescription("Utilise `/help [categorie]` pour obtenir les détails d'un module.")
         .addFields(
             { name: "🎲 Dés", value: "Rolls & Macros", inline: true },
-            { name: "🎨 Dés Custom", value: "Dés narratifs", inline: true }, // Ajouté ici
+            { name: "🎨 Dés Custom", value: "Dés narratifs", inline: true },
             { name: "🗺️ Campagnes", value: "Univers & Règles", inline: true },
             { name: "👤 Persos", value: "Fiches & Stats", inline: true },
             { name: "⚔️ Initiative", value: "Combat", inline: true },
             { name: "📜 Codex", value: "Wiki Lore", inline: true },
             { name: "📖 Livre d'Or", value: "Citations", inline: true },
+            { name: "🎂 Anniv'", value: "Birthday", inline: true },
             { name: "🛠️ Admin", value: "Configuration", inline: true }
         )
         .setFooter({ text: "Aubalyss Bot • Système de JdR privé" });

@@ -36,7 +36,7 @@ client.once(Events.ClientReady, (readyClient) => {
     console.info(`✅ Aubalyss est en ligne ! Connecté en tant que : ${readyClient.user.tag}`);
 });
 
-// 1. GESTION DES RÉACTIONS (Livre d'or automatique)
+// GESTION DES RÉACTIONS (Livre d'or automatique)
 client.on(Events.MessageReactionAdd, async (reaction, user) => {
     if (user.bot) return;
 
@@ -106,7 +106,50 @@ client.on(Events.MessageReactionAdd, async (reaction, user) => {
     }
 });
 
-// 2. GESTION DES INTERACTIONS (Commandes, Autocomplete, Formulaires)
+// ANNONCEs DES ANNIVERSAIRES
+const checkBirthdays = async (client) => {
+    const db = storage.load();
+    const now = new Date();
+    // Format "JJ-MM" pour la date et "HH:mm" pour l'heure actuelle
+    const today = now.toLocaleDateString("fr-FR", { day: '2-digit', month: '2-digit' }).replace('/', '-');
+    const currentTime = now.toLocaleTimeString("fr-FR", { hour: '2-digit', minute: '2-digit' }).replace(':', ':');
+
+    for (const [guildId, guildData] of Object.entries(db.guilds)) {
+        const bdayData = guildData.birthdays;
+        if (!bdayData || !bdayData.settings.channelId) continue;
+
+        // On vérifie si l'heure de ce serveur correspond (par défaut 09:00 si non défini)
+        const scheduledTime = bdayData.settings.time || "09:00";
+        if (currentTime !== scheduledTime) continue;
+
+        const guild = client.guilds.cache.get(guildId);
+        if (!guild) continue;
+
+        const channel = guild.channels.cache.get(bdayData.settings.channelId);
+        const role = bdayData.settings.roleId ? guild.roles.cache.get(bdayData.settings.roleId) : null;
+
+        for (const [userId, data] of Object.entries(bdayData.users)) {
+            const userDate = typeof data === 'string' ? data : data.date;
+            const birthYear = typeof data === 'object' ? data.year : null;
+
+            if (userDate === today) {
+                const member = await guild.members.fetch(userId).catch(() => null);
+                if (!member) continue;
+
+                let ageMsg = birthYear ? ` Tu fètes tes **${now.getFullYear() - birthYear} ans** !` : "";
+                if (channel) await channel.send(`🎉 Joyeux anniversaire <@${userId}> !${ageMsg} 🎂`);
+                if (role) await member.roles.add(role).catch(() => {});
+            }
+        }
+    }
+};
+
+// On change le setInterval pour vérifier toutes les minutes (60 000 ms)
+client.once(Events.ClientReady, (readyClient) => {
+    setInterval(() => checkBirthdays(readyClient), 60000); 
+});
+
+// GESTION DES INTERACTIONS (Commandes, Autocomplete, Formulaires)
 client.on(Events.InteractionCreate, async (interaction) => {
     
     // --- COMMANDES SLASH ---
@@ -186,15 +229,16 @@ client.on(Events.InteractionCreate, async (interaction) => {
         // Autocomplete pour HELP
         if (commandName === 'help') {
             const categories = [
-            { name: '🎲 Dés & Macros', value: 'dice' },
-            { name: '🎨 Dés Personnalisés', value: 'custom-dice' }, // Ajoutez cette ligne
-            { name: '🗺️ Campagnes (Univers)', value: 'campaign' },
-            { name: '👤 Personnages (Fiches)', value: 'char' },
-            { name: '⚔️ Initiative (Combat)', value: 'init' },
-            { name: '📜 Codex (Wiki)', value: 'wiki' },
-            { name: '📖 Livre d\'Or (Citations)', value: 'quote' },
-            { name: '🛠️ Administration', value: 'admin' }
-        ];
+                { name: '🎲 Dés & Macros', value: 'dice' },
+                { name: '🎨 Dés Personnalisés', value: 'custom-dice' },
+                { name: '🗺️ Campagnes (Univers)', value: 'campaign' },
+                { name: '👤 Personnages (Fiches)', value: 'char' },
+                { name: '⚔️ Initiative (Combat)', value: 'init' },
+                { name: '📜 Codex (Wiki)', value: 'wiki' },
+                { name: '📖 Livre d\'Or (Citations)', value: 'quote' },
+                { name: '🎂 Anniversaires', value: 'birthday' },
+                { name: '🛠️ Administration', value: 'admin' }
+            ];
             const filtered = categories.filter(c => c.name.toLowerCase().includes(focusedValue));
             return await interaction.respond(filtered);
         }
