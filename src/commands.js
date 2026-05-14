@@ -3,6 +3,12 @@ const macroCmd = require("./commands/macro");
 const initCmd = require("./commands/initiative");
 const wikiCmd = require("./commands/wiki");
 const helpCmd = require("./commands/help");
+const quoteCmd = require("./commands/quote");
+// Nouveaux imports basés sur ton dossier (image_b101f8.png)
+const campaignCmd = require("./commands/campaign");
+const charCmd = require("./commands/character");
+const customDiceCmd = require("./commands/customDice");
+const birthdayCmd = require("./commands/birthday");
 
 /**
  * Gestionnaire principal des commandes Slash
@@ -28,28 +34,40 @@ module.exports = async function handleCommand(interaction, client) {
                 await macroCmd(interaction);
                 break;
 
+            // --- COMMANDES REQUÉRANT UN SERVEUR ---
             case "init":
-                if (!serverID) {
-                    return interaction.reply({ 
-                        content: "L'initiative n'est disponible que sur un serveur. 🦦", 
-                        ephemeral: true 
-                    });
-                }
+                if (!serverID) return interaction.reply({ content: "L'initiative n'est disponible que sur un serveur. 🦦", ephemeral: true });
                 await initCmd(interaction, serverID);
                 break;
 
             case "wiki":
-                if (!serverID) {
-                    return interaction.reply({ 
-                        content: "Le Codex n'est accessible que sur un serveur. 🛡️", 
-                        ephemeral: true 
-                    });
-                }
+                if (!serverID) return interaction.reply({ content: "Le Codex n'est accessible que sur un serveur. 🛡️", ephemeral: true });
                 await wikiCmd(interaction, serverID, client);
                 break;
 
             case "quote":
-                await require("./commands/quote")(interaction, serverID);
+                if (!serverID) return interaction.reply({ content: "Le Livre d'Or n'est disponible que sur un serveur. 📖", ephemeral: true });
+                await quoteCmd(interaction, serverID);
+                break;
+
+            case "campaign":
+                if (!serverID) return interaction.reply({ content: "La gestion de campagne requiert un serveur. 🗺️", ephemeral: true });
+                await campaignCmd(interaction, serverID);
+                break;
+
+            case "char":
+                if (!serverID) return interaction.reply({ content: "Les fiches de personnages sont liées à un serveur. 👤", ephemeral: true });
+                await charCmd(interaction, serverID);
+                break;
+
+            case "custom-dice":
+                if (!serverID) return interaction.reply({ content: "Les dés personnalisés sont liés à un serveur. 🎨", ephemeral: true });
+                await customDiceCmd(interaction, serverID);
+                break;
+
+            case "birthday":
+                if (!serverID) return interaction.reply({ content: "Le module anniversaire requiert un serveur. 🎂", ephemeral: true });
+                await birthdayCmd(interaction, serverID);
                 break;
 
             default:
@@ -62,7 +80,6 @@ module.exports = async function handleCommand(interaction, client) {
     } catch (error) {
         console.error(`❌ Erreur lors de l'exécution de /${commandName} :`, error);
 
-        // On vérifie si on a déjà répondu pour éviter une erreur "Interaction already replied"
         const errorMessage = "Une erreur interne est survenue lors de l'exécution de cette commande. 💢";
         
         if (interaction.replied || interaction.deferred) {
