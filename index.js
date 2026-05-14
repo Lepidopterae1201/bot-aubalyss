@@ -163,6 +163,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
 
     // --- FORMULAIRES (MODALS) ---
     if (interaction.isModalSubmit()) {
+        console.log("MODAL REÇU ID :", interaction.customId);
         // GESTION DES CITATIONS
         if (interaction.customId.startsWith('quote_edit_')) {
             const quoteId = interaction.customId.split('_')[2];
@@ -186,26 +187,38 @@ client.on(Events.InteractionCreate, async (interaction) => {
 
         // --- GESTION DES FICHES DE PERSO ---
         if (interaction.customId.startsWith('char_bio_')) {
-            const charId = interaction.customId.split('_').slice(2).join('_');
-            const db = storage.load();
-            const serverID = interaction.guildId;
+            // 1. On diffère la réponse pour éviter l'erreur Discord (image_a2f290.png)
+            await interaction.deferReply({ ephemeral: true }); 
             
-            // Vérification de l'existence de la session active
-            const activeSession = db.guilds[serverID]?.campaignManager?.active;
-            const campaign = db.guilds[serverID]?.campaignManager?.sessions[activeSession];
-            const char = campaign?.characters[charId];
+            try {
+                const db = storage.load();
+                const charId = interaction.customId.split('_').slice(2).join('_');
+                const serverID = interaction.guildId;
+                
+                const activeSession = db.guilds[serverID]?.campaignManager?.active;
+                const campaign = db.guilds[serverID]?.campaignManager?.sessions[activeSession];
+                const char = campaign?.characters[charId];
 
-            console.log("ID recherché :", charId)
+                console.log("ID recherché :", charId);
 
-            if (char) {
-                char.bioPublic = interaction.fields.getTextInputValue('public');
-                char.bioPrivate = interaction.fields.getTextInputValue('private');
+                if (char) {
+                    char.bioPublic = interaction.fields.getTextInputValue('public');
+                    char.bioPrivate = interaction.fields.getTextInputValue('private');
 
-                storage.save(db);
-                await interaction.reply({ content: `📜 Biographie de **${char.name}** mise à jour !`, ephemeral: true });
-            } else {
-                // Obligatoire pour éviter le message d'erreur sur l'image_a2f290.png
-                await interaction.reply({ content: "❌ Erreur : Personnage introuvable dans la session active.", ephemeral: true });
+                    storage.save(db);
+                    
+                    // 2. IMPORTANT : On utilise editReply ici car on a fait un deferReply avant
+                    await interaction.editReply({ 
+                        content: `📜 Biographie de **${char.name}** mise à jour !` 
+                    });
+                } else {
+                    await interaction.editReply({ 
+                        content: `❌ Erreur : Personnage "${charId}" introuvable dans la session active.` 
+                    });
+                }
+            } catch (err) {
+                console.error("CRASH DANS LE MODAL :", err);
+                await interaction.editReply({ content: "❌ Crash interne (voir logs)." });
             }
         }
     }
