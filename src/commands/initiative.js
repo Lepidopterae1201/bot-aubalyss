@@ -1,213 +1,203 @@
-const storage = require("../../storage");
-const { sortAndTrack } = require("../utils/helpers");
-const { MessageFlags } = require("discord.js");
+const { EmbedBuilder, MessageFlags } = require("discord.js");
 
-/**
- * MODULE INITIATIVE
- * Gère les combats multi-sessions.
- */
-module.exports = async (interaction, serverID) => {
-    const subcommand = interaction.options.getSubcommand();
-    const db = storage.load();
+module.exports = async (interaction) => {
+    // Harmonisation : 'categorie' est devenu 'category'
+    const category = interaction.options.getString('category');
+    const isPublic = interaction.options.getBoolean('public') || false;
+    const responseFlags = isPublic ? [] : [MessageFlags.Ephemeral];
 
-    // Initialisation structurelle
-    if (!db.guilds[serverID]) db.guilds[serverID] = {};
-    if (!db.guilds[serverID].initiatives) {
-        db.guilds[serverID].initiatives = { 
-            active: "Par défaut", 
-            sessions: { "Par défaut": { list: [], currentTurn: 0, sortDescending: true } } 
-        };
-    }
+    // --- 1. DÉS CLASSIQUES & MACROS ---
+    const diceDetailed = new EmbedBuilder()
+        .setColor(0x5865F2)
+        .setTitle("🎲 Système de Dés & Macros")
+        .setDescription("Aubalyss utilise un moteur mathématique complet (`mathjs`).")
+        .addFields(
+            { name: "🎲 Lancers de base", value: "• **/roll** `[formula]` : (ex: `1d20+5`, `(1d8+2)*2`).\n• **/r** : Raccourci pour un jet rapide.\n• `1d10!` : **Dés explosifs**." },
+            { name: "💾 Macros", value: "• **/macro add** `[name] [formula]` : Crée un raccourci.\n• **/macro list** : Affiche tes macros.\n• **/macro del** `[name]` : Supprime une macro." }
+        );
 
-    const initConfig = db.guilds[serverID].initiatives;
-    const activeSessionName = initConfig.active;
-    let currentSession = initConfig.sessions[activeSessionName];
-
-    // Sécurité de session active
-    if (!currentSession) {
-        initConfig.active = Object.keys(initConfig.sessions)[0];
-        currentSession = initConfig.sessions[initConfig.active];
-    }
-
-    switch (subcommand) {
-        // --- GESTION DES SESSIONS ---
-
-        case "create": {
-            // "nom" -> "name"
-            const name = interaction.options.getString('name');
-            if (initConfig.sessions[name]) {
-                return interaction.reply({ 
-                    content: "❌ Ce nom de combat existe déjà.", 
-                    flags: [MessageFlags.Ephemeral] 
-                });
+    // --- 2. DÉS PERSONNALISÉS (IMAGES) ---
+    const customDiceDetailed = new EmbedBuilder()
+        .setColor(0xF1C40F)
+        .setTitle("🎨 Dés Personnalisés (Narratifs)")
+        .setDescription("Créez vos propres dés avec des images pour vos systèmes narratifs.")
+        .addFields(
+            { 
+                name: "🚩 Structure & Inventaire", 
+                value: "• **/custom-dice create** `[die_name] [total_faces]` : Initialise un dé.\n" +
+                    "• **/custom-dice list** : Affiche ton inventaire de dés.\n" +
+                    "• **/custom-dice edit-dice** `[die_name] [total]` : Modifie la capacité max." 
+            },
+            { 
+                name: "🎨 Configuration des Faces", 
+                value: "• **/custom-dice add-face** `[die_name] [image] [weight]` : Ajoute un symbole.\n" +
+                    "• **/custom-dice edit-face** : Modifie le nom ou le poids (`weight`) d'une face.\n" +
+                    "• **/custom-dice delete-face** : Retire une face spécifique via son ID." 
+            },
+            { 
+                name: "🎲 Lancement & Nettoyage", 
+                value: "• **/custom-dice roll** `[die_name] [quantity]` : Lance un ou plusieurs dés.\n" +
+                    "• **/custom-dice delete-dice** : Supprime définitivement un dé." 
             }
+        );
 
-            initConfig.sessions[name] = { list: [], currentTurn: 0, sortDescending: true };
-            initConfig.active = name; 
-            storage.save(db);
-            await interaction.reply(`⚔️ Nouvelle session **"${name}"** créée et activée !`);
-            break;
+    // --- 3. CAMPAIGN ---
+    const campaignDetailed = new EmbedBuilder()
+        .setColor(0x9B59B6)
+        .setTitle("🗺️ Gestion des Campagnes")
+        .setDescription("Gère plusieurs univers de jeu et assure le suivi de tes sessions.")
+        .addFields(
+            { name: "🚩 Administration", value: "• **/campaign create** `[name] [system]` : Crée une campagne.\n• **/campaign settings** : Change le système ou la visibilité.\n• **/campaign switch** `[name]` : Change l'univers actif." },
+            { name: "📖 Journal & Progression", value: "• **/campaign journal-add** `[entry]` : Note un récit d'aventure.\n• **/campaign xp-grant** `[amount] [player]` : Distribue de l'expérience." }
+        );
+
+    // --- 4. CHARACTER ---
+    const charDetailed = new EmbedBuilder()
+        .setColor(0x2ECC71)
+        .setTitle("👤 Fiches de Personnages")
+        .setDescription("Tes personnages sont liés à la campagne active.")
+        .addFields(
+            { name: "📝 Gestion de fiche", value: "• **/char create** `[name] [portrait]` : Crée ta fiche.\n• **/char show** `[character]` : Affiche stats et bio.\n• **/char switch** `[id]` : Change ton personnage actif." },
+            { name: "🎲 Jeu & Stats", value: "• **/char roll** `[stat]` : Jet de dé basé sur tes statistiques.\n• **/char set-stat** `[name] [value]` : Modifie une valeur de ta fiche.\n• **/char token-add** : Gère tes jetons de ressource." },
+            { name: "⚙️ Configuration", value: "• **/char settings-override** : Personnalise les règles pour ce perso.\n• **/char visibility-edit** : Change la confidentialité (Public/Privé)." }
+        );
+
+    // --- 5. INITIATIVE ---
+    const initDetailed = new EmbedBuilder()
+    .setColor(0xE74C3C)
+    .setTitle("⚔️ Gestion de l'Initiative")
+    .setDescription("Aubalyss gère plusieurs combats en parallèle (multi-sessions).")
+    .addFields(
+        {
+            name: "📂 Sessions", 
+            value: "• **/init create** `[name]` : Nouveau combat.\n" +
+                   "• **/init switch** `[name]` : Change de combat actif.\n" +
+                   "• **/init delete-session** `[name]` : Supprime un combat." 
+        },
+        { 
+            name: "🚩 Combat", 
+            value: "• **/init add** `[score] [name]` : Ajoute un combattant.\n" +
+                   "• **/init edit** `[target]` : Modifie un participant.\n" +
+                   "• **/init sort** `[order]` : Change l'ordre de tri (Asc/Desc)." 
+        },
+        { 
+            name: "🔄 Tour par tour", 
+            value: "• **/init show** : Affiche la timeline.\n" +
+                   "• **/init next** : Passe au tour suivant." 
         }
+    );
 
-        case "switch": {
-            // "nom" -> "name"
-            const name = interaction.options.getString('name');
-            if (!initConfig.sessions[name]) {
-                return interaction.reply({ 
-                    content: "❌ Session introuvable.", 
-                    flags: [MessageFlags.Ephemeral] 
-                });
+    // --- 6. CODEX (WIKI) ---
+    const wikiDetailed = new EmbedBuilder()
+        .setColor(0x3498DB)
+        .setTitle("📜 Le Codex (Wiki)")
+        .setDescription("Le savoir partagé de ton univers.")
+        .addFields(
+            { 
+                name: "🔍 Consultation", 
+                value: "• **/wiki search** `[id]` : Consulte une fiche précise.\n" +
+                    "• **/wiki list** : Affiche l'index du savoir." 
+            },
+            { 
+                name: "✍️ Rédaction", 
+                value: "• **/wiki add** `[title] [fields]` : Crée une entrée.\n" +
+                    "• **/wiki upload** `[id] [file]` : Ajoute un média (image/son).\n" +
+                    "• **/wiki remove-file** `[id] [disk_name]` : Supprime un média." 
+            },
+            { 
+                name: "🛠️ Admin", 
+                value: "• **/wiki setchannel** `[channel]` : Salon des nouveautés.\n" +
+                    "• **/wiki admin-add** `[user]` : Délègue les droits d'édition." 
             }
+        );
 
-            initConfig.active = name;
-            storage.save(db);
-            await interaction.reply(`🔄 Combat actif : **${name}**.`);
-            break;
+    // --- 7. LIVRE D'OR (QUOTES) ---
+    const quoteDetailed = new EmbedBuilder()
+    .setColor(0xF1C40F)
+    .setTitle("📖 Livre d'Or")
+    .addFields(
+        { 
+            name: "🎲 Consultation", 
+            value: "• **/quote random** : Une pépite au hasard.\n" +
+                   "• **/quote list** : Liste toutes les citations.\n" +
+                   "• **/quote getbyid** `[id]` : Recherche par ID unique." 
+        },
+        { 
+            name: "✍️ Gestion", 
+            value: "• **/quote add** `[user] [text]` : Ajoute une citation.\n" +
+                   "• **/quote edit** `[id]` : Modifie une citation existante.\n" +
+                   "• **/quote reaction** `[emoji]` : Change l'emoji de sauvegarde." 
         }
+    );
 
-        case "delete-session": {
-            // "nom" -> "name"
-            const name = interaction.options.getString('name');
-            if (!initConfig.sessions[name]) {
-                return interaction.reply({ 
-                    content: "❌ Introuvable.", 
-                    flags: [MessageFlags.Ephemeral] 
-                });
+    // --- 8. BIRTHDAYS ---
+    const bdayDetailed = new EmbedBuilder()
+    .setColor(0xFF69B4)
+    .setTitle("🎂 Module Anniversaires")
+    .addFields(
+        { 
+            name: "🎁 Utilisateurs", 
+            value: "• **/birthday set** `[day] [month] [year]` : Enregistre ta date.\n" +
+                   "• **/birthday remove** : Retire ton anniversaire." 
+        },
+        { 
+            name: "📅 Admin", 
+            value: "• **/birthday list** `[public]` : Affiche le calendrier.\n" +
+                   "• **/birthday setup-time** `[hour] [minute]` : Heure des vœux.\n" +
+                   "• **/birthday setup-channel** `[channel]` : Salon des vœux." 
+        }
+    );
+
+    // --- 9. ADMINISTRATION ---
+    const adminDetailed = new EmbedBuilder()
+        .setColor(0x95A5A6)
+        .setTitle("🛠️ Administration & Configuration")
+        .setDescription("Réglages globaux pour les administrateurs du serveur.")
+        .addFields(
+            { 
+                name: "📢 Notifications", 
+                value: "• **/wiki setchannel** | **/quote channel** | **/birthday setup-channel**" 
+            },
+            { 
+                name: "⚙️ Système", 
+                value: "• **/birthday setup-time** : Heure de l'annonce.\n" +
+                    "• **/wiki admin-add** : Modérateurs du Codex.\n" +
+                    "• **/campaign settings** : Règles globales de l'univers." 
             }
-            
-            if (Object.keys(initConfig.sessions).length <= 1) {
-                return interaction.reply({ 
-                    content: "🚫 Impossible de supprimer la dernière session restante.", 
-                    flags: [MessageFlags.Ephemeral] 
-                });
-            }
+        );
 
-            delete initConfig.sessions[name];
-            if (initConfig.active === name) {
-                initConfig.active = Object.keys(initConfig.sessions)[0];
-            }
+    const helpEmbeds = {
+        dice: diceDetailed,
+        'custom-dice': customDiceDetailed,
+        campaign: campaignDetailed,
+        char: charDetailed,
+        init: initDetailed,
+        wiki: wikiDetailed,
+        quote: quoteDetailed,
+        birthday: bdayDetailed,
+        admin: adminDetailed
+    };
 
-            storage.save(db);
-            await interaction.reply(`🗑️ Session **"${name}"** supprimée. Combat actif : **${initConfig.active}**.`);
-            break;
-        }
+    // --- AFFICHAGE FINAL ---
+    const finalEmbed = (category && helpEmbeds[category]) ? helpEmbeds[category] : new EmbedBuilder()
+        .setColor(0x5865F2)
+        .setAuthor({ name: "Aubalyss - Aide Globale", iconURL: interaction.client.user.displayAvatarURL() })
+        .setDescription("Utilise `/help [category]` pour obtenir les détails d'un module.")
+        .addFields(
+            { name: "🎲 Dés", value: "Rolls & Macros", inline: true },
+            { name: "🎨 Dés Custom", value: "Dés narratifs", inline: true },
+            { name: "🗺️ Campagnes", value: "Univers & Règles", inline: true },
+            { name: "👤 Persos", value: "Fiches & Stats", inline: true },
+            { name: "⚔️ Initiative", value: "Combat", inline: true },
+            { name: "📜 Codex", value: "Wiki Lore", inline: true },
+            { name: "📖 Livre d'Or", value: "Citations", inline: true },
+            { name: "🎂 Anniv'", value: "Birthday", inline: true },
+            { name: "🛠️ Admin", value: "Configuration", inline: true }
+        )
+        .setFooter({ text: "Aubalyss Bot • Système de JdR privé" });
 
-        // --- COMMANDES DE COMBAT ---
-
-        case "add": {
-            // "nom" -> "name"
-            const score = interaction.options.getInteger('score');
-            const name = interaction.options.getString('name') || interaction.user.username;
-
-            currentSession.list.push({ score, name });
-            sortAndTrack(currentSession);
-            storage.save(db);
-            await interaction.reply(`[**${activeSessionName}**] ⚔️ **${name}** ajouté avec **${score}**.`);
-            break;
-        }
-
-        case "next": {
-            if (currentSession.list.length === 0) {
-                return interaction.reply({ 
-                    content: "La liste est vide ! 🦦", 
-                    flags: [MessageFlags.Ephemeral] 
-                });
-            }
-            
-            currentSession.currentTurn = (currentSession.currentTurn + 1) % currentSession.list.length;
-            storage.save(db);
-            
-            const activePlayer = currentSession.list[currentSession.currentTurn];
-            await interaction.reply(`📣 [**${activeSessionName}**] C'est au tour de : **${activePlayer.name}** !`);
-            break;
-        }
-
-        case "show": {
-            if (currentSession.list.length === 0) {
-                return interaction.reply({ 
-                    content: `🛡️ L'initiative **"${activeSessionName}"** est vide.`, 
-                    flags: [MessageFlags.Ephemeral] 
-                });
-            }
-            const list = currentSession.list.map((p, i) => 
-                `${i === currentSession.currentTurn ? "➡️" : "🔹"} **${p.score}** : ${p.name}`
-            ).join("\n");
-
-            await interaction.reply(`🛡️ **Ordre : ${activeSessionName} (${currentSession.sortDescending ? "Désc." : "Asc."})**\n${list}`);
-            break;
-        }
-
-        case "sort": {
-            // "ordre" -> "order"
-            const order = interaction.options.getString('order');
-            currentSession.sortDescending = (order === 'desc');
-            
-            sortAndTrack(currentSession);
-            storage.save(db);
-            
-            await interaction.reply(`⚖️ Tri passé en mode **${currentSession.sortDescending ? "Décroissant" : "Croissant"}** pour **${activeSessionName}**.`);
-            break;
-        }
-
-        case "edit": {
-            // "cible" -> "target" | "nouveau-nom" -> "new_name"
-            const targetName = interaction.options.getString('target');
-            const newScore = interaction.options.getInteger('score');
-            const newName = interaction.options.getString('new_name');
-
-            const combatant = currentSession.list.find(c => c.name.toLowerCase() === targetName.toLowerCase());
-
-            if (!combatant) {
-                return interaction.reply({ 
-                    content: `❌ Le combattant **"${targetName}"** n'existe pas dans **"${activeSessionName}"**.`, 
-                    flags: [MessageFlags.Ephemeral] 
-                });
-            }
-
-            if (newScore !== null) combatant.score = newScore;
-            if (newName) combatant.name = newName;
-
-            sortAndTrack(currentSession);
-            storage.save(db);
-
-            await interaction.reply(`✅ **${targetName}** mis à jour dans **"${activeSessionName}"**.`);
-            break;
-        }
-
-        case "remove": {
-            // "cible" -> "target"
-            const targetName = interaction.options.getString('target');
-            const index = currentSession.list.findIndex(c => c.name.toLowerCase() === targetName.toLowerCase());
-
-            if (index === -1) {
-                return interaction.reply({ 
-                    content: `❌ **${targetName}** est introuvable.`, 
-                    flags: [MessageFlags.Ephemeral] 
-                });
-            }
-
-            currentSession.list.splice(index, 1);
-
-            if (currentSession.list.length === 0) {
-                currentSession.currentTurn = 0;
-            } else {
-                if (index <= currentSession.currentTurn && currentSession.currentTurn > 0) {
-                    currentSession.currentTurn--;
-                }
-                currentSession.currentTurn = currentSession.currentTurn % currentSession.list.length;
-            }
-
-            storage.save(db);
-            await interaction.reply(`💀 **${targetName}** retiré de **"${activeSessionName}"**.`);
-            break;
-        }
-
-        case "clear": {
-            currentSession.list = []; 
-            currentSession.currentTurn = 0;
-            storage.save(db);
-            await interaction.reply(`🧹 L'initiative **"${activeSessionName}"** a été vidée.`);
-            break;
-        }
-    }
+    await interaction.reply({ 
+        embeds: [finalEmbed], 
+        flags: responseFlags 
+    });
 };
