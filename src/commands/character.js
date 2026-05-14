@@ -315,7 +315,7 @@ module.exports = async (interaction, serverID) => {
             if (role === "editor") char.permissions.editors.push(user.id);
             else char.permissions.visitors.push(user.id);
             storage.save(db);
-            await interaction.reply(`🤝 Access granted to **${user.username}** as **${role}**.`);
+            await interaction.reply({content:`🤝 Access granted to **${user.username}** as **${role}**.`, flags: [MessageFlags.Ephemeral]});
             break;
         }
 
