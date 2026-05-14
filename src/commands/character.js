@@ -147,16 +147,26 @@ const rollDice = require("../utils/diceEngine")
 
         // --- LIST ---
         case "list": {
-            const charEntries = Object.values(campaign.characters);
-            if (charEntries.length === 0) return interaction.reply("📭 Aucun personnage dans cette campagne.");
+            // On cherche d'abord l'option manuelle, sinon on prend l'active
+            const selectedCampaignName = interaction.options.getString("campaign") || manager.active;
+            const targetCampaign = manager.sessions[selectedCampaignName];
+
+            if (!targetCampaign) {
+                return interaction.reply({ content: "❌ Campagne introuvable.", flags: [MessageFlags.Ephemeral] });
+            }
+
+            const charEntries = Object.values(targetCampaign.characters || {});
+            if (charEntries.length === 0) {
+                return interaction.reply(`📭 Aucun personnage dans la campagne **${selectedCampaignName}**.`);
+            }
 
             const embed = new EmbedBuilder()
-                .setTitle(`👤 Personnages : ${manager.active}`)
+                .setTitle(`👤 Personnages : ${selectedCampaignName}`)
                 .setColor(0x5865F2);
 
             const description = charEntries.map(c => {
                 const isOwner = c.ownerId === interaction.user.id;
-                const isActive = campaign.userActiveChar?.[interaction.user.id] === c.id;
+                const isActive = targetCampaign.userActiveChar?.[interaction.user.id] === c.id;
                 return `${isActive ? '🔹' : '🔸'} **${c.name}** (${isOwner ? 'Propriétaire' : 'PNJ/Autre'})${isActive ? ' *(Actif)*' : ''}`;
             }).join("\n");
 

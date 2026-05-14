@@ -315,53 +315,55 @@ client.on(Events.InteractionCreate, async (interaction) => {
         }
 
         // Autocomplete pour CHARACTER
-        if (focusedOption.name === 'campaign') {
-                const choices = Object.keys(sessions).map(name => ({ name: name, value: name }));
+        if (commandName === 'char') {
+            const manager = db.guilds[serverID]?.campaignManager;
+            const sessions = manager?.sessions || {};
+
+            // 1. Autocomplétion pour le choix de la campagne (utilisée dans list et create)
+            if (focusedOption.name === 'campaign') {
+                const choices = Object.keys(sessions).map(name => ({ name, value: name }));
                 const filtered = choices.filter(c => c.name.toLowerCase().includes(focusedValue)).slice(0, 25);
                 return await interaction.respond(filtered);
             }
 
-        if (!campaign) return await interaction.respond([]);
+            // 2. Autocomplétion globale pour 'character' ou 'id' (Scanne TOUTES les campagnes)
+            if (focusedOption.name === 'character' || focusedOption.name === 'id') {
+                let allMyChars = [];
+                
+                for (const sessionName in sessions) {
+                    const charsInSession = Object.values(sessions[sessionName].characters || {})
+                        .filter(c => c.ownerId === interaction.user.id)
+                        .map(c => ({ 
+                            name: `${c.name} (${sessionName})`, // Affiche la campagne pour différencier
+                            value: c.id 
+                        }));
+                    allMyChars.push(...charsInSession);
+                }
 
-        if (commandName === 'char') {
+                const filtered = allMyChars.filter(c => c.name.toLowerCase().includes(focusedValue)).slice(0, 25);
+                return await interaction.respond(filtered);
+            }
+
+            // 3. Pour les stats et vitals, on reste sur la campagne active par défaut
+            const campaign = sessions[manager?.active];
             if (!campaign) return await interaction.respond([]);
 
-            // Choix du personnage
-            if (focusedOption.name === 'character' || focusedOption.name === 'id') {
-                const choices = Object.values(campaign.characters)
-                    .filter(c => c.ownerId === interaction.user.id) 
-                    .map(c => ({ name: c.name, value: c.id }));
-                const filtered = choices.filter(c => c.name.toLowerCase().includes(focusedValue)).slice(0, 25);
-                return await interaction.respond(filtered);
-            }
-
+            // Bloc pour remove-vital (inchangé mais prioritaire)
             if (focusedOption.name === 'name' && interaction.options.getSubcommand() === 'remove-vital') {
                 const selectedCharId = interaction.options.getString('character') || campaign.userActiveChar?.[interaction.user.id];
                 const character = campaign.characters?.[selectedCharId];
-                
-                let choices = [];
-                if (character && character.vitals) {
-                    choices = Object.keys(character.vitals).map(v => ({ name: `📊 Vital : ${v}`, value: v }));
-                }
-                
+                let choices = character?.vitals ? Object.keys(character.vitals).map(v => ({ name: `📊 Vital : ${v}`, value: v })) : [];
                 const filtered = choices.filter(c => c.name.toLowerCase().includes(focusedValue)).slice(0, 25);
                 return await interaction.respond(filtered);
             }
 
-            // Cas pour les STATS (Roll, Set-stat, Remove-stat)
+            // Bloc pour les stats (Roll, Set-stat, etc.)
             if ((focusedOption.name === 'stat' || focusedOption.name === 'name') && interaction.options.getSubcommand() !== 'remove-vital') {
                 const selectedCharId = interaction.options.getString('character') || campaign.userActiveChar?.[interaction.user.id];
                 const character = campaign.characters?.[selectedCharId];
-                
                 const userMacros = db.macros?.[interaction.user.id] || {};
-                let choices = [];
-                
-                if (character && character.stats) {
-                    choices.push(...Object.keys(character.stats).map(s => ({ name: `📊 Stat : ${s}`, value: s })));
-                }
-                
+                let choices = character?.stats ? Object.keys(character.stats).map(s => ({ name: `📊 Stat : ${s}`, value: s })) : [];
                 choices.push(...Object.keys(userMacros).map(m => ({ name: `💾 Macro : ${m}`, value: m })));
-                
                 const filtered = choices.filter(c => c.name.toLowerCase().includes(focusedValue)).slice(0, 25);
                 return await interaction.respond(filtered);
             }

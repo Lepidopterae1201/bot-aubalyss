@@ -168,7 +168,10 @@ const commands = [
         .addSubcommand(sub => sub.setName('visibility-grant').setDescription('Partager accès').addStringOption(o => o.setName('character').setDescription('Perso').setRequired(true).setAutocomplete(true)).addUserOption(o => o.setName('user').setDescription('User').setRequired(true)).addStringOption(o => o.setName('role').setDescription('Rôle').setRequired(true).addChoices({name: 'Editor', value: 'editor'}, {name: 'Visitor', value: 'visitor'})))
         .addSubcommand(sub => sub.setName('edit-bio').setDescription('Modifier bio').addStringOption(o => o.setName('character').setDescription('Perso').setAutocomplete(true)))
         .addSubcommand(sub => sub.setName('switch').setDescription('Changer actif').addStringOption(o => o.setName('id').setDescription('ID').setRequired(true).setAutocomplete(true)))
-        .addSubcommand(sub => sub.setName('list').setDescription('Lister persos'))
+        .addSubcommand(sub => sub.setName('list')
+            .setDescription('Lister les personnages')
+            .addStringOption(o => o.setName('campaign').setDescription('Campagne spécifique').setAutocomplete(true))
+        )
         .addSubcommand(sub => sub.setName('delete').setDescription('Supprimer perso').addStringOption(o => o.setName('character').setDescription('Perso').setRequired(true).setAutocomplete(true))),
 
     // --- CATEGORIE : CUSTOM DICE ---
