@@ -187,19 +187,26 @@ client.on(Events.InteractionCreate, async (interaction) => {
 
         // --- GESTION DES FICHES DE PERSO ---
         if (interaction.customId.startsWith('char_bio_')) {
-            // 1. On diffère la réponse pour éviter l'erreur Discord (image_a2f290.png)
             await interaction.deferReply({ ephemeral: true }); 
             
             try {
                 const db = storage.load();
                 const charId = interaction.customId.split('_').slice(2).join('_');
                 const serverID = interaction.guildId;
-                
-                const activeSession = db.guilds[serverID]?.campaignManager?.active;
-                const campaign = db.guilds[serverID]?.campaignManager?.sessions[activeSession];
-                const char = campaign?.characters[charId];
+                const manager = db.guilds[serverID]?.campaignManager;
 
-                console.log("ID recherché :", charId);
+                let char = null;
+                let targetCampaign = null;
+
+                // RECHERCHE GLOBALE : On scanne toutes les sessions pour trouver le perso
+                for (const sessionName in manager.sessions) {
+                    const found = manager.sessions[sessionName].characters?.[charId];
+                    if (found) {
+                        char = found;
+                        targetCampaign = manager.sessions[sessionName];
+                        break;
+                    }
+                }
 
                 if (char) {
                     char.bioPublic = interaction.fields.getTextInputValue('public');
@@ -207,18 +214,17 @@ client.on(Events.InteractionCreate, async (interaction) => {
 
                     storage.save(db);
                     
-                    // 2. IMPORTANT : On utilise editReply ici car on a fait un deferReply avant
                     await interaction.editReply({ 
-                        content: `📜 Biographie de **${char.name}** mise à jour !` 
+                        content: `📜 Biographie de **${char.name}** mise à jour dans la campagne **${targetCampaign.name}** !` 
                     });
                 } else {
                     await interaction.editReply({ 
-                        content: `❌ Erreur : Personnage "${charId}" introuvable dans la session active.` 
+                        content: `❌ Erreur : Le personnage "${charId}" est introuvable dans toutes les sessions du serveur.` 
                     });
                 }
             } catch (err) {
                 console.error("CRASH DANS LE MODAL :", err);
-                await interaction.editReply({ content: "❌ Crash interne (voir logs)." });
+                await interaction.editReply({ content: "❌ Crash interne lors de l'enregistrement." });
             }
         }
     }
