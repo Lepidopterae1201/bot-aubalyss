@@ -45,22 +45,64 @@ module.exports = async (interaction) => {
     const campaignDetailed = new EmbedBuilder()
         .setColor(0x9B59B6)
         .setTitle("🗺️ Gestion des Campagnes")
-        .setDescription("Gère plusieurs univers de jeu et assure le suivi de tes sessions.")
+        .setDescription("Gère tes univers de jeu, définis les règles et assure le suivi de tes sessions.")
         .addFields(
-            { name: "🚩 Administration", value: "• **/campaign create** `[name] [system]` : Crée une campagne.\n• **/campaign settings** : Change le système ou la visibilité.\n• **/campaign switch** `[name]` : Change l'univers actif." },
-            { name: "📖 Journal & Progression", value: "• **/campaign journal-add** `[entry]` : Note un récit d'aventure.\n• **/campaign xp-grant** `[amount] [player]` : Distribue de l'expérience." }
-        );
+            { 
+                name: "🚩 Administration & Contextes", 
+                value: "• **/campaign create** `[name] [system] [dice]` : Initialise un nouvel univers.\n" +
+                    "• **/campaign list** : Affiche toutes les sessions du serveur.\n" +
+                    "• **/campaign show** `[name]` : Détails complets (MJ, règles, joueurs, XP).\n" +
+                    "• **/campaign switch** `[name]` : Change la campagne active par défaut.\n" +
+                    "• **/campaign settings** : Modifie le système de jeu ou la visibilité." 
+            },
+            { 
+                name: "📖 Chroniques (Journal)", 
+                value: "• **/campaign journal-add** `[entry]` : Ajoute un résumé de séance ou un fait marquant.\n" +
+                    "• **/campaign journal-list** : Affiche les 5 dernières entrées du journal d'aventure." 
+            },
+            { 
+                name: "✨ Progression & Accès", 
+                value: "• **/campaign xp-grant** `[amount] [player]` : Distribue de l'expérience au groupe ou à un joueur.\n" +
+                    "• **/campaign grant** `[user] [role]` : Donne des droits d'édition ou de visite sur la campagne.\n" +
+                    "• **/campaign delete** `[name] [confirm]` : Supprime définitivement une session (action irréversible)." 
+            }
+        )
+        .setFooter({ text: "Rappel : Le système de jeu choisi ici s'applique par défaut à tous les personnages de la session." });
 
     // --- 4. CHARACTER ---
     const charDetailed = new EmbedBuilder()
         .setColor(0x2ECC71)
         .setTitle("👤 Fiches de Personnages")
-        .setDescription("Tes personnages sont liés à la campagne active.")
+        .setDescription("Gère tes héros, leurs statistiques et leurs ressources à travers toutes les campagnes.")
         .addFields(
-            { name: "📝 Gestion de fiche", value: "• **/char create** `[name] [portrait]` : Crée ta fiche.\n• **/char show** `[character]` : Affiche stats et bio.\n• **/char switch** `[id]` : Change ton personnage actif." },
-            { name: "🎲 Jeu & Stats", value: "• **/char roll** `[stat]` : Jet de dé basé sur tes statistiques.\n• **/char set-stat** `[name] [value]` : Modifie une valeur de ta fiche.\n• **/char token-add** : Gère tes jetons de ressource." },
-            { name: "⚙️ Configuration", value: "• **/char settings-override** : Personnalise les règles pour ce perso.\n• **/char visibility-edit** : Change la confidentialité (Public/Privé)." }
-        );
+            { 
+                name: "📝 Création & Navigation", 
+                value: "• **/char create** `[name] [campaign] [portrait]` : Crée un personnage dans une session spécifique.\n" +
+                    "• **/char list** `[campaign]` : Liste les personnages d'une session (active par défaut).\n" +
+                    "• **/char switch** `[character]` : Définit ton personnage actif et bascule le contexte de campagne." 
+            },
+            { 
+                name: "📊 Statistiques & Vitalité", 
+                value: "• **/char set-stat** `[name] [value] [character]` : Ajoute ou modifie une statistique.\n" +
+                    "• **/char remove-stat** `[character] [name]` : Supprime définitivement une statistique.\n" +
+                    "• **/char set-vital** `[character] [name] [value]` : Gère tes barres (ex: HP `20/20`).\n" +
+                    "• **/char remove-vital** `[character] [name]` : Supprime une ressource vitale." 
+            },
+            { 
+                name: "🎲 Jeu & Lore", 
+                value: "• **/char roll** `[stat] [bonus] [malus]` : Effectue un jet basé sur ton système de règles.\n" +
+                    "• **/char show** `[character] [player]` : Affiche la fiche complète (Bio, Vitals, Stats).\n" +
+                    "• **/char edit-bio** `[character]` : Ouvre un formulaire pour modifier tes récits et notes privées.\n" +
+                    "• **/char token-add/remove** : Ajoute ou dépense tes jetons de jeu." 
+            },
+            { 
+                name: "⚙️ Administration & Accès", 
+                value: "• **/char visibility-edit** : Bascule ta fiche entre Public et Privé.\n" +
+                    "• **/char visibility-grant** : Partage l'accès à ta fiche avec un autre joueur ou éditeur.\n" +
+                    "• **/char settings-override** : Force un système de dés spécifique (D20, Roll Under, etc.) pour ce perso.\n" +
+                    "• **/char delete** : Supprime définitivement ton personnage." 
+            }
+        )
 
     // --- 5. INITIATIVE ---
     const initDetailed = new EmbedBuilder()
