@@ -137,7 +137,7 @@ const commands = [
         .addSubcommand(sub => sub.setName('edit-bio').setDescription('Modifier bio').addStringOption(o => o.setName('character').setDescription('Perso').setAutocomplete(true)))
         .addSubcommand(sub => sub.setName('switch').setDescription('Changer actif').addStringOption(o => o.setName('id').setDescription('ID').setRequired(true).setAutocomplete(true)))
         .addSubcommand(sub => sub.setName('list').setDescription('Lister persos'))
-        .addSubcommand(sub => sub.setName('delete').setDescription('Supprimer perso').addStringOption(o => o.setName('character').setDescription('Perso').setRequired(true).setAutocomplete(true)).addStringOption(o => o.setName('confirm').setDescription('Nom du perso').setRequired(true))),
+        .addSubcommand(sub => sub.setName('delete').setDescription('Supprimer perso').addStringOption(o => o.setName('character').setDescription('Perso').setRequired(true).setAutocomplete(true))),
 
     // --- CATEGORIE : CUSTOM DICE ---
     new SlashCommandBuilder()

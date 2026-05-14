@@ -2,7 +2,7 @@ const { ModalBuilder, TextInputBuilder, TextInputStyle, ActionRowBuilder, EmbedB
 const storage = require("../../storage");
 const path = require("path");
 const { downloadImage, generateID } = require("../utils/helpers");
-const rollDice = require("../utils/diceEngine");
+const rollDice = require("../utils/diceEngine")
 
 /**
  * MODULE CHARACTER
@@ -11,7 +11,7 @@ const rollDice = require("../utils/diceEngine");
 module.exports = async (interaction, serverID) => {
     const sub = interaction.options.getSubcommand();
     const db = storage.load();
-    const manager = db.guilds[serverID].campaignManager;
+    const manager = db.guilds[serverID]?.campaignManager;
 
     // --- 1. SÉCURITÉ CAMPAGNE ---
     if (!manager || !manager.active) {
@@ -19,6 +19,10 @@ module.exports = async (interaction, serverID) => {
     }
 
     const campaign = manager.sessions[manager.active];
+    if (!campaign) {
+        return interaction.reply({ content: "⚠️ Campaign session data is missing.", flags: [MessageFlags.Ephemeral] });
+    }
+
     const SERVER_URL = "https://aubalyss.fr";
 
     // --- 2. LOGIQUE DE SÉLECTION DU PERSONNAGE ---
@@ -45,7 +49,11 @@ module.exports = async (interaction, serverID) => {
         if (!targetChar) return false;
         return targetChar.ownerId === interaction.user.id || 
                targetChar.permissions.editors.includes(interaction.user.id) || 
-               interaction.member.permissions.has("Administrator");
+               interaction.member.permissions.has("Administrator");const { ModalBuilder, TextInputBuilder, TextInputStyle, ActionRowBuilder, EmbedBuilder, MessageFlags } = require("discord.js");
+const storage = require("../../storage");
+const path = require("path");
+const { downloadImage, generateID } = require("../utils/helpers");
+const rollDice = require("../utils/diceEngine")
     };
 
     const canViewCharacter = (targetChar) => {
@@ -60,9 +68,17 @@ module.exports = async (interaction, serverID) => {
     switch (sub) {
         // --- CREATE ---
         case "create": {
-            // "nom" -> "name"
             const charName = interaction.options.getString("name");
+            const campaignId = interaction.options.getString("campaign") || manager.active; // Utilise l'option ou la campagne active
             const avatar = interaction.options.getAttachment("portrait");
+            
+            // On récupère la session cible
+            const targetCampaign = manager.sessions[campaignId];
+
+            if (!targetCampaign) {
+                return interaction.reply({ content: "❌ Campagne introuvable. Veuillez en sélectionner une valide.", flags: [MessageFlags.Ephemeral] });
+            }
+
             const newId = "char_" + generateID();
 
             let fileName = "default_avatar.png";
@@ -71,7 +87,8 @@ module.exports = async (interaction, serverID) => {
                 await downloadImage(avatar.url, fileName);
             }
 
-            campaign.characters[newId] = {
+            // On enregistre dans la campagne sélectionnée
+            targetCampaign.characters[newId] = {
                 id: newId,
                 ownerId: interaction.user.id,
                 name: charName,
@@ -86,11 +103,12 @@ module.exports = async (interaction, serverID) => {
                 overrides: {}
             };
 
-            if (!campaign.userActiveChar) campaign.userActiveChar = {};
-            campaign.userActiveChar[interaction.user.id] = newId;
+            // Définit ce personnage comme actif pour l'utilisateur dans cette campagne précise
+            if (!targetCampaign.userActiveChar) targetCampaign.userActiveChar = {};
+            targetCampaign.userActiveChar[interaction.user.id] = newId;
 
             storage.save(db);
-            await interaction.reply(`👤 **${charName}** created successfully!`);
+            await interaction.reply(`👤 **${charName}** créé avec succès dans la campagne **${campaignId}** !`);
             break;
         }
 
@@ -259,15 +277,45 @@ module.exports = async (interaction, serverID) => {
 
         // --- BIO ---
         case "edit-bio": {
-            // On s'assure de récupérer l'ID correct utilisé comme clé dans l'objet characters
-            const charId = interaction.options.getString('character') || db.guilds[serverID].campaignManager.sessions[db.guilds[serverID].campaignManager.active].activeChar;
-            const char = campaign.characters[charId];
+            const serverID = interaction.guildId;
+            const manager = db.guilds[serverID]?.campaignManager;
+            const activeSession = manager?.active;
+            const campaign = manager?.sessions[activeSession];
+
+            // On récupère l'ID (la clé du dictionnaire characters)
+            const charId = interaction.options.getString('character') || campaign?.userActiveChar?.[interaction.user.id];
+            const char = campaign?.characters[charId];
 
             if (!char) return interaction.reply({ content: "❌ Personnage introuvable.", flags: [MessageFlags.Ephemeral] });
             if (!canEditCharacter(char)) return interaction.reply({ content: "❌ Accès refusé.", flags: [MessageFlags.Ephemeral] });
 
-            // On passe charId (la clé) et non char.name pour le customId
-            const modal = new ModalBuilder().setCustomId(`char_bio_${charId}`).setTitle(`Bio: ${char.name}`);
+            // Configuration du Modal
+            const modal = new ModalBuilder()
+                .setCustomId(`char_bio_${charId}`)
+                .setTitle(`Bio: ${char.name}`);
+
+            const pub = new TextInputBuilder()
+                .setCustomId('public')
+                .setLabel("Public Bio")
+                .setStyle(TextInputStyle.Paragraph)
+                .setValue(char.bioPublic || "")
+                .setRequired(false);
+
+            const priv = new TextInputBuilder()
+                .setCustomId('private')
+                .setLabel("Private Notes")
+                .setStyle(TextInputStyle.Paragraph)
+                .setValue(char.bioPrivate || "")
+                .setRequired(false);
+
+            modal.addComponents(
+                new ActionRowBuilder().addComponents(pub), 
+                new ActionRowBuilder().addComponents(priv)
+            );
+
+            // --- CETTE LIGNE ÉTAIT MANQUANTE ---
+            await interaction.showModal(modal);
+            break;
         }
 
         // --- SWITCH ---
@@ -285,9 +333,6 @@ module.exports = async (interaction, serverID) => {
         // --- DELETE ---
         case "delete": {
             if (char.ownerId !== interaction.user.id) return interaction.reply({ content: "❌ Ownership required.", flags: [MessageFlags.Ephemeral] });
-            
-            // "confirmation" -> "confirm"
-            if (interaction.options.getString("confirm") !== char.name) return interaction.reply({ content: "❌ Confirmation failed.", flags: [MessageFlags.Ephemeral] });
 
             delete campaign.characters[char.id];
             storage.save(db);
