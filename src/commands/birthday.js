@@ -1,5 +1,5 @@
 const storage = require("../../storage");
-const { ActionRowBuilder, ButtonBuilder, ButtonStyle, ComponentType } = require("discord.js");
+const { ActionRowBuilder, ButtonBuilder, ButtonStyle, ComponentType, EmbedBuilder } = require("discord.js");
 
 module.exports = async (interaction, serverID) => {
     const sub = interaction.options.getSubcommand();

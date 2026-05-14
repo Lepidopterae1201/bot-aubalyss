@@ -4,7 +4,6 @@ const initCmd = require("./commands/initiative");
 const wikiCmd = require("./commands/wiki");
 const helpCmd = require("./commands/help");
 const quoteCmd = require("./commands/quote");
-// Nouveaux imports basés sur ton dossier (image_b101f8.png)
 const campaignCmd = require("./commands/campaign");
 const charCmd = require("./commands/character");
 const customDiceCmd = require("./commands/customDice");
