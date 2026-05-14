@@ -16,7 +16,10 @@ const commands = [
     .addStringOption(option =>
         option.setName('categorie')
             .setDescription('Choisis une catégorie spécifique')
-            .setAutocomplete(true)), // L'autocomplétion est gérée dans index.js
+            .setAutocomplete(true)) // L'autocomplétion est gérée dans index.js
+    .addBooleanOption(option => 
+        option.setName('public')
+            .setDescription('Afficher l\'aide pour tout le monde (utile pour épingler)')),
 
     // --- CATEGORIE : DÉS CLASSIQUES ---
     new SlashCommandBuilder().setName('roll').setDescription('Lance des dés (ex: 1d20)')

@@ -2,6 +2,9 @@ const { EmbedBuilder, MessageFlags } = require("discord.js");
 
 module.exports = async (interaction) => {
     const category = interaction.options.getString('categorie');
+    // On récupère le choix de l'utilisateur (par défaut : éphémère)
+    const isPublic = interaction.options.getBoolean('public') || false;
+    const responseFlags = isPublic ? [] : [MessageFlags.Ephemeral];
 
     // --- 1. DÉS CLASSIQUES & MACROS ---
     const diceDetailed = new EmbedBuilder()
@@ -17,73 +20,40 @@ module.exports = async (interaction) => {
     const customDiceDetailed = new EmbedBuilder()
         .setColor(0xF1C40F)
         .setTitle("🎨 Dés Personnalisés (Narratifs)")
-        .setDescription("Créez vos propres dés avec des images pour des systèmes narratifs (ex: Fate, Star Wars, Genesys).")
+        .setDescription("Créez vos propres dés avec des images pour des systèmes narratifs.")
         .addFields(
             { name: "🚩 Initialisation", value: "• **/custom-dice create** `[nom] [total_faces]` : Crée la structure d'un dé.\n• **/custom-dice list** : Affiche votre inventaire de dés." },
-            { name: "🎨 Configuration", value: "• **/custom-dice add-face** `[nom] [image] [quantite]` : Ajoute un symbole à une ou plusieurs faces.\n• **/custom-dice edit-face** : Modifie le nom ou le poids (quantité) d'une face existante." },
-            { name: "🎲 Utilisation", value: "• **/custom-dice roll** `[nom]` : Lance le dé (le dé doit être complet : toutes les faces remplies)." },
-            { name: "⚙️ Gestion", value: "• **/custom-dice edit-dice** : Change le nombre total de faces.\n• **/custom-dice delete-face** : Retire un symbole du dé.\n• **/custom-dice delete-dice** : Supprime définitivement un dé." }
+            { name: "🎨 Configuration", value: "• **/custom-dice add-face** `[nom] [image] [quantite]` : Ajoute un symbole." },
+            { name: "🎲 Utilisation", value: "• **/custom-dice roll** `[nom]` : Lance le dé." }
         );
 
     // --- 3. CAMPAIGN ---
     const campaignDetailed = new EmbedBuilder()
-    .setColor(0x9B59B6)
-    .setTitle("🗺️ Gestion des Campagnes")
-    .setDescription("Gère plusieurs univers de jeu et assure le suivi de tes sessions.")
-    .addFields(
-        { 
-            name: "🚩 Administration", 
-            value: "• **/campaign create** : Crée une campagne.\n• **/campaign settings** : Change le système (D20/Roll Under) ou la visibilité.\n• **/campaign switch** : Change l'univers actif." 
-        },
-        { 
-            name: "🤝 Accès & Visibilité", 
-            value: "• **/campaign list** : Liste toutes les campagnes.\n• **/campaign grant** : Partage les droits d'édition ou de lecture." 
-        },
-        { 
-            name: "📖 Journal & Progression", 
-            value: "• **/campaign journal-add** : Note un événement marquant dans les chroniques.\n• **/campaign journal-list** : Relis les dernières entrées du journal.\n• **/campaign xp-grant** : Distribue de l'expérience à un joueur ou à tout le groupe." 
-        }
-    );
+        .setColor(0x9B59B6)
+        .setTitle("🗺️ Gestion des Campagnes")
+        .setDescription("Gère plusieurs univers de jeu et assure le suivi de tes sessions.")
+        .addFields(
+            { name: "🚩 Administration", value: "• **/campaign create** : Crée une campagne.\n• **/campaign settings** : Change le système ou la visibilité.\n• **/campaign switch** : Change l'univers actif." },
+            { name: "📖 Journal & Progression", value: "• **/campaign journal-add** : Note un événement marquant.\n• **/campaign xp-grant** : Distribue de l'expérience." }
+        );
 
     // --- 4. CHARACTER ---
     const charDetailed = new EmbedBuilder()
-    .setColor(0x2ECC71)
-    .setTitle("👤 Fiches de Personnages")
-    .setDescription("Tes personnages sont liés à la campagne active.")
-    .addFields(
-        { 
-            name: "📝 Création & Progression", 
-            value: "• **/char create** : Crée ta fiche avec un portrait.\n• **/char show** : Affiche tes statistiques, ta bio et ton **XP**.\n• **/char edit-bio** : Modifie ton histoire (publique) et tes secrets (privés)." 
-        },
-        { 
-            name: "🎲 Jeu & Jet de dés", 
-            value: "• **/char roll** `[stat]` : Jet via tes **stats** ou tes **macros** (+ bonus/malus).\n• **/char set-stat** : Modifie manuellement une valeur statistique.\n• **/char token-add / token-remove** : Gère tes jetons de ressource." 
-        },
-        { 
-            name: "⚙️ Gestion & Visibilité", 
-            value: "• **/char switch** : Change ton personnage actif.\n• **/char visibility-edit** : Rend ta fiche Publique ou Privée.\n• **/char grant** : Donne accès à ta fiche à un autre utilisateur." 
-        }
-    );
+        .setColor(0x2ECC71)
+        .setTitle("👤 Fiches de Personnages")
+        .setDescription("Tes personnages sont liés à la campagne active.")
+        .addFields(
+            { name: "📝 Création", value: "• **/char create** : Crée ta fiche.\n• **/char show** : Affiche stats et bio." },
+            { name: "🎲 Jeu", value: "• **/char roll** `[stat]` : Jet via stats ou macros.\n• **/char token-add** : Gère tes jetons." }
+        );
 
     // --- 5. INITIATIVE ---
     const initDetailed = new EmbedBuilder()
-    .setColor(0xE74C3C)
-    .setTitle("⚔️ Gestion de l'Initiative")
-    .addFields(
-        { 
-            name: "🚩 Préparation & Modifs", 
-            value: "• **/init add** `[score] [nom]` : Ajoute un combattant.\n" +
-                   "• **/init edit** `[cible]` : Modifie le score ou le nom d'un combattant.\n" +
-                   "• **/init remove** `[cible]` : Supprime un combattant spécifique.\n" +
-                   "• **/init sort** : Change l'ordre (Décroissant/Croissant)." 
-        },
-        { 
-            name: "🔄 Déroulement", 
-            value: "• **/init show** : Affiche la timeline du combat actif.\n" +
-                   "• **/init next** : Passe au tour suivant.\n" +
-                   "• **/init clear** : Vide toute la liste actuelle." 
-        }
-    );
+        .setColor(0xE74C3C)
+        .setTitle("⚔️ Gestion de l'Initiative")
+        .addFields(
+            { name: "🚩 Combat", value: "• **/init add** : Ajoute un combattant.\n• **/init next** : Passe au tour suivant.\n• **/init show** : Affiche la timeline." }
+        );
 
     // --- 6. CODEX (WIKI) ---
     const wikiDetailed = new EmbedBuilder()
@@ -91,7 +61,7 @@ module.exports = async (interaction) => {
         .setTitle("📜 Le Codex (Wiki)")
         .addFields(
             { name: "🔍 Consultation", value: "• **/wiki search** : Affiche une fiche.\n• **/wiki list** : Index du savoir." },
-            { name: "✍️ Edition", value: "• **/wiki add / edit / upload** : Gère le contenu du Codex." }
+            { name: "✍️ Edition", value: "• **/wiki add / edit** : Gère le contenu." }
         );
 
     // --- 7. LIVRE D'OR (QUOTES) ---
@@ -99,36 +69,24 @@ module.exports = async (interaction) => {
         .setColor(0xF1C40F)
         .setTitle("📖 Livre d'Or")
         .addFields(
-            { name: "🎲 Consultation", value: "• **/quote random** : Une pépite au hasard.\n• **/quote list** : Liste des citations." },
-            { name: "✍️ Gestion", value: "• **/quote add / edit / delete** : Gère les citations." }
+            { name: "🎲 Consultation", value: "• **/quote random** : Une pépite au hasard." },
+            { name: "✍️ Gestion", value: "• **/quote add / edit** : Gère les citations." }
         );
 
     // --- 8. BIRTHDAYS ---
     const bdayDetailed = new EmbedBuilder()
-    .setColor(0xFF69B4)
-    .setTitle("🎂 Module Anniversaires")
-    .setDescription("Ne ratez plus jamais l'occasion de fêter vos héros !")
-    .addFields(
-        { 
-            name: "🎁 Pour les membres", 
-            value: "• **/birthday set/edit** : Enregistre ou modifie ta date (JJ MM AAAA).\n" +
-                   "• **/birthday list** : Affiche les prochains anniversaires à fêter.\n" +
-                   "• **/birthday remove** : Retire tes données de la mémoire du bot." 
-        },
-        { 
-            name: "🛠️ Pour les admins", 
-            value: "• **/birthday setup-channel** : Définit le salon des annonces.\n" +
-                   "• **/birthday setup-time** : Règle l'heure de l'annonce (ex: `10:00`).\n" +
-                   "• **/birthday setup-role** : Définit le rôle temporaire offert pour la journée." 
-        }
-    );
+        .setColor(0xFF69B4)
+        .setTitle("🎂 Module Anniversaires")
+        .addFields(
+            { name: "🎁 Membres", value: "• **/birthday set** : Enregistre ta date.\n• **/birthday list** : Prochains anniversaires." }
+        );
 
     // --- 9. ADMINISTRATION ---
     const adminDetailed = new EmbedBuilder()
         .setColor(0x95A5A6)
         .setTitle("🛠️ Administration")
         .addFields(
-            { name: "📜 Réglages", value: "• **/wiki setchannel** | **/quote channel** | **/campaign settings**" }
+            { name: "📜 Réglages", value: "• **/wiki setchannel** | **/quote channel**" }
         );
 
     const helpEmbeds = {
@@ -144,14 +102,7 @@ module.exports = async (interaction) => {
     };
 
     // --- AFFICHAGE ---
-    if (category && helpEmbeds[category]) {
-        return await interaction.reply({ 
-            embeds: [helpEmbeds[category]], 
-            flags: [MessageFlags.Ephemeral] 
-        });
-    }
-
-    const mainEmbed = new EmbedBuilder()
+    const finalEmbed = (category && helpEmbeds[category]) ? helpEmbeds[category] : new EmbedBuilder()
         .setColor(0x5865F2)
         .setAuthor({ name: "Aubalyss - Aide Globale", iconURL: interaction.client.user.displayAvatarURL() })
         .setDescription("Utilise `/help [categorie]` pour obtenir les détails d'un module.")
@@ -169,7 +120,7 @@ module.exports = async (interaction) => {
         .setFooter({ text: "Aubalyss Bot • Système de JdR privé" });
 
     await interaction.reply({ 
-        embeds: [mainEmbed], 
-        flags: [MessageFlags.Ephemeral] 
+        embeds: [finalEmbed], 
+        flags: responseFlags 
     });
 };
