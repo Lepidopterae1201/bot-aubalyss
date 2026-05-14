@@ -139,13 +139,27 @@ module.exports = async (interaction) => {
         }
     );
 
-    // --- 9. ADMINISTRATION ---
+    // --- 9. ADMINISTRATION & CONFIGURATION ---
     const adminDetailed = new EmbedBuilder()
         .setColor(0x95A5A6)
-        .setTitle("🛠️ Administration")
+        .setTitle("🛠️ Administration & Configuration")
+        .setDescription("Commandes réservées aux administrateurs pour configurer le comportement d'Aubalyss sur ce serveur.")
         .addFields(
-            { name: "📜 Réglages", value: "• **/wiki setchannel** | **/quote channel**" }
-        );
+            { 
+                name: "📢 Salons de Notifications", 
+                value: "Définit où le bot doit envoyer ses annonces automatiques :\n" +
+                    "• **/wiki setchannel** : Annonce des nouvelles fiches de lore.\n" +
+                    "• **/quote channel** : Publication des nouvelles citations du Livre d'Or.\n" +
+                    "• **/birthday setup-channel** : Diffusion des vœux d'anniversaire." 
+            },
+            { 
+                name: "⚙️ Paramètres du Serveur", 
+                value: "• **/birthday setup-time** : Règle l'heure précise des vœux (ex: `10:00`).\n" +
+                    "• **/birthday setup-role** : Définit le rôle temporaire offert aux fêtés.\n" +
+                    "• **/wiki admin add/remove** : Gère qui peut modifier le Codex en dehors des admins.\n" +
+                    "• **/campaign settings** : Modifie le système de jeu ou la visibilité de la campagne active." 
+            }
+        )
 
     const helpEmbeds = {
         dice: diceDetailed,
