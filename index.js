@@ -106,13 +106,13 @@ client.on(Events.MessageReactionAdd, async (reaction, user) => {
     }
 });
 
-// ANNONCEs DES ANNIVERSAIRES
+// ANNONCES DES ANNIVERSAIRES
 const checkBirthdays = async (client) => {
     const db = storage.load();
     const now = new Date();
     // Format "JJ-MM" pour la date et "HH:mm" pour l'heure actuelle
     const today = now.toLocaleDateString("fr-FR", { day: '2-digit', month: '2-digit' }).replace('/', '-');
-    const currentTime = now.toLocaleTimeString("fr-FR", { hour: '2-digit', minute: '2-digit' }).replace(':', ':');
+    const currentTime = now.toLocaleTimeString("fr-FR", { hour: '2-digit', minute: '2-digit' });
 
     for (const [guildId, guildData] of Object.entries(db.guilds)) {
         const bdayData = guildData.birthdays;
@@ -225,6 +225,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
         
         const db = storage.load();
         const serverID = interaction.guildId;
+        const manager = db.guilds[serverID]?.campaignManager;
 
         // Autocomplete pour HELP
         if (commandName === 'help') {
@@ -336,7 +337,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
         }
 
         // Autocomplete pour customDice
-        if (commandName === 'customDice') {
+        if (commandName === 'custom-dice') {
             const dicePool = db.guilds[serverID]?.customDice || {};
             const focusedOption = interaction.options.getFocused(true);
 
