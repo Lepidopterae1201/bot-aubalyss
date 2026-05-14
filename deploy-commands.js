@@ -98,7 +98,13 @@ const commands = [
         .setDescription('Gère les campagnes')
         .addSubcommand(sub => sub.setName('create').setDescription('Nouvelle campagne')
             .addStringOption(o => o.setName('name').setDescription('Nom').setRequired(true))
-            .addStringOption(o => o.setName('system').setDescription('Système').setRequired(true).addChoices({name: 'D20', value: 'd20'}, {name: 'Roll Under', value: 'roll_under'}))
+            .addStringOption(o => o.setName('system').setDescription('Système').setRequired(true)
+                .addChoices(
+                    { name: 'Roll Above (D20 + Stat vs Seuil)', value: 'roll_above' },
+                    { name: 'Roll Under (D20 <= Stat)', value: 'roll_under' },
+                    { name: 'Stat Only (Lancer les dés de la stat)', value: 'stat_only' },
+                    { name: 'Success Count (D6s >= 4)', value: 'success_count' }
+                ))
             .addIntegerOption(o => o.setName('dice').setDescription('Faces du dé')))
         .addSubcommand(sub => sub.setName('switch').setDescription('Activer campagne').addStringOption(o => o.setName('name').setDescription('Nom').setRequired(true).setAutocomplete(true)))
         .addSubcommand(sub => sub.setName('list').setDescription('Lister campagnes'))

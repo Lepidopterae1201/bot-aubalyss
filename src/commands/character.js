@@ -215,29 +215,48 @@ const rollDice = require("../utils/diceEngine")
             const malus = interaction.options.getInteger("malus") || 0;
             
             const userMacros = db.macros?.[interaction.user.id] || {};
-            const system = char.overrides?.system || campaign.rules.system || "d20";
+            const statVal = char.stats[statInput] || 0;
+
+            // Récupération du système (priorité : override perso > règles campagne > défaut)
+            const system = char.overrides?.system || campaign.rules.system || "roll_above";
             const faces = interaction.options.getInteger("faces") || char.overrides?.dice || campaign.rules.dice || 20;
 
             let formula;
             let rollTitle = `Test de ${statInput}`;
 
+            // 1. GESTION DES MACROS (Prioritaires)
             if (userMacros[statInput.toLowerCase()]) {
                 formula = userMacros[statInput.toLowerCase()];
                 rollTitle = `Action : ${statInput}`;
                 if (bonus !== 0) formula += ` + ${bonus}`;
                 if (malus !== 0) formula += ` - ${malus}`;
             } 
+            // 2. GESTION DES SYSTÈMES DYNAMIQUES
             else {
-                const statVal = char.stats[statInput] || 0;
-                formula = `1d${faces}`;
+                switch (system) {
+                    case "roll_under":
+                        // Format : 1d20 <= Seuil (Stat + Bonus - Malus)
+                        formula = `1d${faces} <= ${statVal + bonus - malus}`;
+                        break;
 
-                if (system === "roll_under") {
-                    const target = statVal + bonus - malus;
-                    formula += ` <= ${target}`;
-                } else {
-                    if (statVal !== 0) formula += ` + ${statVal}`;
-                    if (bonus !== 0) formula += ` + ${bonus}`;
-                    if (malus !== 0) formula += ` - ${malus}`;
+                    case "stat_only":
+                        // Format : Lancer X dés (X = valeur de la stat)
+                        formula = `${statVal}d${faces} + ${bonus - malus}`;
+                        rollTitle = `Lancer de réserve : ${statInput}`;
+                        break;
+
+                    case "success_count":
+                        // Format : X dés lancés, on compte les succès (seuil >= 4 par défaut ici)
+                        // Note : 'ms4' est la syntaxe standard pour 'margin success 4'
+                        formula = `${statVal}d${faces}ms4`; 
+                        rollTitle = `Jet de succès : ${statInput}`;
+                        break;
+
+                    case "roll_above":
+                    default:
+                        // Format Classique : 1d20 + Stat + Bonus - Malus
+                        formula = `1d${faces} + ${statVal} + ${bonus - malus}`;
+                        break;
                 }
             }
 
@@ -248,17 +267,20 @@ const rollDice = require("../utils/diceEngine")
                         name: `${char.name} - ${rollTitle}`, 
                         iconURL: `${SERVER_URL}/uploads/${char.avatar}` 
                     })
+                    // Couleur dynamique selon la réussite (si le moteur de dés gère le .check)
                     .setColor(roll.check ? (roll.check.isSuccess ? 0x2ecc71 : 0xe74c3c) : 0x5865F2)
                     .addFields({ 
-                        name: `# ${roll.value}${roll.type}`, 
+                        name: `# ${roll.value}${roll.type || ""}`, 
                         value: `**Détails:** \`[${roll.formula} (${roll.detail})]\`` + 
-                               (roll.check ? `\n**Résultat:** ${roll.check.label} (Cible ${roll.check.condition})` : ""),
+                            (roll.check ? `\n**Résultat:** ${roll.check.label} (Cible ${roll.check.condition})` : ""),
                         inline: false 
                     });
 
+                // Réponse éphémère ou non selon tes besoins (ici standard pour voir les jets du MJ/joueurs)
                 await interaction.reply({ embeds: [embed] });
             } catch (e) {
-                await interaction.reply({ content: "❌ Erreur : " + e.message, flags: [MessageFlags.Ephemeral] });
+                console.error("Erreur de jet :", e);
+                await interaction.reply({ content: "❌ Erreur dans la formule de dé : " + e.message, flags: [MessageFlags.Ephemeral] });
             }
             break;
         }

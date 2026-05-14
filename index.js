@@ -303,6 +303,17 @@ client.on(Events.InteractionCreate, async (interaction) => {
                 return await interaction.respond(filtered);
             }
 
+        if (focusedOption.name === 'system') {
+            const systems = [
+                { name: 'Roll Above (D20 + Stat vs Seuil)', value: 'roll_above' },
+                { name: 'Roll Under (D20 <= Stat)', value: 'roll_under' },
+                { name: 'Stat Only (Lancer la valeur de la stat)', value: 'stat_only' },
+                { name: 'Success Count (Compter les succès)', value: 'success_count' }
+            ];
+            const filtered = systems.filter(s => s.name.toLowerCase().includes(focusedValue));
+            return await interaction.respond(filtered);
+        }
+
         // Autocomplete pour CHARACTER
         if (focusedOption.name === 'campaign') {
                 const choices = Object.keys(sessions).map(name => ({ name: name, value: name }));

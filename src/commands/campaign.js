@@ -78,12 +78,21 @@ module.exports = async (interaction, serverID) => {
         case "show": {
             if (!campaign) return interaction.reply("❌ Campagne introuvable.");
 
+            const systemNames = {
+                'roll_above': 'Roll Above (D20 + Stat)',
+                'roll_under': 'Roll Under (D20 <= Stat)',
+                'stat_only': 'Stat Only (X dés)',
+                'success_count': 'Success Count (Succès)'
+            };
+
             const embed = new EmbedBuilder()
                 .setTitle(`🗺️ Campagne : ${campaign.name}`)
-                .setColor(0x3498DB)
-                .setDescription(`**MJ / Propriétaire :** <@${campaign.ownerId}>`)
                 .addFields(
-                    { name: "⚙️ Système", value: `\`${campaign.rules.system || "Standard"}\` (D${campaign.rules.dice || 20})`, inline: true },
+                    { 
+                        name: "⚙️ Système", 
+                        value: `\`${systemNames[campaign.rules.system] || "Standard"}\` (D${campaign.rules.dice || 20})`, 
+                        inline: true 
+                    },
                     { name: "👁️ Visibilité", value: `\`${campaign.visibility}\``, inline: true },
                     { name: "📚 Journal", value: `\`${campaign.journal?.length || 0}\` entrées`, inline: true }
                 );
