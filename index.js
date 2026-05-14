@@ -9,7 +9,11 @@ const storage = require("./storage");
 const app = express();
 const PORT_EXPRESS = 80;
 
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+const uploadsPath = '/root/bot-aubalyss/uploads';
+
+console.log(`Checking uploads directory: ${uploadsPath}`);
+
+app.use('/uploads', express.static(uploadsPath));
 
 app.listen(PORT_EXPRESS, () => {
     console.log(`🌐 Serveur d'images accessible sur le port ${PORT_EXPRESS}`);

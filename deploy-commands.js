@@ -66,7 +66,7 @@ const commands = [
         .setDescription('Gère le Codex du serveur')
         .addSubcommand(sub => sub.setName('list').setDescription('Index du savoir'))
         .addSubcommand(sub => sub.setName('search').setDescription('Consulter le Codex').addStringOption(o => o.setName('id').setDescription('ID de la fiche').setRequired(true).setAutocomplete(true)))
-        .addSubcommand(sub => sub.setName('add').setDescription('Créer une fiche').addStringOption(o => o.setName('title').setDescription('Titre').setRequired(true)).addStringOption(o => o.setName('fields').setDescription('Contenu').setRequired(true)).addAttachmentOption(o => o.setName('image').setDescription('Illustration')))
+        .addSubcommand(sub => sub.setName('add').setDescription('Créer une fiche').addStringOption(o => o.setName('title').setDescription('Titre').setRequired(true)).addStringOption(o => o.setName('fields').setDescription('Contenu').setRequired(true)))
         .addSubcommand(sub => sub.setName('edit').setDescription('Modifier une fiche').addStringOption(o => o.setName('id').setDescription('ID de la fiche').setRequired(true).setAutocomplete(true)).addStringOption(o => o.setName('fields').setDescription('Nouveau contenu').setRequired(true)))
         .addSubcommand(sub => sub.setName('remove').setDescription('Supprimer une entrée').addStringOption(opt => opt.setName('id').setDescription('ID de la fiche').setRequired(true).setAutocomplete(true)))
         .addSubcommand(sub => sub.setName('upload').setDescription('Ajouter un fichier').addStringOption(opt => opt.setName('id').setDescription('ID de la fiche').setRequired(true).setAutocomplete(true)).addAttachmentOption(opt => opt.setName('file').setDescription('Fichier à joindre').setRequired(true)))
