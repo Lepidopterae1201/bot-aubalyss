@@ -304,7 +304,6 @@ client.on(Events.InteractionCreate, async (interaction) => {
         }
 
         // Autocomplete pour CHARACTER
-
         if (focusedOption.name === 'campaign') {
                 const choices = Object.keys(sessions).map(name => ({ name: name, value: name }));
                 const filtered = choices.filter(c => c.name.toLowerCase().includes(focusedValue)).slice(0, 25);

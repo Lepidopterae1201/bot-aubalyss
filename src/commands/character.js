@@ -169,7 +169,7 @@ const rollDice = require("../utils/diceEngine")
                 embed.addFields({ name: "🕵️ Private Notes", value: displayChar.bioPrivate });
             }
 
-            await interaction.reply({ embeds: [embed] });
+            await interaction.reply({ embeds: [embed], flags: [MessageFlags.Ephemeral] });
             break;
         }
 
@@ -241,6 +241,22 @@ const rollDice = require("../utils/diceEngine")
 
             storage.save(db);
             await interaction.reply(`✅ **${sName}** set to **${sVal}** for ${char.name}.`);
+            break;
+        }
+
+        case "remove-stat": {
+            if (!char) return interaction.reply({ content: "❌ Aucun personnage actif.", flags: [MessageFlags.Ephemeral] });
+            if (!canEditCharacter(char)) return interaction.reply({ content: "❌ Accès refusé.", flags: [MessageFlags.Ephemeral] });
+
+            const sName = interaction.options.getString("name");
+
+            if (char.stats && char.stats[sName] !== undefined) {
+                delete char.stats[sName];
+                storage.save(db);
+                await interaction.reply({ content: `🗑️ La statistique **${sName}** a été supprimée pour **${char.name}**.`, flags: [MessageFlags.Ephemeral] });
+            } else {
+                await interaction.reply({ content: `⚠️ La statistique **${sName}** n'existe pas pour ce personnage.`, flags: [MessageFlags.Ephemeral] });
+            }
             break;
         }
 

@@ -128,6 +128,12 @@ const commands = [
         .addSubcommand(sub => sub.setName('show').setDescription('Afficher fiche').addStringOption(o => o.setName('character').setDescription('Perso').setAutocomplete(true)).addUserOption(o => o.setName('player').setDescription('Joueur')))
         .addSubcommand(sub => sub.setName('roll').setDescription('Jet de stat').addStringOption(o => o.setName('stat').setDescription('Statistique').setRequired(true).setAutocomplete(true)).addIntegerOption(o => o.setName('bonus').setDescription('Bonus')).addIntegerOption(o => o.setName('malus').setDescription('Malus')).addIntegerOption(o => o.setName('faces').setDescription('Faces').setMinValue(1)))
         .addSubcommand(sub => sub.setName('set-stat').setDescription('Régler stat').addStringOption(o => o.setName('name').setDescription('Statistique').setRequired(true)).addIntegerOption(o => o.setName('value').setDescription('Valeur').setRequired(true)).addStringOption(o => o.setName('character').setDescription('Perso').setAutocomplete(true)))
+        .addSubcommand(sub => 
+            sub.setName('remove-stat')
+                .setDescription('Supprimer une statistique')
+                .addStringOption(o => o.setName('name').setDescription('Nom de la stat à retirer').setRequired(true).setAutocomplete(true))
+                .addStringOption(o => o.setName('character').setDescription('Perso concerné').setAutocomplete(true))
+        )
         .addSubcommand(sub => sub.setName('token-add').setDescription('Gagner jeton').addStringOption(o => o.setName('character').setDescription('Perso').setAutocomplete(true)))
         .addSubcommand(sub => sub.setName('token-remove').setDescription('Dépenser jeton').addStringOption(o => o.setName('character').setDescription('Perso').setAutocomplete(true)))
         .addSubcommand(sub => sub.setName('settings-override').setDescription('Outrepasser règles')
