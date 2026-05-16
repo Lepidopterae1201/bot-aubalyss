@@ -8,6 +8,7 @@ const campaignCmd = require("./commands/campaign");
 const charCmd = require("./commands/character");
 const customDiceCmd = require("./commands/customDice");
 const birthdayCmd = require("./commands/birthday");
+const interactCmd = require("./commands/interact");
 
 /**
  * Gestionnaire principal des commandes Slash
@@ -67,6 +68,10 @@ module.exports = async function handleCommand(interaction, client) {
             case "birthday":
                 if (!serverID) return interaction.reply({ content: "Le module anniversaire requiert un serveur. 🎂", ephemeral: true });
                 await birthdayCmd(interaction, serverID);
+                break;
+
+            case "interagir":
+                await interactCmd(interaction);
                 break;
 
             default:
