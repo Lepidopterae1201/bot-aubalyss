@@ -252,6 +252,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
                 { name: '📜 Codex (Wiki)', value: 'wiki' },
                 { name: '📖 Livre d\'Or (Citations)', value: 'quote' },
                 { name: '🎂 Anniversaires', value: 'birthday' },
+                { name: '🎭 Interactions', value: 'interact' },
                 { name: '🛠️ Administration', value: 'admin' }
             ];
             const filtered = categories.filter(c => c.name.toLowerCase().includes(focusedValue));

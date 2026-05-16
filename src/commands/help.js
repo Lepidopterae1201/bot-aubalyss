@@ -190,7 +190,22 @@ module.exports = async (interaction) => {
         }
     );
 
-    // --- 9. ADMINISTRATION ---
+    // --- 9. INTERACTIONS ---
+    const interactDetailed = new EmbedBuilder()
+        .setColor(0xFF69B4)
+        .setTitle("🎭 Interactions Amusantes & RP")
+        .setDescription("Exprimez les émotions ou les actions de vos personnages avec des GIFs animés.")
+        .addFields(
+            {
+                name: "🎬 Commande unique",
+                value: "• **/interagir** `[action] [cible]` : Déclenche une animation dans le salon actuel avec une phrase aléatoire personnalisée."
+            },
+            {
+                name: "🌸 Liste des humeurs disponibles",
+            }
+        )
+
+    // --- 10. ADMINISTRATION ---
     const adminDetailed = new EmbedBuilder()
         .setColor(0x95A5A6)
         .setTitle("🛠️ Administration & Configuration")
@@ -217,6 +232,7 @@ module.exports = async (interaction) => {
         wiki: wikiDetailed,
         quote: quoteDetailed,
         birthday: bdayDetailed,
+        interact: interactDetailed,
         admin: adminDetailed
     };
 
@@ -234,6 +250,7 @@ module.exports = async (interaction) => {
             { name: "📜 Codex", value: "Wiki Lore", inline: true },
             { name: "📖 Livre d'Or", value: "Citations", inline: true },
             { name: "🎂 Anniv'", value: "Birthday", inline: true },
+            { name: "🎭 Actions RP", value: "Interactions", inline: true },
             { name: "🛠️ Admin", value: "Configuration", inline: true }
         )
         .setFooter({ text: "Aubalyss Bot • Système de JdR privé" });
