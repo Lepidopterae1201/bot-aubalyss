@@ -4,6 +4,9 @@ const express = require('express');
 const path = require('path');
 const handleCommand = require("./src/commands");
 const storage = require("./storage");
+const fs = require("fs")
+const jsonPath = path.join(__dirname, "./src/utils/interactions.json");
+const interactionsData = JSON.parse(fs.readFileSync(jsonPath, "utf-8"));
 
 // --- INITIALISATION DU SERVEUR D'IMAGES ---
 const app = express();
@@ -419,6 +422,25 @@ client.on(Events.InteractionCreate, async (interaction) => {
             const filtered = choices.filter(c => c.name.toLowerCase().includes(focusedValue)).slice(0, 25);
             return await interaction.respond(filtered);
         }
+
+        // Autocomplétion Interact
+        // Génération dynamique de la liste des choix pour l'autocomplétion Discord
+        const choices = Object.keys(interactionsData).map(key => ({
+            name: interactionsData[key].label,
+            value: key
+        }));
+
+        const interactCommand = new SlashCommandBuilder()
+            .setName('interagir')
+            .setDescription('Lancer une interaction rigolote avec un autre joueur')
+            .addStringOption(o => o.setName('action')
+                .setDescription('L\'action à effectuer')
+                .setRequired(true)
+                .addChoices(...choices)
+            )
+            .addUserOption(o => o.setName('cible').setDescription('Le joueur visé').setRequired(true));
+
+        module.exports = interactCommand;
     }
 });
 

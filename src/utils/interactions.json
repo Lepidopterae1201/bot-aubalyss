@@ -1,0 +1,560 @@
+{
+  "calin": {
+    "label": "🤗 Faire un câlin",
+    "phrases": [
+      "**{author}** serre tendrement **{target}** dans ses bras !",
+      "**{author}** court vers **{target}** et lui fait un énorme câlin !",
+      "**{author}** fait un câlin réconfortant à **{target}**."
+    ],
+    "gifs": [
+      "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExOWw5czN6NmtpcDhndGdiYXk1YTczOXNvcWgzenEwbDFzY2huZ2ZtaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/u9BxQbM5bxvwY/giphy.gif",
+      "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExdzBzbGM2b3hla3RlN3lxa2xteDVrN2g3aTlvMmRxMmk1ZHg3NWo1dSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/IzXiddo2twMmdmU8Lv/giphy.gif",
+      "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExNTU1Y2oxb3A5bDVkc3Q1a2dvYTN6YXZ1ZTBkdDNweGtoanh4NXhjNCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/f9EmXxglhdhAj1bo28/giphy.gif",
+      "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExOGwwNXI1NXhtbG9rZGNvYmN5ZmV1N2I4MWRuOWZhNmRhcmkxZDBxayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/llmZp6fCVb4ju/giphy.gif",
+      "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWxzZjlkeTIxeHM1N3RicGxycXV3bzFramhkb25oYzUwNHNvZ283ZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/1MI7djBqXTWrm/giphy.gif",
+      "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExNjVibTNreWwzaGdhNTk5YmllbXl3ZDVhd2VkaWdjc3A4cTUwbTkzMyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/jMGxhWR7rtTNu/giphy.gif",
+      "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExZWwyNGRrYmptNTlvNGU1Y2x6anNza2JvZnhtNDFvNmdzYzIwaGZ5ZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/9JnRMIFMYAKpaHRXRF/giphy.gif",
+      "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExNGNtbnBrZTc0MjAwYjU4cmhuZXVyY2Q2NXZlcHdydWFxMTQ4aWdtZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3oEdv4hwWTzBhWvaU0/giphy.gif",
+      "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExdmU4NGs5OXIzdjIyemt3ZGd4Nm93MWc2emI3cWY4cWczY3E2cDBreSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Vz58J8shFW6BvqnYTm/giphy.gif",
+      "https://media1.tenor.com/m/VrYw1wiHs3EAAAAd/kanna-kamui-kanna.gif",
+      "https://media.tenor.com/F2SQcVd5fMIAAAAj/hug-couple.gif",
+      "https://media1.tenor.com/m/PXiCkdg-epwAAAAd/run-hug-run.gif",
+      "https://media.tenor.com/mUF0YvN0weMAAAAj/rabbit-conejo.gif",
+      "https://media.tenor.com/A5VhCveZ_ygAAAAj/peach-and-goma-peach-goma.gif",
+      "https://media1.tenor.com/m/T0RTUOjZcb4AAAAd/hug-love.gif",
+      "https://media.tenor.com/efbi1EpFlVUAAAAj/bugcat-capoo.gif",
+      "https://media1.tenor.com/m/EMunBTIs2gwAAAAd/sar%C4%B1lmak-sar%C4%B1lma.gif",
+      "https://media.tenor.com/KZyqQiTaU_oAAAAj/bugcat-capoo.gif",
+      "https://media.tenor.com/vPmvA8SBaNoAAAAj/capoo-bugcat.gif",
+      "https://media1.tenor.com/m/cMpil6ULGjIAAAAd/hug.gif",
+      "https://media1.tenor.com/m/IlDHXvwUqH8AAAAd/cute-love.gif",
+      "https://media.tenor.com/EUyT-sWuQW8AAAAj/love.gif",
+      "https://media1.tenor.com/m/T5e1-18LL6wAAAAd/abrazo.gif"
+    ]
+  },
+  "bisou": {
+    "label": "😘 Faire un bisou",
+    "phrases": [
+      "**{author}** dépose un doux bisou sur la joue de **{target}** !",
+      "**{author}** fait un gros bisou amical à **{target}** !",
+      "**{author}** envoie plein de bisous volants à **{target}** !"
+    ],
+    "gifs": [
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYXl0ZjN2bTZmaTlibHZncGhjdTRvdHpyb281anBhb2ltN3FsZW1yZSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/KmxmoHUGPDjfQXqGgv/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYXl0ZjN2bTZmaTlibHZncGhjdTRvdHpyb281anBhb2ltN3FsZW1yZSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/h3QZAnmQ6bHMI/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3ZzMzNHBua2M2a3Nya2x5NXRneXlxeG5ra3IxbnpnZ2Yza3Vza3ptcSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/KIsQL1mbmKsl886NWU/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3NjJna3drMW4yZGlwcmNiOW1xd3B0eXVkMGQ2dWVrYjk0M2cyYmJuaiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/vhteAnlzV4XYEwSqkf/giphy.gif",
+      "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExZmxxaW9lanM2bjFnNzBzZmVjcnpyb2xzbmdjbzY4cDRjdXMxNjVubSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/10UUe8ZsLnaqwo/giphy.gif",
+      "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExNG1hb3hpZzVsdTYydGV0MThjNHBkNGJmcjd0aGhrNjVxYWVtdWtrYSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/dYfnPQ8FXSZhe/giphy.gif",
+      "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExMmVwNGdqOTJiOGZxaXRleGlvZGw2MHgzd3J4amE1a3h0bnM1N3hxYSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/wBELrJgO6ZtII/giphy.gif",
+      "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExeGQyM2phaml4aDN1bnRoY28yaTQ3dGx4Z3ZqejdueWNsOGV6N3BrMiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/eMhrcZPSa5hMA/giphy.gif",
+      "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExenRoNXJ1Mzh6dzFpbDl0Znh2ZnN5MnhncHVvODMyMjh1Y3MxYXoybiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/OuQmhmAAdJFLi/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3bmN3YjloNW9oN2Y1dHh3aXhzZmRudWQ0aXBibGw4Ymo2MjFpcnhlciZlcD12MV9naWZzX3NlYXJjaCZjdD1n/L1icatkT4ECAg/giphy.gif",
+      "https://media1.tenor.com/m/M9BdQUdZkAsAAAAd/kisses-blowing.gif",
+      "https://media1.tenor.com/m/UhRtmETvo8cAAAAd/friendship-day-flying-kiss.gif",
+      "https://media1.tenor.com/m/Xii2RL3Rk6wAAAAd/friend.gif",
+      "https://media1.tenor.com/m/-v7bdRJihO8AAAAd/bugcat-capoo-bugcat-capoo-and-tutu.gif",
+      "https://media.tenor.com/E90r971nBbIAAAAj/kiss-lip-kiss.gif",
+      "https://media.tenor.com/aEyiNHbykKAAAAAj/quby-kiss.gif",
+      "https://media1.tenor.com/m/f1xMo-cU7BQAAAAd/peach-goma-kiss-new.gifZ"
+    ]
+  },
+  "embrasser": {
+    "label": "❤️ Embrasser",
+    "phrases": [
+      "**{author}** embrasse passionnément **{target}** !",
+      "**{author}** prend le visage de **{target}** entre ses mains et l'embrasse tendrement.",
+      "**{author}** embrasse amoureusement **{target}** !"
+    ],
+    "gifs": [
+      "https://media.tenor.com/b_rlhykPQ4AAAAAj/love.gif",
+      "https://media1.tenor.com/m/wXfUjrXrdY4AAAAd/h%C3%B4n.gif",
+      "https://media1.tenor.com/m/VcR7PqtHqkkAAAAd/besos.gif",
+      "https://media.tenor.com/GCr1jmbUWLwAAAAj/kiss.gif",
+      "https://media.tenor.com/OdmWiTKioBQAAAAj/dinosaur-french-kiss.gif",
+      "https://media1.tenor.com/m/WA9iLncZE5MAAAAd/girls-love.gif",
+      "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExanZ6N3Fuc2o3Z3F3ajY1emQ0NG4yN3gyYWh3ajZkbG5wZDNneDdyaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/naAaDvbAoOYdW/giphy.gif",
+      "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExbXpsZ3JtM3ZkOXV5MDI2bTBqeHVub2hkMDdwejBydXF6a2l3YnRhdCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/udiIFmPkJQzkI/giphy.gif",
+      "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWJ3NmZ3eHhiMzRhNDVlemN5ZTltYnBqeWszMXB5cTBubWdkanFwbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/frHK797nhEUow/giphy.gif",
+      "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExdmFheHpnZngxNHZxbjV0d2U2YjBiNDF6cHR6ZHBnd2VneW13OTByNCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/CE1sk31EVmjNS/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3bnk3NDQycHZkbWZqazBkaW1xaGZrcnR3cmhhcTkwZHZ3cHN0YmZvcCZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/vB6GQ7Ogc6j4I/giphy.gif",
+      "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExbXh3Z2dpejN0Zjh3bjlkamZtb3c2ODRtenVycmp5bGxvZjVqYjJtdCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/nxNwAJqEty4py/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3OWQ4enZhZmVtbGhlNjBweWgwNGhqdmRhM2RqOGE1YXZlY2Y0NzZnaiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/MQVpBqASxSlFu/giphy.gif"
+    ]
+  },
+  "patpat": {
+    "label": "🫳 Faire un pat-pat",
+    "phrases": [
+      "**{author}** tapote doucement la tête de **{target}**",
+      "*Pat, pat...* **{author}** réconforte chaleureusement **{target}** !",
+      "**{author}** fait un petit pat-pat affectueux sur les cheveux de **{target}**."
+    ],
+    "gifs": [
+      "https://media.tenor.com/rDjBaKAo3UAAAAAj/pat-pat-pat.gif",
+      "https://media1.tenor.com/m/GU0IIlOZUQ0AAAAd/pat-pat.gif",
+      "https://media1.tenor.com/m/kott5EeUOpwAAAAd/pat-pat-pat.gif",
+      "https://media1.tenor.com/m/Tvsh9ev5H1gAAAAd/pat-dinosaurs.gif",
+      "https://media1.tenor.com/m/ewNXIT7vgfwAAAAd/pat-pat-pat.gif",
+      "https://media1.tenor.com/m/PkWttKcH1xMAAAAd/kobayashi-dragon.gif",
+      "https://media1.tenor.com/m/u10UVE5aQVkAAAAd/miss-kobayashi%27s-dragon-maid-kanna.gif",
+      "https://media.tenor.com/gpwIlA74imkAAAAj/kirby-kirby-line-sticker.gif",
+      "https://media.tenor.com/yuV5adE6ULMAAAAj/bugcat-capoo-bugcat-capoo-and-tutu.gif",
+      "https://media1.tenor.com/m/jY8tXM6lf50AAAAd/anime-spy-x-family.gif",
+      "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExcng3a2Jwam5kdGJmMTkxejJnd24wcGVqMXpkM2thbXRtZzFjdHc3NSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/N0CIxcyPLputW/giphy.gif",
+      "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExZGs4bjVuYjR1cDYweWowaG15enRpa2IxeDZ1NTFnOW5weTd0ZTVmcCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/45Lg3ECIw25Fe/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3Y2Y0MmkyYm9ndGtmbGRqMTNrbWp3OThuNHh4MGo0NGxjNGFsY2sxbiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/9iKwSux6thf1yED11F/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3Y2Y0MmkyYm9ndGtmbGRqMTNrbWp3OThuNHh4MGo0NGxjNGFsY2sxbiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/1eAv6ZRemX1iRJ19oD/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3czU0Y2NkYzc0MHdrNHB1bmNmaDVkcGU1MWtqd3M4emNkMWs2b2JpZyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/jlSBpUYxfagLnr4vNO/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3MWp5bWk5azVzN3hqcHFzMGQ2anE0YW55cDA5MzViNTA4dGR4MDhiaCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/QYd7aBe8sesYPQkouO/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3MWp5bWk5azVzN3hqcHFzMGQ2anE0YW55cDA5MzViNTA4dGR4MDhiaCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/If0qZgm7lQQQlSURAj/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3MWp5bWk5azVzN3hqcHFzMGQ2anE0YW55cDA5MzViNTA4dGR4MDhiaCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/tPsy9KOzAWCN7ewJpC/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3cnYwa3VhY3F2N2tsMWJ4cDY0bjQ3NDlpOGNwMTQ2d2dzbWxraXdqbSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/JfC7GXyGhmmLnqX4OL/giphy.gif"
+    ]
+  },
+  "bravo": {
+    "label": "👏 Féliciter",
+    "phrases": [
+      "👏 **{author}** applaudit chaleureusement **{target}** pour son action héroïque !",
+      "**{author}** félicite chaudement **{target}** ! 🎉✨",
+      "**{author}** s'incline respectueusement et crie *Bravo !* à **{target}** ! 🌟"
+    ],
+    "gifs": [
+      "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ2t5czBsd3hlejlzcmdyYXF5aW5uc2llZ2g2c2NoamM4eDBnamlyMiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ytTYwIlbD1FBu/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWNoOGM4djM0MmhsZmlvZTgzMGYyN2F5MTB5bXpmdzYxcWtya28zOSZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/kdQuvu0LtCEjxYgTcS/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOG0yamlsbWo5OHUxNTcyMnlmNWFnbzh2ejc2YXc0c21lZm43ZW5pZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/MOWPkhRAUbR7i/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOG0yamlsbWo5OHUxNTcyMnlmNWFnbzh2ejc2YXc0c21lZm43ZW5pZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/1dagNhv8Oqu6l8U3ZK/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOG0yamlsbWo5OHUxNTcyMnlmNWFnbzh2ejc2YXc0c21lZm43ZW5pZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/WVE9HNCeaKtAwPiOOF/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOG0yamlsbWo5OHUxNTcyMnlmNWFnbzh2ejc2YXc0c21lZm43ZW5pZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/tCQv89VrByDIs/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3eHJ4ajByNHpqM2cxOTQ3MGF2cDVtNWh1cHBvOGdxM3cxNjA4eHA1aCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/Swx36wwSsU49HAnIhC/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3NjJ0a3NjdGZmODNranhsbGtsdWUzeXZ6emVkN3J1dnZwdGgyeWRqZyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/7Xmgrc6ty9XlZU6h2M/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3cjB5ZTh4OXpwcjBlNnBrNWRwZXR1YzRxZzRiN25uMjZ0dXh1MWt4OCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/rzYzG31xTBFSELyGof/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3MWc0bmFna3F4MmM0aWhiMmhhcHpwam5xeHpyMzdscm42ZGtiMWF1dSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3o6Zt3AC93PIPAdQ9a/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOGl5YXVkcmJndGhkNXp0Z2FnNzZrdnZndXo4dDBiZWd5aHZnM3l4ZyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/xT77XWum9yH7zNkFW0/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOGl5YXVkcmJndGhkNXp0Z2FnNzZrdnZndXo4dDBiZWd5aHZnM3l4ZyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/vcKEsYOdjoCeJRpn95/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3eTFjbGQ4cW1pMms0bm1qZ3BycG1uNTR5cHlwdHR1cXA3Y242N2ZoMCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/D2hncA3u88gmeCFeoh/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3cXBtYmgxMDJjc3p0c2loem8zOHR4eDNlajMzdnoycmhwYmJqZHlzMiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/QBC5foQmcOkdq/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbTk5M2lqNGx3aWNuNnZ2ZzkyOHBlY2VxOGVnb3Vjb3JhY2d3cGR6eCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/lmftWb5zQqxQk/giphy.gif",
+      "https://media1.tenor.com/m/QydjyPl6g6cAAAAd/bugcat-capoo.gif",
+      "https://media.tenor.com/vsenqx_Ke90AAAAj/clap-cat.gif",
+      "https://media1.tenor.com/m/ut_gt2plNH4AAAAd/pokemon-pikachu.gif",
+      "https://media1.tenor.com/m/wx2gu8e_s5MAAAAd/trump-trump-2024.gif",
+      "https://media1.tenor.com/m/lLsyur_RJmUAAAAd/good-job.gif",
+      "https://media1.tenor.com/m/zpiWzmdcCr4AAAAd/great-job-awesome.gif"
+    ]
+  },
+  "encourager": {
+    "label": "🔥 Encourager",
+    "phrases": [
+      "🔥 **{author}** booste le moral de **{target}**",
+      "**{author}** affiche son soutien total à **{target}** !",
+      "Avec toute son énergie, **{author}** encourage **{target}**"
+    ],
+    "gifs": [
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbTk5M2lqNGx3aWNuNnZ2ZzkyOHBlY2VxOGVnb3Vjb3JhY2d3cGR6eCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/qDPg6HNz2NfAk/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN3Z1ZWpwZTh5bzdqMTQxN2xnOWF3d2p6b2Q5Y2ZnemNneHNqZXRraCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/ZHzs4mPaEWtq5uWIO1/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMWdldm9lYWU3N2RnZmc3aGc3cjc3Y3QwMm90ZXFmeHNtd3hoemxnNSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/GoT50QNVUdoyI/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMWdldm9lYWU3N2RnZmc3aGc3cjc3Y3QwMm90ZXFmeHNtd3hoemxnNSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3o7btSt2Et1GgIaDAY/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3NnRwMWNpbHZ0OHpleTRiamd6dTg1MHA1NTJ3YnBraGhiYjg3dDl4bSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/oPB3ZlZzmptWyZGA0C/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3OTlhbmNweW5jMXdpbzQybWZjcWEyYjk5bDM5MDF2ZnFkMTBkZG5qaSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/6a1DCcfAS6H1Qu1wXf/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3OG83M21jeGMwa2M5bjkydTRhb2NhNGc5cXFnMXdqa2ZoaG4yeGZibyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/9EC1okpxH360M/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3OTlhbmNweW5jMXdpbzQybWZjcWEyYjk5bDM5MDF2ZnFkMTBkZG5qaSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/TGjhNutqpcvZQH2uFl/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcXNxMDE2bzBoNmdubGJzYmlsaTB0Y2Z6a3NlbXRsOTRzMXRwY3hpZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/12XDYvMJNcmLgQ/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcXNxMDE2bzBoNmdubGJzYmlsaTB0Y2Z6a3NlbXRsOTRzMXRwY3hpZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/609o8uNjasiJO/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcXNxMDE2bzBoNmdubGJzYmlsaTB0Y2Z6a3NlbXRsOTRzMXRwY3hpZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/oxW9IXKWP2Ouk/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3cHF4cnRvcDBqeHB4bmY3MXlyanR4MTFxOW5udGd6OWt1M3M4bTNoaCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/bQJtBj0ReotNGOOGL8/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3NWp3M3FzNTk4YjZtaWIxc3dsMm9zdjVnNXp4aXBib2x4N3lndzUydCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3orif0HQh1tUcNqGgU/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3NWp3M3FzNTk4YjZtaWIxc3dsMm9zdjVnNXp4aXBib2x4N3lndzUydCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/WtbBo8AmSHZ3a/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3aHgwczc1dW0yZTBhcTNwemhlOTE2M2I0MjhsbGFqOWgzZ3VxMG44aiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/dW6SH3HDxZjbzUT0kF/giphy.gif",
+      "https://media1.tenor.com/m/duioiO-ZEqgAAAAd/trump-trump-dance.gif",
+      "https://media1.tenor.com/m/nVsnTj_elCMAAAAd/shrek-dance.gif"
+    ]
+  },
+  "cadeau": {
+    "label": "🎁 Offrir un cadeau",
+    "phrases": [
+      "🎁 **{author}** tend une jolie boîte mystérieuse à **{target}** !",
+      "Pour faire plaisir, **{author}** offre un magnifique cadeau à **{target}** ! ✨🎉",
+      "**{author}** dépose un superbe paquet cadeau devant **{target}** !"
+    ],
+    "gifs": [
+      "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExYnliM2U2dmV5OGI2bXEyaTZyOTYyMHNzbzAyaTN3Z3dpNmptMHFsYiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/aPFysvRw6KhzSuGJB9/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMGVrM3QyMm95NjE0dTNnZG16bDEzazRsaWt3emEzbWhtM2c0cXlqeSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/GZIQny7CrHHsNnG1Wd/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExd2J0bThqc25iajRqcHVydXRjOTcwZnJwMHRqMzg3ZDZsNjJ5ZXJ4MiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/tBQrJU8kVNrEZXNwEn/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3OXUzems5bnkxYzVxY29wcTRtMDI3enBzdDhhb293Z2duZTBsZ3NkOCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/dzbpWn5j0STRoIWLHW/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3NWZyZGN2dDBqemUxeXMydmdlb2tpN2QxanEyY25heG8yYm01OXdsYSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/OHhx8AdPmMtMMlqk0x/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3ODdnYTc4MTltamplbGx1ajU3dmtjYWlsOXgxa2RxaW8wbXRleXZsbyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/aUGKDwuVfH6jKnTHJ4/giphy.gif",
+      "https://media1.tenor.com/m/jGANsa9v7ZIAAAAd/gifts-spongebob.gif",
+      "https://media1.tenor.com/m/BrjAnHkBIlAAAAAd/startamilchat-sanjay-chat.gif",
+      "https://media1.tenor.com/m/_a7bcSWHSJcAAAAd/gift-gifts.gif",
+      "https://media1.tenor.com/m/qiP7ou7DCX0AAAAd/teletubbies-dipsy.gif",
+      "https://media1.tenor.com/m/IE5d4UP8sMsAAAAd/presents-gifts.gif",
+      "https://media.tenor.com/YX7fN3sYy6YAAAAj/surprising-gift-present.gif",
+      "https://media.tenor.com/Jqo1wVkMxhQAAAAj/i-got-you-a-present-ricky-berwick.gif",
+      "https://media1.tenor.com/m/2rfc1C0_YjAAAAAd/present-phoebe-buffay.gif",
+      "https://media1.tenor.com/m/Resa9UxgyAgAAAAd/pepe-christmas.gif"
+    ]
+  },
+  "nourrir": {
+    "label": "🍰 Nourrir / Donner à manger",
+    "phrases": [
+      "**{author}** donne une délicieuse béquée à **{target}** !",
+      "**{author}** partage ses rations de voyage avec **{target}** !",
+      "Hop ! **{author}** enfonce une friandise directement dans la bouche de **{target}** !"
+    ],
+    "gifs": [
+      "https://media1.tenor.com/m/ibVrP-4cKqoAAAAd/chocolate-chip-cookie-chewy.gif",
+      "https://media.tenor.com/V_hsuJ1Tfl8AAAAj/bubu-dudu-sseeyall.gif",
+      "https://media.tenor.com/pTGCXUJj5ScAAAAj/transperent-cat.gif",
+      "https://media1.tenor.com/m/BwRKl65CabcAAAAd/park-bo-young-feeding-food.gif",
+      "https://media1.tenor.com/m/xSHCZ7i02woAAAAd/food-dinner.gif",
+      "https://media1.tenor.com/m/pK1b4j6p48oAAAAd/feeding-viralhog.gif",
+      "https://media1.tenor.com/m/DoD00xLmKNUAAAAd/kawaii-anime.gif",
+      "https://media1.tenor.com/m/6HmLHs5KrrAAAAAd/kawaii-potato-potato.gif",
+      "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExenBwOHpya3JxODV4bm04bWJzd2Q3MHZmcHprZDF2NXl2YXFwZmI2dSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/JrH3p5ZyUHEV6iyvR4/giphy.gif",
+      "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExbTk5NnJmNjF0ODM4OWkwa2x3cTM3MHoxcXBlN2VibDN5N2N5N3AzcCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xT0xeMA62E1XIlup68/giphy.gif",
+      "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExbjFuOHU3aTU3Y2M3em4wbHE0ZDhzcDJ5bWQ0dmxmY3F4d2UyaWk4dCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MZX5LWZ9VrT1e/giphy.gif",
+      "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHh6ZDF4eGk4YngydHcwYTllcm93b2V2MGkyYXZqdnN5dzM1ZTlhdSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/QR7ci2sbhrkzxAuMHH/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3OGc1OWd3dmY0Zmd1azl4YThvbTZmampuYm95bXFhNHdyazJodXVkcCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3o7WItSnXGBtacU71C/giphy.gif",
+      "https://media1.tenor.com/m/UHqZCx1Jrc4AAAAd/milk-mocha.gif"
+    ]
+  },
+  "gifle": {
+    "label": "👋 Gifler",
+    "phrases": [
+      " *TCHAK !* **{author}** décoche une gifle monumentale à **{target}**",
+      "**{author}** lève la main et donne une claque magistrale à **{target}** !",
+      "Sous le coup de l'émotion, **{author}** gifle théâtralement **{target}** !"
+    ],
+    "gifs": [
+      "https://media1.tenor.com/m/FxDn1jdhtFMAAAAd/slap-slap-the-face.gif",
+      "https://media1.tenor.com/m/LHlITawhrEcAAAAd/cat-smacking-other-cat-cat.gif",
+      "https://media1.tenor.com/m/wDu33wHVM_wAAAAd/blu-zushi-black-and-white.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ2FoeXA5a3JnMG1pcXlsaXdxZzIwczZvbWR0YjhoYTVvbnZiYzdscCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/uqSU9IEYEKAbS/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ2FoeXA5a3JnMG1pcXlsaXdxZzIwczZvbWR0YjhoYTVvbnZiYzdscCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/jauNHUg3yB9ZmDtzOv/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ2FoeXA5a3JnMG1pcXlsaXdxZzIwczZvbWR0YjhoYTVvbnZiYzdscCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/9O1AmZt3f4Cup33atQ/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ2FoeXA5a3JnMG1pcXlsaXdxZzIwczZvbWR0YjhoYTVvbnZiYzdscCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/RYOYNPbKoRORepL80E/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3b3AyanJ3NDN4YjFpdzB0YjZzd2Z0OW8wOHJ0YzhpcmoyaGF6a2NzZiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/Gf3AUz3eBNbTW/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3bTVkNmY4NTZ5N2NmMTRqOG9vdzNidnBiN3ZlNDRoZG9lNW5wZ3R3diZlcD12MV9naWZzX3NlYXJjaCZjdD1n/schUjA2QKXd3NE59Yo/giphy.gif",
+      "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExYmNsbnJuazc4bG5uOGNkcm8yNDY4ZmZjY3k2ZTdnb3E3Ynhua3FueiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xUO4t2gkWBxDi/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNmc3dW1jaTYwN2Ftc2J2cWo0Z3lyNmxhcXNqeWMxbDV5aDRqMXByMiZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/xUNd9HZq1itMkiK652/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3aWV6OXNnamM5YjI4dnNyNXg2ZHQ0MHBzYW5kMDg2Mm02dHI0ZjloNSZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/Z5zuypybI5dYc/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3ZHZoaTljYTAyZDgxNnZzNmp6Nmg4OXNwNG1zczh6MnZ6MXl6aTRocSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/26BRJKtSmpQU0s0CI/giphy.gif",
+      "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExa2V2dXI4cm44OWV5ZXNobnc4eHl6aTVobHR3dzhyZTgxcGo3Y3gwcCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MdvyuBd0fdGYWmAQ35/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3aHQzeDllcWpvcjhtcHN3djJraGthc2c5Mjd5eXI0MGt5ODlvd2R5NSZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/WLXO8OZmq0JK8/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3ZWNqM2dzeXRkczF1N2k1bGkxMWwzN3ZxMzF6NDBvdm5uenFpN3cyNSZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/ExFtwLZxHg08PeDq4h/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3ZWNqM2dzeXRkczF1N2k1bGkxMWwzN3ZxMzF6NDBvdm5uenFpN3cyNSZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/1ASU8nPmBszGJswuKQ/giphy.gif",
+      "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExN2c1c2M3cTFvZDVkZGNyMnhpa2NvaG83a2tvbGE2azIwbm9pcGdyMiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/jt38YxwGTevEkFWWoY/giphy.gif",
+      "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExODg2ZHRqcncxdXgxMXlhb3U3MHM3Y210c3hiNHRhb3l5bjBsaHdudCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/10DRaO76k9sgHC/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3dmJicHVrc3k2cmZ3YzM0OHVubnlpZTQ0ZjNwaDdiNjhrODEyc3N6ZSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/vcShFtinE7YUo/giphy.gif",
+      "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZm9vbGFsbzdsbDBqc3RlNG9hczdqdTllaTVldHMydGxzaWU3eTVxeSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ESDkuJS8oy3zQRlnVE/giphy.gif",
+      "https://media1.tenor.com/m/mrFsH34h_n4AAAAd/slap-in-the-face-harlock.gif"
+    ]
+  },
+  "Fixer": {
+    "label": "👀 Fixer intensément",
+    "phrases": [
+      "Le silence s'installe... **{author}** plisse les yeux et fixe intensément **{target}** sans dire un mot.",
+      "**{author}** jette un regard lourd de suspicion à **{target}**...",
+      "**{author}** dévisage fixement **{target}**."
+    ],
+    "gifs": [
+      "https://media1.tenor.com/m/HEq6b5xZlF0AAAAd/blu-zushi-black-and-white.gif",
+      "https://media1.tenor.com/m/1XCjCIC-VUQAAAAd/gif.gif",
+      "https://media1.tenor.com/m/u6gmNC6-UsYAAAAd/yuji-stare-yuji-itadori.gif",
+      "https://media1.tenor.com/m/MiT_LXMavc0AAAAd/stare.gif",
+      "https://media1.tenor.com/m/WK1cs2WmrLwAAAAC/bruh-meme.gif",
+      "https://media1.tenor.com/m/ZsGv52SY0OAAAAAd/zuh-cat.gif",
+      "https://media1.tenor.com/m/zvq_BY8n9pwAAAAd/looking-looking-around.gif",
+      "https://media1.tenor.com/m/KAvkvolZAgMAAAAd/bro.gif",
+      "https://media1.tenor.com/m/xOwMMNIODOYAAAAd/watashi-ga-koibito-nareru-wake-nai-jan-muri-muri-muri-janakatta-watanare.gif",
+      "https://media1.tenor.com/m/hG932JlFiKoAAAAd/gangle-creepy-smile.gif",
+      "https://media1.tenor.com/m/FVbrYZq_fakAAAAd/the-harry-gold-show-harry-gold.gif",
+      "https://media1.tenor.com/m/AI1bWlSnxFcAAAAd/stare-blank-stare.gif",
+      "https://media1.tenor.com/m/vIH9BTHtXrUAAAAd/kermit-awkward.gif",
+      "https://media.tenor.com/6gHkN0NDtosAAAAj/capoo.gif",
+      "https://media1.tenor.com/m/8JSTqLq5ot8AAAAd/cute-blinking.gif",
+      "https://media1.tenor.com/m/8JSTqLq5ot8AAAAd/cute-blinking.gif",
+      "https://media1.tenor.com/m/AsZmctUBoyAAAAAd/seriously-really.gif",
+      "https://media1.tenor.com/m/qaTucUAbs_QAAAAd/umm-umm-ok.gif",
+      "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExbzV6MHFuYWN0dDJjNzdqbnVibzI3c2prbm5rYXhqZmFlY2VreXVpcCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/4w6g6yOWJYtm8/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3ZW9kZnpmbDFsYzN6cDhrYWhzaWN6NmY3MGhkYXM3cnhkc2Vsb2wweiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/qV57XdnY3xpkIRNnaZ/giphy.gif",
+      "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExcWp0bTUweGd5c2JlaTloc3BtZTRwMDQycTJxOHQ5d282eGlwZTd1ZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/F7wVlaXn6bfaKqH64M/giphy.gif",
+      "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExaWhudDV1N200ZzhmNm95YWpwOWI1azZuZjJqNzZ6bXlkenhuOGR4NyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/GrMRh6ukoIMhpkeTHM/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3ZW9kZnpmbDFsYzN6cDhrYWhzaWN6NmY3MGhkYXM3cnhkc2Vsb2wweiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/G3l2RIGtIgmIrZMSSU/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3Yjlzc3Y1M3poZzk5djRzbXFweDI3NGJlNWZia3Y2ZWdmbW82OXc5aCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/SxaPcC26Ay0ZPgpSxs/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3Yjlzc3Y1M3poZzk5djRzbXFweDI3NGJlNWZia3Y2ZWdmbW82OXc5aCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/dmZk3NzdOpllHKt251/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3MzB4dGY5cWEzY2RkaHN1dnl4ZXQ4ZHd2a21jeWZyMm9lZWJ3NGdhMyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/vtRmoEjTaZNzRqljnZ/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3MzB4dGY5cWEzY2RkaHN1dnl4ZXQ4ZHd2a21jeWZyMm9lZWJ3NGdhMyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/VqIslRSJ1N08g2iXin/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3bzJqcTMxbzdkeTIwcXQ3YTUwenZ1Ym1hNGY1cWE0bTk0aTc2ODV4cyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/XBoYoCVQNBpJe/giphy.gif",
+      "https://media.tenor.com/R4UJNrGF8hIAAAAj/approaching-capoo.gif"
+    ]
+  },
+  "mordre": {
+    "label": "😬 Mordre",
+    "phrases": [
+      "😬 *NOMNOMNOM...* **{author}** surgit de nulle part et mordille **{target}** !",
+      "**{author}** plante sauvagement ses dents dans le bras de **{target}** ! ",
+      "Sans aucune sommation, **{author}** croque un p'tit bout de **{target}** !"
+    ],
+    "gifs": [
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExd3RsY3hwb2F5M2ZtazVybGh0ZW9xaDhjM2t1cm03a2hxNHZzNnp5byZlcD12MV9naWZzX3NlYXJjaCZjdD1n/OqQOwXiCyJAmA/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExd3RsY3hwb2F5M2ZtazVybGh0ZW9xaDhjM2t1cm03a2hxNHZzNnp5byZlcD12MV9naWZzX3NlYXJjaCZjdD1n/lrMUMn9lnpaJDsvP0u/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExd3RsY3hwb2F5M2ZtazVybGh0ZW9xaDhjM2t1cm03a2hxNHZzNnp5byZlcD12MV9naWZzX3NlYXJjaCZjdD1n/NVWbq9vSYf7so85wqh/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3dW00MGRvZ3llaGtmZ3AwNmphcXM5bmtpbG1obHdmOHdkaGdjdDZzciZlcD12MV9naWZzX3NlYXJjaCZjdD1n/xBURGXnpaZ4l2/giphy.gif",
+      "https://media.tenor.com/nT8TOVv6oK8AAAAj/bite.gif",
+      "https://media.tenor.com/2x0LhnZBnGsAAAAj/capoo-cat.gif",
+      "https://media1.tenor.com/m/FM3QQr2Nq6cAAAAd/kermit.gif",
+      "https://media1.tenor.com/m/lffqEked9hwAAAAd/bite.gif",
+      "https://media1.tenor.com/m/y91DzE22_V4AAAAd/anime-bite.gif",
+      "https://media1.tenor.com/m/JEuY0WWcguIAAAAd/anime-bite.gif",
+      "https://media1.tenor.com/m/IKDf1NMrzsIAAAAd/anime-acchi-kocchi.gif",
+      "https://media1.tenor.com/m/KXEaZ6NcHAAAAAAd/anime-bite.gif",
+      "https://media1.tenor.com/m/BRKHGu4VGMUAAAAd/luffy-one-piece.gif",
+      "https://media.tenor.com/1CreAZi1XtwAAAAj/bugcat-capoo.gif"
+    ]
+  },
+  "bonk": {
+    "label": "🔨 Faire un BONK !",
+    "phrases": [
+      "🔨 *BONK !* **{author}** assomme **{target}** avec un marteau gonflable",
+      "**{author}** brandit son marteau de la justice et assène un **BONK** sur la tête de **{target}** !",
+      "Pas de bêtises ici ! **{author}** punit **{target}** avec un **BONK** bien mérité !"
+    ],
+    "gifs": [
+      "https://media1.tenor.com/m/DuN47QciYfsAAAAd/bonk-v%C3%A0o-m%E1%BA%B7t-c%C3%A1i-c%C3%A1m-bonk-anime.gif",
+      "https://media.tenor.com/FrUFy1DveuIAAAAj/bonk-doge.gif",
+      "https://media.tenor.com/jzYW7WpXyB8AAAAj/haleys-ouo.gif",
+      "https://media1.tenor.com/m/tfgcD7qcy1cAAAAd/bonk.gif",
+      "https://media.tenor.com/WQE5mJQSRRsAAAAj/bonk-hit.gif",
+      "https://media1.tenor.com/m/NS2upjfHs6wAAAAd/bonk.gif",
+      "https://media.tenor.com/LB-IRDBtCQAAAAAj/betterttv-meme.gif",
+      "https://media1.tenor.com/m/ieL54OVXn1UAAAAd/bonk-meme.gif",
+      "https://media1.tenor.com/m/kv5GNh5DBlkAAAAd/head-peck.gif",
+      "https://media1.tenor.com/m/xdQxj7A-86sAAAAd/jean-bot-king-joe.gif",
+      "https://media1.tenor.com/m/xEUwEWNdfmMAAAAd/bonk-smack.gif",
+      "https://media1.tenor.com/m/kWNnhhNd5WQAAAAd/bonk.gif",
+      "https://media1.tenor.com/m/GFR74Wnh4GEAAAAd/cat-weight-cat.gif",
+      "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExbDZzdW02c2czcm9iOTlsbnl4aG5mbzQ1MTBlNnEwbWFsZzc3M2xvdCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/30lxTuJueXE7C/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdXNlZXR1dGthZnpyODdlMWJ2YnJ3MDlsbmc4bWJrbzJrZzg3aHd0eSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/pPs4HwdYb46fWfnpje/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3YnZmNmJwb3g2MDBiYzJhMGhnd3hzN2RocXQxcHJoeXhxYjMzeXhkeiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/14lV2hMFgfAA9O/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3OXdpbXo0OWNiM2t2cmoyNGV0dnMxcm03cmVqOTh3YTVzOWM1dWlsMSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/aXsd38GhnpejDQ1TRH/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3OXdpbXo0OWNiM2t2cmoyNGV0dnMxcm03cmVqOTh3YTVzOWM1dWlsMSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/ha19NaRrwDx6uaqB91/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3amdmMzE1dzd0Mzd6ajZ0Y3c0NTRnNGZydTRtdWhoMWxpaDk1NnA0NSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/q3uDB1eaA2jEk/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYmJpeGt3aXZremh1dXNyanJuaW4xMjNnejFjYmVtcTgwa2lvYjU4NSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/xjHj7TPdbCN8I/giphy.gif",
+      "https://media.tenor.com/sEhp5Muh55wAAAAj/wojinn.gif"
+    ]
+  },
+  "secouer": {
+    "label": "🔄 Secouer",
+    "phrases": [
+      "🔄 *HÉ HO !* **{author}** secoue **{target}** vigoureusement pour le réveiller !",
+      "**{author}** secoue frénétiquement **{target}** !",
+      "Panique générale ! **{author}** secoue **{target}** dans tous les sens en criant !"
+    ],
+    "gifs": [
+      "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZHo1NXVkMWwxcWZneG93dTNmNmJ6NjM0bzEwYjg5ajgwYzhkOXV2MyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/slbQo8QFOUi1W/giphy.gif",
+      "https://media.tenor.com/BAnNLClKjPMAAAAj/shaking-bunny.gif",
+      "https://media1.tenor.com/m/sLBE5QOK_VAAAAAd/cute-love.gif",
+      "https://media1.tenor.com/m/zeVpsw0onDcAAAAd/wake-up-come-on.gif",
+      "https://media.tenor.com/SzjZCjI1kZQAAAAj/bubu-bubu-dudu.gif",
+      "https://media1.tenor.com/m/rWM_ZEf8ztUAAAAd/shake-shakes-you-violently.gif",
+      "https://media1.tenor.com/m/rEA4u8BXiVEAAAAd/why-shake.gif",
+      "https://media1.tenor.com/m/Rv2CSu5AaxcAAAAd/christina-christina-wako-yamato.gif",
+      "https://media1.tenor.com/m/xRa2LwrjHhUAAAAd/hanako-kou.gif",
+      "https://media1.tenor.com/m/ZAY9AnbDN7cAAAAd/shaking.gif",
+      "https://media1.tenor.com/m/g8VMwODOJcgAAAAd/what-crazy.gif"
+    ]
+  },
+  "taire": {
+    "label": "🤫 Faire taire",
+    "phrases": [
+      "*CHUT !* **{author}** pose un doigt sur les lèvres de **{target}** pour lui intimer le silence.",
+      "**{author}** plaque rapidement une main sur la bouche de **{target}** avant qu'il ne dise une bêtise !",
+      "**{author}** fait signe à **{target}** de se taire immédiatement !"
+    ],
+    "gifs": [
+      "https://media1.tenor.com/m/sVfKmv4eDSgAAAAd/silence.gif",
+      "https://media1.tenor.com/m/Tbfzk_1tHWwAAAAd/silent-silence.gif",
+      "https://media1.tenor.com/m/iqBQYd8xmdQAAAAd/shhh-shush.gif",
+      "https://media1.tenor.com/m/xrKVQjzggNIAAAAd/shh-cats.gif",
+      "https://media1.tenor.com/m/UpTn-qIQXlcAAAAd/joe-coin-joe.gif",
+      "https://media1.tenor.com/m/06uabf9J3HAAAAAd/shush-shut.gif",
+      "https://media1.tenor.com/m/dcamZYmCrI0AAAAd/dog-meme.gif",
+      "https://media1.tenor.com/m/S5KBwgPm18kAAAAd/days-of-our-lives-dool.gif",
+      "https://media1.tenor.com/m/OJTrDyPVBGkAAAAd/shut-up-quiet.gif",
+      "https://media1.tenor.com/m/gPEixxL4f-YAAAAd/quiet-be-quiet.gif",
+      "https://media1.tenor.com/m/XjavsZ1vwugAAAAd/shut-up-shut-mouth.gif",
+      "https://media1.tenor.com/m/rZ8R9kDcrnQAAAAd/talking-too-much.gif",
+      "https://media.tenor.com/3OA7aZPWbKAAAAAj/jason-earls-mute.gif",
+      "https://media.tenor.com/yser8oebPx0AAAAj/mr-dwip-dwip.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYmNhMDF3bzlrOGN1NXA1dXAwdzVreDFlNm5hd2g0dmllc3k5NmJkMyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/l41YrI2G6EXpqXbig/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYmNhMDF3bzlrOGN1NXA1dXAwdzVreDFlNm5hd2g0dmllc3k5NmJkMyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/Nl3TNvZJb6t23J172M/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZm50NDF2emJyMzA2ZTd1M2U0OTc5dWtsNGVveHZyZGx0OHVpaXhueSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/PXzDFmT5j1Qh3CoYjS/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMzN0YmxwN2h3Zmh6MHJwNXJmMmNqcHNzcnQwYWtibXJ1MzJ6bGp4cyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3o7TKpcUg5RvhzNy6Y/giphy.gif",
+      "https://media1.tenor.com/m/bPbBf1jKJd4AAAAd/jdg-joueur-du-grenier.gif",
+      "https://media1.tenor.com/m/iV0EWeQvsKMAAAAd/ponce-shut-up.gif",
+      "https://media1.tenor.com/m/N2oNHVjG-gIAAAAd/jdg-harry-potter.gif",
+      "https://media.tenor.com/9MPEI18N7LQAAAAj/shhh-stop.gif",
+      "https://media1.tenor.com/m/RhY6Jc9QP0UAAAAd/ta-gueule-les-kassos.gif",
+      "https://media1.tenor.com/m/r-sqO5P_R3wAAAAd/ta-gueule-fanta.gif",
+      "https://media1.tenor.com/m/yxD4AKQChhwAAAAd/virgin-tonic-poupala.gif",
+      "https://media1.tenor.com/m/rk0fEHYC_R8AAAAd/balthazar-kaamelot.gif",
+      "https://media1.tenor.com/m/axj3x9wrURsAAAAd/kaamelott-arthur.gif",
+      "https://media1.tenor.com/m/IvGGF38f2g4AAAAd/kaabot-kaamelott.gif"
+    ]
+  },
+  "saluer": {
+    "label": "👋 Saluer / Dire bonjour",
+    "phrases": [
+      "👋 **{author}** fait un grand signe de la main envers **{target}** !",
+      "**{author}** fait une élégante révérence pour saluer **{target}**.",
+      "**{author}** sourit et dit un grand bonjour à **{target}** ! 😊"
+    ],
+    "gifs": [
+      "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExcDk3bnppem5jaTNwaXhtbTdnMDk3aWo0aXRlZ3htcmUxOHNsejhpaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/LPFNd1AJBoYcVUExmE/giphy.gif",
+      "https://media1.tenor.com/m/E375WGeBP60AAAAC/captain-harlock-harlock.gif",
+      "https://media1.tenor.com/m/pUMecdbDWnwAAAAd/heyy-hey.gif",
+      "https://media1.tenor.com/m/yWVf2FLzOgcAAAAd/hi-forrest.gif",
+      "https://media1.tenor.com/m/tUYVANzqtGoAAAAd/hello.gif",
+      "https://media1.tenor.com/m/nWTrfV2b8lgAAAAd/insideout-joy.gif",
+      "https://media1.tenor.com/m/Ix1Ma2zAY4UAAAAd/anxiety-inside-out.gif",
+      "https://media1.tenor.com/m/HawE6BYIm_oAAAAd/bh187-spongebob.gif",
+      "https://media1.tenor.com/m/SabB2BjUcCEAAAAd/jim-carrey-salute.gif",
+      "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExeDVnZjNoMjdheXhreHV1MzQ2cTdxODdzOTV6N2Zidzh1NnpnZnd4eiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/IThjAlJnD9WNO/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOTZpbDV0cWd3c2hseGJwYzd0cGdyaGl6YzlncGVzNThyajRjMjc2eCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/S2IfEQqgWc0AH4r6Al/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOTZpbDV0cWd3c2hseGJwYzd0cGdyaGl6YzlncGVzNThyajRjMjc2eCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/brsEO1JayBVja/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOTZpbDV0cWd3c2hseGJwYzd0cGdyaGl6YzlncGVzNThyajRjMjc2eCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/BYfIYmnuYGTgav3jJh/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOTZpbDV0cWd3c2hseGJwYzd0cGdyaGl6YzlncGVzNThyajRjMjc2eCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3o7budMRwZvNGJ3pyE/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3NWZqZjFodWF0eGpxZjF5OXpvbXJhaHJoODkzaGN3c3puZWkzY3hjdSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/1kJxyyCq9ZHXX0GM3a/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3aHh5empxbnB4aTdkbWduaGV6Yzg1N2Y5cHFuZm4wb2xqeXpzMmZpbCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/CQ6KciDIHSBpu/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3dWRiZTZ6MjhlZGtmZGhuN212OGwwcWcwMWhyYW1kbXRwbjU2OWRrMyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/fX5cZemSfX1cMZYuUJ/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3bHJ6YzhxZm9yOXNya3JucGliaHk0MmQ5ZXdpMnJ6ZDRxMWw5ZWxueCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/lLkFUuaqlh7dyTKR8K/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNmRyeHhhenN0cmFvazd6a2xyNmoxZTZteDEyMjZxdjkwcTQyNXQ3NCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/vFKqnCdLPNOKc/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3YnplOWJ6Ym94d3B2bHI1b2l2ZTZkd2dtMzdhem5oNXk1aHA0c3dpeSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/QYkX9IMHthYn0Y3pcG/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3YnplOWJ6Ym94d3B2bHI1b2l2ZTZkd2dtMzdhem5oNXk1aHA0c3dpeSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/OnnUZxcHsbBN6/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3a2dtd2J3Y2RrcG5iMmp2cjJhbW9ob3hlYnhic2Q2eWx4amk2ZTFrbyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/PfHrNe1cSKAjC/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3OXhmNHRxdGwxaTVwZXQyYjVzMjdtaTJ4eDU1aHBocnAxNmljNWkyaCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/LgoXiq4RwRydNOQUzl/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3YTV1eHd0NTNsazloMmlycmV2OTRsaWd4ZHk2bnl4NGJqZHlmbnc4OSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/adRst5zprCop5oWqag/giphy.gif",
+      "https://media1.tenor.com/m/CebzjX5Yq3EAAAAd/kaamelott-arthur.gif",
+      "https://media1.tenor.com/m/Jx8-kqEYfKcAAAAd/kaamelott-leodagan.gif"
+    ]
+  },
+  "menacer": {
+    "label": "⚔️ Menacer",
+    "phrases": [
+      "⚔️ L'ambiance devient glaciale... **{author}** s'approche et menace ouvertement **{target}** !",
+      "**{author}** pointe une arme vers **{target}** avec un regard noir...",
+      "**{author}** fait comprendre à **{target}** qu'il joue un jeu très dangereux."
+    ],
+    "gifs": [
+      "https://media1.tenor.com/m/Wn_wzsEsOP8AAAAd/kaamelott-maitre.gif",
+      "https://media1.tenor.com/m/9Pxujs1XdpkAAAAd/gru-gun.gif",
+      "https://media1.tenor.com/m/jI9pr6jQgFAAAAAd/krabby-o-mondays-human-resources-human-resources.gif",
+      "https://media.tenor.com/8InTyX-fzM8AAAAj/safelyendangered-safely-endangered.gif",
+      "https://media.tenor.com/d03G7ilvj9QAAAAj/pop-team-epic-popuko.gif",
+      "https://media.tenor.com/YgTn2D_8444AAAAj/wanna-die-knife.gif",
+      "https://media1.tenor.com/m/I3urg6jb9kIAAAAd/licking-knife-crabby-crab.gif",
+      "https://media1.tenor.com/m/AEHha98NJKwAAAAd/kirby-gun.gif",
+      "https://media.tenor.com/R3sQijHypMwAAAAj/juggling-knives-crabby-crab.gif",
+      "https://media1.tenor.com/m/eihk0caEbNsAAAAd/word-girl-wordgirl.gif",
+      "https://media.tenor.com/NWidGesI01YAAAAj/threatening-threaten.gif",
+      "https://media1.tenor.com/m/lrUnz9S4pYAAAAAd/kaamelott-perceval.gif",
+      "https://media1.tenor.com/m/8M44mJnnRwsAAAAd/kaamelott-leodagan.gif",
+      "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExeWd1cmd1MHBjZzB6cmQ3MTg4MWU1cjJycDY3bHVtNnd6aW1zaDNndyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/kf8lUhHQnc2DuA6MzI/giphy.gif",
+      "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExYTZpY3hlc2V6Zmt3emJhaWFxZDRlOHQwb2l1eWNlaWlrd3h3ZWQ5eiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/LUYdflBIMBje6l55tF/giphy.gif",
+      "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExcWozZGx2c3M0bTV1dmM0aWxvNjA4em1ncXd5MXQzamZoYm1udTdsNSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/jdivy0MdwKnOPnlM1v/giphy.gif",
+      "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExN242dmRxcms3c21jMm5odHFtcm5tcmk4M3g0OXZnb3V5MTFsbjFlNiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/UO7N9sl2tbJNdk9Z4J/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3NTNxcTh5NXkwaWM1N3p5Z2Nqemg1YnZmbTduaDMzMzU1Y2dyNTcxMyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/K6uUcxrNET3x8kzj83/giphy.gif",
+      "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExNXM1N3lidnZnajFqbTlzaWM4ZGw2N3J0bDljOHU2MnVzOGxxajJhOCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/scqBC6OMhVMTKW8nZV/giphy.gif",
+      "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExbjNtZnF5NnZtbTk5ZDRnb3JjdWJ5ZTdrZjhmMnAydWRlcWZ5amN4byZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/aJGfMCrT26V1EQJYMs/giphy.gif",
+      "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExZDNkZ2o0anduajlvMWVva3ZjZ2ducWtwNnduNDdvOGhmcmNvNDR5dyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/pIJCWiCLxiUYOjRnML/giphy.gif",
+      "https://media1.tenor.com/m/l5URyKeqmvAAAAAd/solo-leveling-sung-jin-woo.gif",
+      "https://media1.tenor.com/m/q9llNrQ8saAAAAAd/shinobu-kocho-looking.gif",
+      "https://media1.tenor.com/m/I1yOL9LA98IAAAAd/family-guy-stewie.gif"
+    ]
+  },
+  "sort": {
+    "label": "✨ Jeter un sort",
+    "phrases": [
+      "**{author}** dessine des runes lumineuses dans l'air et jette un sort à **{target}** !",
+      "Des étincelles magiques jaillissent des doigts de **{author}** et enveloppent complètement **{target}** !",
+      "**{author}** marmonne une incantation ésotérique... Une lueur étrange frappe **{target}** de plein fouet !"
+    ],
+    "gifs": [
+      "https://media1.tenor.com/m/Hkz2iMKdn50AAAAd/kuzco-vieux-lama-qui-pue.gif",
+      "https://media1.tenor.com/m/MfF2zQqxnB0AAAAd/cat-wizard.gif",
+      "https://media1.tenor.com/m/1KlOIMvSBXAAAAAd/illustration-magical.gif",
+      "https://media.tenor.com/EIuCCwMq9TUAAAAj/abracadabra-avada.gif",
+      "https://media1.tenor.com/m/YLpCC3Rou28AAAAd/abracadabra.gif",
+      "https://media1.tenor.com/m/41-P_ouzMb0AAAAd/wizard-battle-magician.gif",
+      "https://media1.tenor.com/m/RR2vpm4rEOIAAAAd/elmo-fire.gif",
+      "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ3U1bWR3M2hxM25tcGk3NjY5aXd2aDgwam1iMHhxbXJkOHN6NDNzbyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/WqLPZv09aqBx3qQsXU/giphy.gif",
+      "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExNzZmcjVmaWtlNG1obzd4bGY1bDBhdHhvNHZkbTR4MjI2Z2I5bTV5NCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/wJ5n3xTn0JAt93vb2e/giphy.gif",
+      "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExdm5oNmY1bmg0Y2RzbWNjZThmYXVzdTRsMzgxZXZndjhmcjdvYmdhaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/4nZzWhDbuCofokdMDa/giphy.gif",
+      "https://media1.tenor.com/m/uX8RUdk-an4AAAAd/megumin-explosion.gif",
+      "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExbHl5bjgydXU1NW8xMmcya3JnMnJ6cmF3bjV2M3N1aXdvdThpOWF5YyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l0ExsgrTuACbtPaqQ/giphy.gif",
+      "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaTluMnUxdXJ0emx5eWlxMDR0NnR6YXJ3MGdieGVyNnM4amVydWpoMiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/FzuzNbSQ9YJ7S4LmhH/giphy.gif",
+      "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExczZoOHR2eDhveHJod3VodDZ0eGZwNnFzcWdycGppeGh6aXRjNjVjNCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/mEED7Ku3XGQuai1U6h/giphy.gif",
+      "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExOTZ1N3o5ZHh0cTZsM2s0OTdzb2Q2MzQ1ZG11aHVwdTJmd250MGdqaiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/9w9q5c7JmkVEGq7X9s/giphy.gif",
+      "https://media1.tenor.com/m/HIrcegg2RH4AAAAd/cat-magic.gif",
+      "https://media1.tenor.com/m/43OhyWnm9CcAAAAd/critical-failure-baldur%27s-gate-3.gif"
+    ]
+  },
+  "tirer": {
+    "label": "🎯 Tirer sur",
+    "phrases": [
+      "*PAN !* **{author}** tire sans hésiter sur **{target}** !",
+      "**{author}** décoche un tir précis sur **{target}** !",
+      "Dans un réflexe fulgurant, **{author}** ouvre le feu sur **{target}** !"
+    ],
+    "gifs": [
+      "https://media1.tenor.com/m/Ww2cWshr1WwAAAAd/kermit-gun.gif",
+      "https://media1.tenor.com/m/AoJ70uW9alEAAAAd/shooting-boss-hog-rick.gif",
+      "https://media.tenor.com/fR-Q0eFaPl8AAAAj/water-gun-pew-pow-pew.gif",
+      "https://media.tenor.com/mF4BL4lccy4AAAAj/xmen-vs.gif",
+      "https://media1.tenor.com/m/YwNW00CUjbQAAAAd/avgn-angry-videogame-nerd.gif",
+      "https://media.tenor.com/wzr6MX6hjjIAAAAj/pepega-pepe.gif",
+      "https://media1.tenor.com/m/wqU95TuK1s4AAAAd/babycake-fire-gun-bsc-crypto-pancakeswap.gif",
+      "https://media1.tenor.com/m/NjOXB1GRkiAAAAAd/shooting-sui.gif",
+      "https://media1.tenor.com/m/3gus0SGhiEIAAAAd/cool-beans.gif",
+      "https://media1.tenor.com/m/1s9L3UYhk7gAAAAd/danny-devito-its-always-sunny-in-philadelphia.gif",
+      "https://media1.tenor.com/m/oqd3qbBLbnAAAAAd/jazz-emu-jazzemu.gif",
+      "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExNWYwdWlzaHRuOHBwNWZpamN3cTQ5aTJzdDkxY3hmbng0aHd1MWVseCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/XvQXEi09zfmcE/giphy.gif",
+      "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExMDEzeDdjbGU5a2lyejlteHptNmd6dnNteHpzcDJmaHEwZHhqZjhkaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ntoC59BF4CRqM/giphy.gif",
+      "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExemlwN243MmtubnNoanluNDM0azhkcGlocDRodzE3MTJ3bjVxMTVyMCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/CnSegjrsgP4UU/giphy.gif",
+      "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWxocXQ1OHU3OWRiMGN3aWg1cG5vazRxdmlva2V2dHRxb2l2azczMCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l2JJoqg4FgZQtayxW/giphy.gif",
+      "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGFxZjk5eGVlODNrNHk5Mjc0eTBnc2hlMDB5M29laTlyODBnanJmayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xT9DPAvHQcB2Ck3bLa/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYXFwMWR3bHo4MWY5eHI3aGhhY3doOGppdmJlaWx0N3FtOHpwN3Q2ZiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/xCM0GuXe7bb7a/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3cWZwcWI1OXY3anRoYTNkMjlncnZsZTRubnh6OHlwNjRmdnZucmozYSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/RH1vwJMdudV7i/giphy.gif",
+      "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExZW9jOGEzeWlldXR5MTEyMjJ0ZnRxdzI1eXJ6M3U4YWZqenF3bTFqYiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/KBzytdBIz2mOAWVC0x/giphy.gif",
+      "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExcHhhaGw1MmttbXNyZDJqbjdxcW5qdzk3aG9iaDB6YXk5Zjh0eGo5NyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/T7ecvP0yep9CB79mtC/giphy.gif"
+    ]
+  },
+  "ignorer": {
+    "label": "🙈 Ignorer",
+    "phrases": [
+      "**{author}** tourne ostensiblement le dos à **{target}** et fait mine de n'avoir absolument rien entendu.",
+      "Le vent souffle... **{author}** lève les yeux au ciel et ignore royalement la présence de **{target}** !",
+      "**{author}** siffle innocemment en regardant ailleurs, décidant que **{target}** n'existe tout simplement plus."
+    ],
+    "gifs": [
+      "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExN2M5dnIxMHY5Z2NtNjRrbGY4b3hpNmk5NTdyaG0zN2JtcDNldHBzdyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/IfeBLe1xqGHNZU6LOL/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZjlkMHYwNGZqdG5ocmkycDhsbWNxZG1ubW94NGh2NDRpcHJvZ2VyaSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/IdmfEtnMWPzOg/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZjlkMHYwNGZqdG5ocmkycDhsbWNxZG1ubW94NGh2NDRpcHJvZ2VyaSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/G5Joz9CogWauYfFtln/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbTU5YnhhbG1vOTF1bm9lbzZsem1ydzY1eHEwdzFnY21kaDV3c2ZudyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/XVftOpSp4QLEk/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3bTI0MmFzaW91Y2JuZ3VhenA2eTcxNjNwbWgya3V3MWY3aWdvM2Y2ZiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/b3aA1UkFdfaM0/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3cml0cmFkdXFqbDh6MjZybTh6ZDR2dzNsMXZsNmJ1dXVmeGZjZDNhNyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/LYd6egapI9wLzvBPGq/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3NWJsemN2ODl6bmh2eGlpOGdmNzgyYTNjaGwxb3UyNnl0aGpkd3h2ZiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/zZk9iJDE4Iicx6idbU/giphy.gif",
+      "https://media1.tenor.com/m/O1k9lRn5WKAAAAAd/message-read.gif",
+      "https://media.tenor.com/ZvScD41pt3QAAAAj/capoo-bugcat.gif",
+      "https://media1.tenor.com/m/8V5_7dB1jsYAAAAd/capoo-waiting.gif",
+      "https://media.tenor.com/W8kIloWhDXcAAAAj/capoo-bugcat.gif",
+      "https://media1.tenor.com/m/9coKuOO5_FwAAAAd/dog-rolling-up-window-dog-window.gif",
+      "https://media1.tenor.com/m/vDNUznOM_EIAAAAd/donald-duck-talk-to-the-hand.gif",
+      "https://media.tenor.com/3AH006cu3mYAAAAj/i-cant-hear-you-eric-cartman.gif",
+      "https://media.tenor.com/dVfO4wEISWcAAAAj/covid-covid19.gif",
+      "https://media1.tenor.com/m/39dYaYB_SwUAAAAd/cat.gif",
+      "https://media1.tenor.com/m/jJ7kZCYL4tkAAAAC/parle%C3%A0ma-main-fatal-bazooka.gif"
+    ]
+  }
+}

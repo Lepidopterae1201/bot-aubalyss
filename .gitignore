@@ -12,6 +12,8 @@ data.json
 # Fichiers uploadés
 # On ne versionne pas les images envoyées par les utilisateurs
 uploads/
+dashboard/
+
 
 # Logs
 npm-debug.log*

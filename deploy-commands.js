@@ -4,7 +4,30 @@
  */
 
 const { REST, Routes, SlashCommandBuilder } = require('discord.js');
+const fs = require('fs');
+const path = require('path');
 require('dotenv').config();
+
+// --- CHARGEMENT DYNAMIQUE DES INTERACTIONS ---
+let interactChoices = [];
+try {
+    const jsonPath = path.join(__dirname, 'src/utils/interactions.json');
+    if (fs.existsSync(jsonPath)) {
+        const rawData = fs.readFileSync(jsonPath, 'utf-8');
+        const interactionsData = JSON.parse(rawData);
+
+        // Map les clés du JSON pour le format de choix de l'API Discord
+        interactChoices = Object.keys(interactionsData).map(key => ({
+            name: interactionsData[key].label,
+            value: key
+        }));
+        console.log(`✨ Commande /interagir : ${interactChoices.length} actions détectées dans le JSON.`);
+    } else {
+        console.warn("⚠️ Fichier interactions.json introuvable au chemin spécifié.");
+    }
+} catch (error) {
+    console.error("❌ Impossible de charger dynamiquement les choix d'interactions :", error);
+}
 
 const commands = [
     
@@ -211,6 +234,22 @@ const commands = [
     .addSubcommand(sub => sub.setName('remove').setDescription('Supprimer mon anniversaire'))
     .addSubcommand(sub => sub.setName('setup-time').setDescription('Heure annonce').addIntegerOption(o => o.setName('hour').setDescription('Heure').setRequired(true)).addIntegerOption(o => o.setName('minute').setDescription('Minute').setRequired(true)))
     .addSubcommand(sub => sub.setName('list').setDescription('Calendrier').addBooleanOption(o => o.setName('public').setDescription('Public ?'))),
+
+    // --- CATEGORIE : INTERACTIONS ---
+    new SlashCommandBuilder()
+    .setName('interagir')
+    .setDescription('Lancer une interaction rigolote ou RP avec un autre joueur')
+    .addStringOption(option => 
+        option.setName('action')
+            .setDescription('L\'action à effectuer')
+            .setRequired(true)
+            .addChoices(...interactChoices)
+    )
+    .addUserOption(option => 
+        option.setName('cible')
+            .setDescription('Le joueur visé')
+            .setRequired(true)
+    )
 
 ].map(command => command.toJSON());
 
