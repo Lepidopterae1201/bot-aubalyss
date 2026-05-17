@@ -4,21 +4,16 @@ const path = require("path");
 
 /**
  * Adapte l'URL du GIF spécifiquement pour Discord.
- * Si c'est un lien brut media.tenor.com (parfait pour le dashboard), 
- * on le transforme en lien de page tenor.com/view pour que Discord l'affiche correctement.
+ * Convertit le lien media.tenor.com vers le CDN alternatif c.tenor.com que Discord 
+ * arrive à prévisualiser sans bloquer, tout en gardant ton JSON intact pour ton dashboard !
  * @param {string} url - L'URL du GIF issue du JSON
  * @returns {string} - L'URL adaptée pour l'embed Discord
  */
 function cleanGifUrlForDiscord(url) {
     if (url.includes("media.tenor.com")) {
-        // Un lien media ressemble à : https://media.tenor.com/ID/nom-du-gif.gif
-        // On le transforme en : https://tenor.com/view/nom-du-gif-gif-ID
-        const parts = url.split('/');
-        if (parts.length >= 5) {
-            const id = parts[3]; // L'identifiant unique
-            const filename = parts[4].replace('.gif', ''); // Le nom du fichier sans l'extension
-            return `https://tenor.com/view/${filename}-${id}`;
-        }
+        // On remplace 'media.tenor.com' par 'c.tenor.com', le CDN historique 
+        // que l'analyseur d'embed de Discord accepte et anime nativement à 100%
+        return url.replace("media.tenor.com", "c.tenor.com");
     }
     return url;
 }
@@ -33,7 +28,7 @@ module.exports = async (interaction) => {
     // Sécurité amicale : Éviter les interactions avec soi-même (c'est plus drôle à plusieurs !)
     if (targetUser.id === interaction.user.id) {
         return interaction.reply({ 
-            content: "C'est un peu triste de faire ça tout seul... Choisis un autre joueur à embêter !", 
+            content: "🥺 C'est un peu triste de faire ça tout seul... Choisis un autre joueur à embêter !", 
             flags: [MessageFlags.Ephemeral] 
         });
     }
@@ -66,7 +61,7 @@ module.exports = async (interaction) => {
         const randomPhrase = currentAction.phrases[Math.floor(Math.random() * currentAction.phrases.length)];
         const randomGif = currentAction.gifs[Math.floor(Math.random() * currentAction.gifs.length)];
 
-        // Conversion magique de l'URL brute pour qu'elle s'affiche sur Discord
+        // Conversion magique de l'URL brute pour le moteur d'embed de Discord
         const discordReadyGif = cleanGifUrlForDiscord(randomGif);
 
         // 4. Remplacement dynamique des balises {author} et {target}
