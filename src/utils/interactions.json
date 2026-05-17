@@ -439,7 +439,8 @@
       "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3OXhmNHRxdGwxaTVwZXQyYjVzMjdtaTJ4eDU1aHBocnAxNmljNWkyaCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/LgoXiq4RwRydNOQUzl/giphy.gif",
       "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3YTV1eHd0NTNsazloMmlycmV2OTRsaWd4ZHk2bnl4NGJqZHlmbnc4OSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/adRst5zprCop5oWqag/giphy.gif",
       "https://c.tenor.com/CebzjX5Yq3EAAAAd/tenor.gif",
-      "https://c.tenor.com/Jx8-kqEYfKcAAAAd/tenor.gif"
+      "https://c.tenor.com/Jx8-kqEYfKcAAAAd/tenor.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ3RvNndpaXVscmc0dHppdDV2d255Y3djMGY1eWtmdnh4bzBvMjFzZiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/58bgHbYwLlCM0/giphy.gif"
     ]
   },
   "menacer": {
@@ -585,6 +586,37 @@
       "https://c.tenor.com/ihN6WNKB1bgAAAAd/tenor.gif",
       "https://media.tenor.com/eEmp7uiOmDYAAAAj/ben-jammins-real-recognize-real.gif",
       "https://c.tenor.com/v7RtJYDVWgIAAAAd/tenor.gif"
+    ]
+  },
+  "remercier": {
+    "label": "🙏 Remercier",
+    "phrases": [
+      "**{author}** remercie chaleureusement **{target}** pour son aide précieuse !",
+      "**{author}** affiche un grand sourire et dit un immense merci à **{target}** !",
+      "**{author}** remercie infiniment **{target}**.",
+      "**{author}** envoie toutes ses bonnes ondes et un grand merci à **{target}** !"
+    ],
+    "gifs": [
+      "https://c.tenor.com/IRXV5uXVTqMAAAAC/tenor.gif",
+      "https://c.tenor.com/VccdABiHXqUAAAAC/tenor.gif",
+      "https://c.tenor.com/L30xqxi-6L4AAAAC/tenor.gif",
+      "https://media.tenor.com/MU-pivfywlgAAAAi/thank-you-kawaii-potato.gif",
+      "https://media.tenor.com/nQRCsVK6NMQAAAAi/thank-you-happy.gif",
+      "https://c.tenor.com/EbxAA-rZG2oAAAAC/tenor.gif",
+      "https://media.tenor.com/4AkmBc0Tc5oAAAAi/thanks-thank-you.gif",
+      "https://c.tenor.com/NPWpWJoSGzcAAAAC/tenor.gif",
+      "https://c.tenor.com/eS6dRCLHoPUAAAAd/tenor.gif",
+      "https://c.tenor.com/OqHq3sveptwAAAAC/tenor.gif",
+      "https://c.tenor.com/3gfPy4dui6kAAAAC/tenor.gif",
+      "https://c.tenor.com/zwHkUtakJ_QAAAAC/tenor.gif",
+      "https://c.tenor.com/ZvVsoWZvgoIAAAAC/tenor.gif",
+      "https://c.tenor.com/2tDGmi6mgDEAAAAd/tenor.gif",
+      "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExMGx2NjQxcjE4NzlyYzVhbjllbHpuYjY5dm9tbG13ejNoOG01N2xnNyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/1D7ryE8SDYuq8kGGGQ/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExb2t2c3lleTQzc2FiNmJtaDVibjJpZHdncDUwc28wOXRjazhnb2lyeiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/xIJLgO6rizUJi/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3cDNiY3Vkc3c4Y2ZidHRvb3FvMmNvcWU4OGlpZHl3NzAwN2MzbjlnbyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/TlK63EXvLD0en57UJDa/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZjA0b3R2NmI4Y3JldWZjYzBrdjh0NThsdm5mZDlmN3gyYXJzODVsYyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/i21tixUQEE7TEqwmYa/giphy.gif",
+      "https://media.tenor.com/gcXoAsE-WGQAAAAi/funny-animals-cat.gif",
+      "https://c.tenor.com/VqgTVOpfCwEAAAAd/tenor.gif"
     ]
   }
 }
