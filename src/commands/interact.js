@@ -3,13 +3,22 @@ const fs = require("fs");
 const path = require("path");
 
 /**
- * Nettoie et formate automatiquement les liens Tenor pour forcer l'affichage de l'image brute
- * @param {string} url - L'URL du GIF à vérifier
- * @returns {string} - L'URL nettoyée
+ * Adapte l'URL du GIF spécifiquement pour Discord.
+ * Si c'est un lien brut media.tenor.com (parfait pour le dashboard), 
+ * on le transforme en lien de page tenor.com/view pour que Discord l'affiche correctement.
+ * @param {string} url - L'URL du GIF issue du JSON
+ * @returns {string} - L'URL adaptée pour l'embed Discord
  */
-function cleanGifUrl(url) {
-    if (url.includes("tenor.com/view/") && !url.endsWith(".gif")) {
-        return `${url}.gif`;
+function cleanGifUrlForDiscord(url) {
+    if (url.includes("media.tenor.com")) {
+        // Un lien media ressemble à : https://media.tenor.com/ID/nom-du-gif.gif
+        // On le transforme en : https://tenor.com/view/nom-du-gif-gif-ID
+        const parts = url.split('/');
+        if (parts.length >= 5) {
+            const id = parts[3]; // L'identifiant unique
+            const filename = parts[4].replace('.gif', ''); // Le nom du fichier sans l'extension
+            return `https://tenor.com/view/${filename}-${id}`;
+        }
     }
     return url;
 }
@@ -24,7 +33,7 @@ module.exports = async (interaction) => {
     // Sécurité amicale : Éviter les interactions avec soi-même (c'est plus drôle à plusieurs !)
     if (targetUser.id === interaction.user.id) {
         return interaction.reply({ 
-            content: "🥺 C'est un peu triste de faire ça tout seul... Choisis un autre joueur à embêter !", 
+            content: "C'est un peu triste de faire ça tout seul... Choisis un autre joueur à embêter !", 
             flags: [MessageFlags.Ephemeral] 
         });
     }
@@ -57,8 +66,8 @@ module.exports = async (interaction) => {
         const randomPhrase = currentAction.phrases[Math.floor(Math.random() * currentAction.phrases.length)];
         const randomGif = currentAction.gifs[Math.floor(Math.random() * currentAction.gifs.length)];
 
-        // Correction automatique du lien si c'est du Tenor classique
-        const cleanGif = cleanGifUrl(randomGif);
+        // Conversion magique de l'URL brute pour qu'elle s'affiche sur Discord
+        const discordReadyGif = cleanGifUrlForDiscord(randomGif);
 
         // 4. Remplacement dynamique des balises {author} et {target}
         const finalizedText = randomPhrase
@@ -68,8 +77,8 @@ module.exports = async (interaction) => {
         // 5. Construction de l'embed d'interaction
         const embed = new EmbedBuilder()
             .setDescription(finalizedText)
-            .setImage(cleanGif)
-            .setColor(0xFF69B4); // Un rose/violet festif pour égayer le salon RP
+            .setImage(discordReadyGif)
+            .setColor(0xFF69B4);
 
         // 6. Envoi de la réponse publique avec mention de la cible
         await interaction.reply({ 
