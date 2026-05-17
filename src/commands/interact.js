@@ -2,22 +2,6 @@ const { EmbedBuilder, MessageFlags } = require("discord.js");
 const fs = require("fs");
 const path = require("path");
 
-/**
- * Adapte l'URL du GIF spécifiquement pour Discord.
- * Convertit le lien media.tenor.com vers le CDN alternatif c.tenor.com que Discord 
- * arrive à prévisualiser sans bloquer, tout en gardant ton JSON intact pour ton dashboard !
- * @param {string} url - L'URL du GIF issue du JSON
- * @returns {string} - L'URL adaptée pour l'embed Discord
- */
-function cleanGifUrlForDiscord(url) {
-    if (url.includes("media.tenor.com")) {
-        // On remplace 'media.tenor.com' par 'c.tenor.com', le CDN historique 
-        // que l'analyseur d'embed de Discord accepte et anime nativement à 100%
-        return url.replace("media.tenor.com", "c.tenor.com");
-    }
-    return url;
-}
-
 module.exports = async (interaction) => {
     const action = interaction.options.getString("action");
     const targetUser = interaction.options.getUser("cible");
@@ -61,9 +45,6 @@ module.exports = async (interaction) => {
         const randomPhrase = currentAction.phrases[Math.floor(Math.random() * currentAction.phrases.length)];
         const randomGif = currentAction.gifs[Math.floor(Math.random() * currentAction.gifs.length)];
 
-        // Conversion magique de l'URL brute pour le moteur d'embed de Discord
-        const discordReadyGif = cleanGifUrlForDiscord(randomGif);
-
         // 4. Remplacement dynamique des balises {author} et {target}
         const finalizedText = randomPhrase
             .replace(/{author}/g, authorName)
@@ -72,7 +53,7 @@ module.exports = async (interaction) => {
         // 5. Construction de l'embed d'interaction
         const embed = new EmbedBuilder()
             .setDescription(finalizedText)
-            .setImage(discordReadyGif)
+            .setImage(randomGif)
             .setColor(0xFF69B4);
 
         // 6. Envoi de la réponse publique avec mention de la cible

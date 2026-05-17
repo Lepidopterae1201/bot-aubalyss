@@ -9,6 +9,7 @@
   "scripts": {
     "start": "node index.js",
     "deploy": "node deploy-commands.js",
-    "stop": "pkill -f 'node index.js' || echo 'Bot non trouvé'"
+    "stop": "pkill -f 'node index.js' || echo 'Bot non trouvé'",
+    "dashboard": "node dashboard/get_data.js"
   }
 }
