@@ -197,11 +197,8 @@ module.exports = async (interaction) => {
         .setDescription("Exprimez les émotions ou les actions de vos personnages avec des GIFs animés.")
         .addFields(
             {
-                name: "🎬 Commande unique",
+                name: "🎬 Interargir",
                 value: "• **/interagir** `[action] [cible]` : Déclenche une animation dans le salon actuel avec une phrase aléatoire personnalisée."
-            },
-            {
-                name: "🌸 Liste des humeurs disponibles",
             }
         )
 
