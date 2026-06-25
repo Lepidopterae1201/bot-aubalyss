@@ -13,16 +13,16 @@ module.exports = async (interaction, serverID) => {
     const isPublic = interaction.options.getBoolean('public') || false;
     const responseFlags = isPublic ? [] : [MessageFlags.Ephemeral];
 
-    // Initialisation structurelle
+    // Initialisation structurelle amont
+    if (!db.guilds) db.guilds = {};
     if (!db.guilds[serverID]) db.guilds[serverID] = {};
     if (!db.guilds[serverID].quotes) db.guilds[serverID].quotes = {};
-    if (!db.guilds[serverID].quoteSettings) db.guilds[serverID].quoteSettings = { emoji: "⭐" };
+    if (!db.guilds[serverID].quoteSettings) db.guilds[serverID].quoteSettings = { emoji: "⭐", announceChannel: null, shouldAnnounce: false };
 
     const guildData = db.guilds[serverID];
 
     switch (sub) {
         case "channel": {
-            // "salon" -> "channel" | "actif" -> "active"
             const channel = interaction.options.getChannel("channel");
             const active = interaction.options.getBoolean("active");
             
@@ -38,7 +38,6 @@ module.exports = async (interaction, serverID) => {
         }
 
         case "add": {
-            // "texte" -> "text"
             const target = interaction.options.getUser("user");
             const text = interaction.options.getString("text");
             const date = interaction.options.getString("date") || new Date().toLocaleDateString("fr-FR");
@@ -62,26 +61,31 @@ module.exports = async (interaction, serverID) => {
                 flags: [MessageFlags.Ephemeral]
             });
 
-            // Annonce publique si configurée
+            // Annonce publique sécurisée
             const settings = guildData.quoteSettings;
             if (settings.shouldAnnounce && settings.announceChannel) {
-                const channel = interaction.guild.channels.cache.get(settings.announceChannel);
-                if (channel) {
-                    try {
+                try {
+                    // Sécurité : On cherche dans le cache, sinon on fetch proprement auprès de l'API Discord
+                    let channel = interaction.guild.channels.cache.get(settings.announceChannel);
+                    if (!channel) {
+                        channel = await interaction.guild.channels.fetch(settings.announceChannel).catch(() => null);
+                    }
+
+                    if (channel && typeof channel.send === "function") {
                         await channel.send({
                             content: `✨ **Une nouvelle pépite a été ajoutée par ${interaction.user.username} !**`,
                             embeds: [formatQuote(newQuote)]
                         });
-                    } catch (err) {
-                        console.error("Erreur annonce Quote:", err);
                     }
+                } catch (err) {
+                    console.error("Erreur annonce Quote:", err);
                 }
             }
             break;
         }
 
         case "random": {
-            const keys = Object.keys(guildData.quotes);
+            const keys = Object.keys(guildData.quotes || {});
             if (keys.length === 0) return interaction.reply({ content: "Le livre d'or est vide. 📖", flags: [MessageFlags.Ephemeral] });
             
             const randomId = keys[Math.floor(Math.random() * keys.length)];
@@ -91,7 +95,9 @@ module.exports = async (interaction, serverID) => {
 
         case "delete": {
             const delId = interaction.options.getString("id");
-            if (!guildData.quotes[delId]) return interaction.reply({ content: "ID introuvable. 🔍", flags: [MessageFlags.Ephemeral] });
+            if (!guildData.quotes || !guildData.quotes[delId]) {
+                return interaction.reply({ content: "ID introuvable. 🔍", flags: [MessageFlags.Ephemeral] });
+            }
             
             delete guildData.quotes[delId];
             storage.save(db);
@@ -101,7 +107,7 @@ module.exports = async (interaction, serverID) => {
 
         case "edit": {
             const editId = interaction.options.getString("id");
-            const quoteToEdit = guildData.quotes[editId];
+            const quoteToEdit = guildData.quotes?.[editId];
 
             if (!quoteToEdit) {
                 return interaction.reply({ content: "❌ ID introuvable.", flags: [MessageFlags.Ephemeral] });
@@ -115,7 +121,7 @@ module.exports = async (interaction, serverID) => {
                 .setCustomId('quote_new_text')
                 .setLabel("Texte de la pépite")
                 .setStyle(TextInputStyle.Paragraph)
-                .setValue(quoteToEdit.text)
+                .setValue(quoteToEdit.text || "")
                 .setRequired(true);
 
             modal.addComponents(new ActionRowBuilder().addComponents(textInput));
@@ -124,34 +130,56 @@ module.exports = async (interaction, serverID) => {
         }
 
         case "list": {
-            const entries = Object.values(guildData.quotes);
+            const entries = Object.values(guildData.quotes || {});
             if (entries.length === 0) return interaction.reply({ content: "📭 Le livre d'or est vide.", flags: [MessageFlags.Ephemeral] });
 
-            const listMsg = entries.map(q => `\`${q.id}\` **${q.userName}**: ${q.text.substring(0, 30)}...`).join("\n");
-            await interaction.reply({ content: "**📖 Livre d'Or :**\n" + listMsg, flags: responseFlags });
+            const embed = new EmbedBuilder()
+                .setTitle("📖 Livre d'Or - Index des Citations")
+                .setColor(0xF1C40F);
+
+            // Sécurité anti-dépassement : On limite l'affichage aux 25 dernières entrées ou on tronque intelligemment
+            const lines = entries.map(q => `\`${q.id}\` **${q.userName || "Inconnu"}**: ${q.text.length > 40 ? q.text.substring(0, 40) + "..." : q.text}`);
+            
+            // Si le texte global dépasse la limite d'une description d'embed (4096 car.), on coupe le tableau
+            let description = lines.join("\n");
+            if (description.length > 4000) {
+                description = description.substring(0, 3950) + "\n\n*... Et bien d'autres pépites encore !*";
+            }
+
+            embed.setDescription(description);
+            await interaction.reply({ embeds: [embed], flags: responseFlags });
             break;
         }
 
         case "getbyid": {
             const gId = interaction.options.getString("id");
-            if (!guildData.quotes[gId]) return interaction.reply({ content: "ID introuvable.", flags: [MessageFlags.Ephemeral] });
+            if (!guildData.quotes || !guildData.quotes[gId]) return interaction.reply({ content: "ID introuvable.", flags: [MessageFlags.Ephemeral] });
             await interaction.reply({ embeds: [formatQuote(guildData.quotes[gId])], flags: responseFlags });
             break;
         }
 
         case "getbyuser": {
             const uId = interaction.options.getUser("user").id;
-            const uQuotes = Object.values(guildData.quotes).filter(q => q.userId === uId);
+            const entries = Object.values(guildData.quotes || {});
+            const uQuotes = entries.filter(q => q.userId === uId);
             
             if (uQuotes.length === 0) return interaction.reply({ content: "Aucune citation pour cet utilisateur.", flags: [MessageFlags.Ephemeral] });
             
-            const uList = uQuotes.map(q => `\`${q.id}\` : ${q.text}`).join("\n");
-            await interaction.reply({ content: `**Citations de ${uQuotes[0].userName} :**\n${uList}`, flags: responseFlags });
+            const embed = new EmbedBuilder()
+                .setTitle(`Citations de ${uQuotes[0].userName || "l'utilisateur"}`)
+                .setColor(0xF1C40F);
+
+            let uList = uQuotes.map(q => `\`${q.id}\` : ${q.text.length > 60 ? q.text.substring(0, 60) + "..." : q.text}`).join("\n");
+            if (uList.length > 4000) {
+                uList = uList.substring(0, 3950) + "\n*...liste tronquée (trop de citations)*";
+            }
+
+            embed.setDescription(uList);
+            await interaction.reply({ embeds: [embed], flags: responseFlags });
             break;
         }
 
         case "reaction": {
-            // "emote" -> "emoji"
             const newEmoji = interaction.options.getString("emoji");
             guildData.quoteSettings.emoji = newEmoji;
             storage.save(db);
@@ -168,10 +196,10 @@ function formatQuote(q) {
     return new EmbedBuilder()
         .setColor(0xF1C40F)
         .setTitle(`ID: ${q.id}`)
-        .setDescription(`>>> "${q.text}"`)
-        .setFields(
-            { name: "Auteur", value: `<@${q.userId}>`, inline: true },
-            { name: "Date", value: q.date, inline: true }
+        .setDescription(`>>> "${q.text || "Pas de contenu"}"`)
+        .addFields(
+            { name: "Auteur", value: q.userId ? `<@${q.userId}>` : "Inconnu", inline: true },
+            { name: "Date", value: q.date || "Date inconnue", inline: true }
         )
-        .setFooter({ text: `Ajouté par ${q.addedBy}` });
+        .setFooter({ text: `Ajouté par ${q.addedBy || "un archiviste"}` });
 }

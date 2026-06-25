@@ -265,17 +265,23 @@ client.on(Events.InteractionCreate, async (interaction) => {
 
         // Autocomplete pour INITIATIVE
         if (commandName === 'init') {
-            const initiatives = db.guilds[serverID]?.initiatives || {};
-            const activeSession = initiatives.sessions?.[initiatives.active];
+            const initData = db.guilds[serverID]?.initiative || {};
+            const sessions = initData.sessions || {};
+            const activeSession = sessions[initData.activeSession];
 
+            // Autocomplétion pour les noms de sessions (switch, delete-session)
             if (focusedOption.name === 'name') {
-                const choices = Object.keys(initiatives.sessions || {}).map(name => ({ name, value: name }));
+                const choices = Object.keys(sessions).map(name => ({ name: `⚔️ Combat : ${name}`, value: name }));
                 const filtered = choices.filter(c => c.name.toLowerCase().includes(focusedValue)).slice(0, 25);
                 return await interaction.respond(filtered);
             }
 
-            if (focusedOption.name === 'target' && activeSession) {
-                const choices = activeSession.list.map(p => ({ name: `${p.score} : ${p.name}`, value: p.name }));
+            // Autocomplétion pour cibler un personnage dans la timeline (edit, remove)
+            if (focusedOption.name === 'target' && activeSession && activeSession.list) {
+                const choices = activeSession.list.map(p => ({ 
+                    name: `[Init: ${p.score}] ${p.name}`, 
+                    value: p.name 
+                }));
                 const filtered = choices.filter(c => c.name.toLowerCase().includes(focusedValue)).slice(0, 25);
                 return await interaction.respond(filtered);
             }

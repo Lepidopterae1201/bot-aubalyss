@@ -9,22 +9,27 @@ module.exports = async (interaction, serverID) => {
     const sub = interaction.options.getSubcommand();
     const db = storage.load();
 
-    // --- INITIALISATION ---
+    // --- INITIALISATION SÉCURISÉE ---
+    if (!db.guilds) db.guilds = {};
+    if (!db.guilds[serverID]) db.guilds[serverID] = {};
+    
     if (!db.guilds[serverID].campaignManager) {
         db.guilds[serverID].campaignManager = { active: null, sessions: {} };
     }
     const manager = db.guilds[serverID].campaignManager;
 
     // --- LOGIQUE DE SÉLECTION ---
-    // Utilisation de "name" (inchangé mais vérifié)
     const targetName = interaction.options.getString("name") || manager.active;
-    const campaign = manager.sessions[targetName];
+    
+    // Sécurité : On s'assure que sessions existe bien avant d'y chercher la campagne
+    if (!manager.sessions) manager.sessions = {};
+    const campaign = targetName ? manager.sessions[targetName] : null;
 
     // --- HELPER PERMISSIONS ---
     const canEdit = (camp) => {
-        if (!camp) return false;
+        if (!camp || !camp.permissions) return false;
         return camp.ownerId === interaction.user.id || 
-               camp.permissions.editors.includes(interaction.user.id) ||
+               (camp.permissions.editors && camp.permissions.editors.includes(interaction.user.id)) ||
                interaction.member.permissions.has("Administrator");
     };
 
@@ -76,7 +81,7 @@ module.exports = async (interaction, serverID) => {
         }
 
         case "show": {
-            if (!campaign) return interaction.reply("❌ Campagne introuvable.");
+            if (!campaign) return interaction.reply("❌ Aucune campagne active ou spécifiée sur ce serveur.");
 
             const systemNames = {
                 'roll_above': 'Roll Above (D20 + Stat)',
@@ -85,19 +90,21 @@ module.exports = async (interaction, serverID) => {
                 'success_count': 'Success Count (Succès)'
             };
 
+            // Initialisation de secours pour éviter le crash sur campaign.rules
+            const rules = campaign.rules || { system: 'roll_above', dice: 20 };
+
             const embed = new EmbedBuilder()
                 .setTitle(`🗺️ Campagne : ${campaign.name}`)
                 .addFields(
                     { 
                         name: "⚙️ Système", 
-                        value: `\`${systemNames[campaign.rules.system] || "Standard"}\` (D${campaign.rules.dice || 20})`, 
+                        value: `\`${systemNames[rules.system] || "Standard"}\` (D${rules.dice || 20})`, 
                         inline: true 
                     },
-                    { name: "👁️ Visibilité", value: `\`${campaign.visibility}\``, inline: true },
+                    { name: "👁️ Visibilité", value: `\`${campaign.visibility || "public"}\``, inline: true },
                     { name: "📚 Journal", value: `\`${campaign.journal?.length || 0}\` entrées`, inline: true }
                 );
 
-            // Gestion de la liste des personnages
             const characters = Object.values(campaign.characters || {});
             if (characters.length > 0) {
                 const charList = characters.map(c => 
@@ -121,6 +128,7 @@ module.exports = async (interaction, serverID) => {
             const newSystem = interaction.options.getString("system");
             const newDice = interaction.options.getInteger("dice");
 
+            if (!campaign.rules) campaign.rules = {};
             if (newVis) campaign.visibility = newVis;
             if (newSystem) campaign.rules.system = newSystem;
             if (newDice) campaign.rules.dice = newDice;
@@ -132,9 +140,14 @@ module.exports = async (interaction, serverID) => {
 
         // --- GRANT ---
         case "grant": {
-            if (!campaign || !canEdit(campaign)) return interaction.reply("❌ Forbidden.");
+            if (!campaign) return interaction.reply("❌ Campaign not found.");
+            if (!canEdit(campaign)) return interaction.reply("❌ Forbidden.");
             const user = interaction.options.getUser("user");
             const role = interaction.options.getString("role");
+
+            if (!campaign.permissions) campaign.permissions = { editors: [], visitors: [] };
+            if (!campaign.permissions.editors) campaign.permissions.editors = [];
+            if (!campaign.permissions.visitors) campaign.permissions.visitors = [];
 
             if (role === "editor") {
                 if (!campaign.permissions.editors.includes(user.id)) campaign.permissions.editors.push(user.id);
@@ -152,7 +165,6 @@ module.exports = async (interaction, serverID) => {
             if (!campaign) return interaction.reply("❌ No active campaign.");
             if (!canEdit(campaign)) return interaction.reply("❌ Seul le MJ peut écrire dans le journal.");
             
-            // "entree" -> "entry"
             const entryText = interaction.options.getString("entry");
             if (!campaign.journal) campaign.journal = [];
 
@@ -190,20 +202,25 @@ module.exports = async (interaction, serverID) => {
             if (!campaign) return interaction.reply("❌ No active campaign.");
             if (!canEdit(campaign)) return interaction.reply("❌ Seul le MJ peut distribuer de l'XP.");
             
-            // "montant" -> "amount" | "joueur" -> "player"
             const amount = interaction.options.getInteger("amount");
             const targetPlayer = interaction.options.getUser("player");
             let logs = [];
 
+            if (!campaign.userActiveChar) campaign.userActiveChar = {};
+            if (!campaign.characters) campaign.characters = {};
+
             if (targetPlayer) {
-                const charId = campaign.userActiveChar?.[targetPlayer.id];
-                const character = campaign.characters[charId];
+                const charId = campaign.userActiveChar[targetPlayer.id];
+                const character = charId ? campaign.characters[charId] : null;
                 if (!character) return interaction.reply("❌ Ce joueur n'a pas de personnage actif.");
                 
                 character.xp = (character.xp || 0) + amount;
                 logs.push(`**${character.name}** (+${amount} XP)`);
             } else {
-                Object.values(campaign.characters).forEach(c => {
+                const chars = Object.values(campaign.characters);
+                if (chars.length === 0) return interaction.reply("📭 Aucun personnage enregistré dans cette campagne.");
+                
+                chars.forEach(c => {
                     c.xp = (c.xp || 0) + amount;
                     logs.push(`**${c.name}** (+${amount} XP)`);
                 });

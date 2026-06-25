@@ -12,13 +12,16 @@ module.exports = async (interaction, serverID) => {
     const db = storage.load();
     const SERVER_URL = "https://aubalyss.fr";
 
+    // --- INITIALISATION SÉCURISÉE ---
+    if (!db.guilds) db.guilds = {};
+    if (!db.guilds[serverID]) db.guilds[serverID] = {};
     if (!db.guilds[serverID].customDice) db.guilds[serverID].customDice = {};
+    
     const dicePool = db.guilds[serverID].customDice;
 
     switch (sub) {
         // --- CREATE ---
         case "create": {
-            // "nom" -> "die_name"
             const name = interaction.options.getString("die_name").toLowerCase();
             const totalFaces = interaction.options.getInteger("total_faces");
 
@@ -38,8 +41,8 @@ module.exports = async (interaction, serverID) => {
             const die = dicePool[name];
 
             if (!die) return interaction.reply({ content: "❌ Ce dé n'existe pas. Crée-le avec `/custom-dice create`.", flags: [MessageFlags.Ephemeral] });
+            if (!die.faces) die.faces = [];
 
-            // "quantite" -> "weight"
             const count = interaction.options.getInteger("weight");
             if (die.currentFaces + count > die.maxFaces) {
                 return interaction.reply({ 
@@ -49,7 +52,6 @@ module.exports = async (interaction, serverID) => {
             }
 
             const attachment = interaction.options.getAttachment("image");
-            // "face_nom" -> "face_name"
             const faceName = interaction.options.getString("face_name") || "Symbole";
             const fileName = `dice_${generateID()}${path.extname(attachment.name)}`;
             
@@ -68,10 +70,9 @@ module.exports = async (interaction, serverID) => {
         case "roll": {
             const name = interaction.options.getString("die_name").toLowerCase();
             const die = dicePool[name];
-            // "quantite" -> "quantity"
             const qty = interaction.options.getInteger("quantity") || 1;
 
-            if (!die || die.currentFaces === 0) return interaction.reply({ content: "❌ Dé vide ou inexistant.", flags: [MessageFlags.Ephemeral] });
+            if (!die || !die.faces || die.currentFaces === 0) return interaction.reply({ content: "❌ Dé vide ou inexistant.", flags: [MessageFlags.Ephemeral] });
             
             if (die.currentFaces < die.maxFaces) {
                 return interaction.reply({ 
@@ -84,6 +85,8 @@ module.exports = async (interaction, serverID) => {
             die.faces.forEach(f => {
                 for(let i=0; i < f.weight; i++) pool.push(f);
             });
+
+            if (pool.length === 0) return interaction.reply({ content: "❌ Impossible de lancer un dé sans faces valides.", flags: [MessageFlags.Ephemeral] });
 
             const results = [];
             for (let i = 0; i < qty; i++) {
@@ -127,8 +130,8 @@ module.exports = async (interaction, serverID) => {
 
             sets.forEach(setName => {
                 const d = dicePool[setName];
-                const faceList = d.faces.map(f => `• ${f.name} (x${f.weight})`).join("\n") || "Aucune face";
-                embed.addFields({ name: `${setName.toUpperCase()} (${d.currentFaces}/${d.maxFaces})`, value: faceList });
+                const faceList = (d.faces || []).map(f => `• ${f.name} (x${f.weight})`).join("\n") || "Aucune face";
+                embed.addFields({ name: `${setName.toUpperCase()} (${d.currentFaces || 0}/${d.maxFaces || 0})`, value: faceList });
             });
 
             return interaction.reply({ embeds: [embed] });
@@ -150,6 +153,8 @@ module.exports = async (interaction, serverID) => {
             const faceId = interaction.options.getString("face_id");
             const die = dicePool[name];
 
+            if (!die || !die.faces) return interaction.reply({ content: "❌ Dé introuvable ou mal configuré.", flags: [MessageFlags.Ephemeral] });
+
             const faceIndex = die.faces.findIndex(f => f.path === faceId);
             if (faceIndex === -1) return interaction.reply({ content: "❌ Face introuvable.", flags: [MessageFlags.Ephemeral] });
 
@@ -165,6 +170,8 @@ module.exports = async (interaction, serverID) => {
             const name = interaction.options.getString("die_name").toLowerCase();
             const newTotal = interaction.options.getInteger("total");
             const die = dicePool[name];
+
+            if (!die) return interaction.reply({ content: "❌ Dé introuvable.", flags: [MessageFlags.Ephemeral] });
 
             if (newTotal < die.currentFaces) {
                 return interaction.reply({ 
@@ -182,10 +189,11 @@ module.exports = async (interaction, serverID) => {
         case "edit-face": {
             const name = interaction.options.getString("die_name").toLowerCase();
             const faceId = interaction.options.getString("face_id");
-            // "nouveau_nom" -> "new_name" | "poids" -> "weight"
             const newName = interaction.options.getString("new_name");
             const newWeight = interaction.options.getInteger("weight");
             const die = dicePool[name];
+
+            if (!die || !die.faces) return interaction.reply({ content: "❌ Dé introuvable.", flags: [MessageFlags.Ephemeral] });
 
             const face = die.faces.find(f => f.path === faceId);
             if (!face) return interaction.reply({ content: "❌ Face introuvable.", flags: [MessageFlags.Ephemeral] });

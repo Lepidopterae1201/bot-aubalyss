@@ -16,7 +16,8 @@ module.exports = async (interaction, serverID, client) => {
     // URL de ton serveur (Hetzner + Cloudflare Tunnel)
     const SERVER_URL = "https://aubalyss.fr"; 
 
-    // Initialisation structurelle
+    // --- INITIALISATION STRUCTURELLE AMONT ---
+    if (!db.guilds) db.guilds = {};
     if (!db.guilds[serverID]) db.guilds[serverID] = {};
     if (!db.guilds[serverID].wiki) db.guilds[serverID].wiki = {};
     if (!db.guilds[serverID].wikiSettings) {
@@ -25,7 +26,12 @@ module.exports = async (interaction, serverID, client) => {
 
     const serverWiki = db.guilds[serverID].wiki;
     const settings = db.guilds[serverID].wikiSettings;
+    
+    // Sécurisation du dossier de stockage multimédia
     const uploadsPath = path.join(__dirname, "../../uploads");
+    if (!fs.existsSync(uploadsPath)) {
+        fs.mkdirSync(uploadsPath, { recursive: true });
+    }
 
     // --- LOGIQUE ADMIN (/wiki admin) ---
     if (group === "admin") {
@@ -34,8 +40,11 @@ module.exports = async (interaction, serverID, client) => {
             return interaction.reply({ content: "🚫 Accès refusé.", flags: [MessageFlags.Ephemeral] });
         }
 
-        // "utilisateur" -> "user"
         const targetUser = interaction.options.getUser('user');
+        if (!targetUser) {
+            return interaction.reply({ content: "❌ Utilisateur introuvable.", flags: [MessageFlags.Ephemeral] });
+        }
+
         if (subcommand === "add") {
             if (!settings.admins.users.includes(targetUser.id)) settings.admins.users.push(targetUser.id);
             await interaction.reply({ content: `✅ Privilèges ajoutés pour **${targetUser.username}**.` });
@@ -52,27 +61,33 @@ module.exports = async (interaction, serverID, client) => {
         if (!interaction.member.permissions.has(PermissionFlagsBits.ManageChannels)) {
             return interaction.reply({ content: "🚫 Permission insuffisante.", flags: [MessageFlags.Ephemeral] });
         }
-        // "salon" -> "channel"
-        settings.channel = interaction.options.getChannel('channel').id;
+        
+        const targetChan = interaction.options.getChannel('channel');
+        settings.channel = targetChan.id;
         storage.save(db);
         return interaction.reply(`📢 Le Codex est configuré sur <#${settings.channel}>.`);
     }
 
     // --- LIST (/wiki list) ---
     if (subcommand === "list") {
-        const entries = Object.values(serverWiki);
+        const entries = Object.values(serverWiki || {});
         if (entries.length === 0) return interaction.reply({ content: "Le Codex est vide. 🦦", flags: [MessageFlags.Ephemeral] });
-        const list = entries.map(e => `• [\`${e.id}\`] **${e.fields.name || e.id}**`).join("\n");
-        const embed = new EmbedBuilder().setTitle("📜 INDEX DU CODEX").setDescription(list).setColor(0x00AE86);
+        
+        const list = entries.map(e => `• [\`${e.id}\`] **${e.fields?.name || e.id}**`).join("\n");
+        
+        const embed = new EmbedBuilder()
+            .setTitle("📜 INDEX DU CODEX")
+            .setDescription(list.length > 4000 ? list.substring(0, 3950) + "\n*... Index trop long pour être affiché en entier.*" : list)
+            .setColor(0x00AE86);
+            
         return interaction.reply({ embeds: [embed] });
     }
 
     // --- ADD (/wiki add) ---
     if (subcommand === "add") {
-        // "titre" -> "title" | "champs" -> "fields"
         const title = interaction.options.getString('title');
         const rawContent = interaction.options.getString('fields') || "";
-        const entryID = generateID();
+        const entryID = generateID(); // Génère l'ID unique (Respecter la casse !)
 
         const entryData = { 
             id: entryID, 
@@ -92,17 +107,20 @@ module.exports = async (interaction, serverID, client) => {
         storage.save(db);
 
         await interaction.reply(`✅ Fiche **${title}** créée (\`${entryID}\`).`);
+        
         if (settings.channel) {
             const chan = await client.channels.fetch(settings.channel).catch(() => null);
-            chan?.send(`✨ **Nouveau dans le Codex !** **${interaction.user.username}** a ajouté : **${title}**.`);
+            if (chan && typeof chan.send === "function") {
+                await chan.send(`✨ **Nouveau dans le Codex !** **${interaction.user.username}** a ajouté : **${title}** (\`${entryID}\`).`).catch(() => null);
+            }
         }
         return;
     }
 
     // --- UPLOAD (/wiki upload) ---
     if (subcommand === "upload") {
-        const targetID = interaction.options.getString('id').toLowerCase();
-        // "fichier" -> "file"
+        // Sécurité : Pas de .toLowerCase() sur l'ID de la fiche !
+        const targetID = interaction.options.getString('id');
         const attachment = interaction.options.getAttachment('file');
         const entry = serverWiki[targetID];
 
@@ -112,7 +130,12 @@ module.exports = async (interaction, serverID, client) => {
         const ext = path.extname(attachment.name).toLowerCase();
         const diskName = `${Date.now()}_${generateID()}${ext}`;
         
-        await downloadImage(attachment.url, diskName);
+        try {
+            await downloadImage(attachment.url, diskName);
+        } catch (fileErr) {
+            console.error("Erreur téléchargement wiki upload :", fileErr);
+            return interaction.reply({ content: "❌ Impossible de sauvegarder le fichier sur le serveur.", flags: [MessageFlags.Ephemeral] });
+        }
 
         if (!entry.files) entry.files = [];
         entry.files.push({
@@ -127,8 +150,7 @@ module.exports = async (interaction, serverID, client) => {
 
     // --- REMOVE-FILE (/wiki remove-file) ---
     if (subcommand === "remove-file") {
-        const targetID = interaction.options.getString('id').toLowerCase();
-        // "nom_disque" -> "disk_name"
+        const targetID = interaction.options.getString('id');
         const fileDiskName = interaction.options.getString('disk_name');
         const entry = serverWiki[targetID];
 
@@ -141,7 +163,11 @@ module.exports = async (interaction, serverID, client) => {
         const fileToDelete = entry.files[fileIndex];
         const fullPath = path.join(uploadsPath, fileToDelete.path);
 
-        if (fs.existsSync(fullPath)) fs.unlinkSync(fullPath);
+        try {
+            if (fs.existsSync(fullPath)) fs.unlinkSync(fullPath);
+        } catch (fsErr) {
+            console.error("Erreur suppression fs wiki file :", fsErr);
+        }
 
         entry.files.splice(fileIndex, 1);
         storage.save(db);
@@ -151,7 +177,7 @@ module.exports = async (interaction, serverID, client) => {
 
     // --- REMOVE (/wiki remove) ---
     if (subcommand === "remove") {
-        const targetID = interaction.options.getString('id').toLowerCase();
+        const targetID = interaction.options.getString('id');
         const entry = serverWiki[targetID];
 
         if (!entry) return interaction.reply({ content: "❌ ID inconnu.", flags: [MessageFlags.Ephemeral] });
@@ -160,11 +186,15 @@ module.exports = async (interaction, serverID, client) => {
         if (entry.files) {
             entry.files.forEach(f => {
                 const p = path.join(uploadsPath, f.path);
-                if (fs.existsSync(p)) fs.unlinkSync(p);
+                try {
+                    if (fs.existsSync(p)) fs.unlinkSync(p);
+                } catch (fsErr) {
+                    console.error("Erreur lors du nettoyage complet d'une entrée wiki :", fsErr);
+                }
             });
         }
         
-        const title = entry.fields.name || targetID;
+        const title = entry.fields?.name || targetID;
         delete serverWiki[targetID];
         storage.save(db);
 
@@ -178,13 +208,15 @@ module.exports = async (interaction, serverID, client) => {
 
         if (!entry) return interaction.reply({ content: "❌ Fiche introuvable.", flags: [MessageFlags.Ephemeral] });
 
-        const title = entry.fields.name || entry.id;
+        const title = entry.fields?.name || entry.id;
         const embed = new EmbedBuilder().setTitle(`📜 ${title}`).setColor(0x00AE86).setFooter({ text: `ID: ${entry.id}` });
 
         let desc = "";
-        for (const [key, value] of Object.entries(entry.fields)) {
-            if (["name", "nom", "title", "titre"].includes(key)) continue;
-            desc += `**${key.charAt(0).toUpperCase() + key.slice(1)}** : ${value}\n`;
+        if (entry.fields) {
+            for (const [key, value] of Object.entries(entry.fields)) {
+                if (["name", "nom", "title", "titre"].includes(key)) continue;
+                desc += `**${key.charAt(0).toUpperCase() + key.slice(1)}** : ${value}\n`;
+            }
         }
 
         if (entry.files && entry.files.length > 0) {
