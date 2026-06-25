@@ -6,7 +6,14 @@ module.exports = async (interaction, serverID) => {
     const db = storage.load();
 
     // Initialisation
-    if (!db.guilds[serverID].birthdays) db.guilds[serverID].birthdays = { settings: {}, users: {} };
+    if (!db.guilds[serverID]) {
+        db.guilds[serverID] = {};
+    }
+    
+    if (!db.guilds[serverID].birthdays) {
+        db.guilds[serverID].birthdays = { settings: {}, users: {} };
+    }
+    
     const bdayData = db.guilds[serverID].birthdays;
 
     switch (sub) {
