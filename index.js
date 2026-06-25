@@ -114,6 +114,7 @@ client.on(Events.MessageReactionAdd, async (reaction, user) => {
 });
 
 // ANNONCES DES ANNIVERSAIRES
+// ANNONCES DES ANNIVERSAIRES
 const checkBirthdays = async (client) => {
     const db = storage.load();
     const now = new Date();
@@ -121,9 +122,12 @@ const checkBirthdays = async (client) => {
     const today = now.toLocaleDateString("fr-FR", { day: '2-digit', month: '2-digit' }).replace('/', '-');
     const currentTime = now.toLocaleTimeString("fr-FR", { hour: '2-digit', minute: '2-digit' });
 
-    for (const [guildId, guildData] of Object.entries(db.guilds)) {
+    // AJOUT DE SÉCURITÉ ICI : Si db.guilds n'existe pas, on prend un objet vide {}
+    for (const [guildId, guildData] of Object.entries(db.guilds || {})) {
         const bdayData = guildData.birthdays;
-        if (!bdayData || !bdayData.settings.channelId) continue;
+        
+        // AJOUT DE SÉCURITÉ ICI : Si la section birthdays ou users n'existe pas encore sur ce serveur, on passe
+        if (!bdayData || !bdayData.settings || !bdayData.settings.channelId || !bdayData.users) continue;
 
         // On vérifie si l'heure de ce serveur correspond (par défaut 09:00 si non défini)
         const scheduledTime = bdayData.settings.time || "09:00";
@@ -143,7 +147,7 @@ const checkBirthdays = async (client) => {
                 const member = await guild.members.fetch(userId).catch(() => null);
                 if (!member) continue;
 
-                let ageMsg = birthYear ? ` Tu fètes tes **${now.getFullYear() - birthYear} ans** !` : "";
+                let ageMsg = birthYear ? ` Tu fêtes tes **${now.getFullYear() - birthYear} ans** !` : "";
                 if (channel) await channel.send(`🎉 Joyeux anniversaire <@${userId}> !${ageMsg} 🎂`);
                 if (role) await member.roles.add(role).catch(() => {});
             }
