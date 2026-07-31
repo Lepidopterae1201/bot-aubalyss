@@ -18,8 +18,12 @@ console.log(`Checking uploads directory: ${uploadsPath}`);
 
 app.use('/uploads', express.static(uploadsPath));
 
-app.listen(PORT_EXPRESS, () => {
+const imageServer = app.listen(PORT_EXPRESS, () => {
     console.log(`🌐 Serveur d'images accessible sur le port ${PORT_EXPRESS}`);
+});
+
+imageServer.on('error', (err) => {
+    console.error(`❌ Erreur serveur d'images (port ${PORT_EXPRESS}) :`, err.message);
 });
 
 // --- INITIALISATION DU BOT ---
