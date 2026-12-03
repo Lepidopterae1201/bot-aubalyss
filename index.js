@@ -10,15 +10,15 @@ const interactionsData = JSON.parse(fs.readFileSync(jsonPath, "utf-8"));
 
 // --- INITIALISATION DU SERVEUR D'IMAGES ---
 const app = express();
-const PORT_EXPRESS = 80;
+const PORT_EXPRESS = 3001;
 
-const uploadsPath = '/root/bot-aubalyss/uploads';
+const uploadsPath = path.join(__dirname, 'uploads');
 
 console.log(`Checking uploads directory: ${uploadsPath}`);
 
 app.use('/uploads', express.static(uploadsPath));
 
-const imageServer = app.listen(PORT_EXPRESS, () => {
+const imageServer = app.listen(PORT_EXPRESS, '127.0.0.1', () => {
     console.log(`🌐 Serveur d'images accessible sur le port ${PORT_EXPRESS}`);
 });
 
